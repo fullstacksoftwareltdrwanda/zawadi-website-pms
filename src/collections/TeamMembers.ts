@@ -5,9 +5,14 @@ import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 
 export const TeamMembers: CollectionConfig = {
   slug: 'team-members',
+  labels: {
+    singular: 'Team Member',
+    plural: 'Team Members',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Website',
+    description: 'Manage team bios and portraits shown on the About page.',
     defaultColumns: ['name', 'role', 'sort', 'published'],
   },
   access: {
@@ -48,36 +53,56 @@ export const TeamMembers: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'role',
-      type: 'text',
-      localized: true,
-      required: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Full Name',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'role',
+          label: 'Job Title / Role',
+          type: 'text',
+          localized: true,
+          required: true,
+        },
+      ],
     },
     {
       name: 'bio',
+      label: 'Short Bio',
       type: 'textarea',
       localized: true,
     },
     {
       name: 'photo',
+      label: 'Portrait Photo (Optional)',
       type: 'upload',
       relationTo: 'media',
       filterOptions: { usage: { equals: 'team' } },
-    },
-    {
-      name: 'sort',
-      type: 'number',
-      defaultValue: 0,
+      admin: {
+        description:
+          'When uploading a new portrait here, choose "Team Member Portrait" as where the photo is used. Initials show automatically if blank.',
+      },
     },
     {
       name: 'published',
+      label: 'Show on Website (Published)',
       type: 'checkbox',
       defaultValue: false,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'sort',
+      label: 'Display Order',
+      type: 'number',
+      defaultValue: 0,
+      admin: {
+        position: 'sidebar',
+        description: 'Smaller numbers appear first.',
+      },
     },
   ],
 }

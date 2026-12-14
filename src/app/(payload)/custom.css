@@ -22,6 +22,7 @@
   background-color: #0f3b4c !important;
   color: #ffffff !important;
   border-radius: 10px !important;
+  font-weight: 600 !important;
 }
 
 .btn--style-primary:hover {
@@ -29,8 +30,29 @@
 }
 
 .nav-group__label {
-  color: #5f6b73 !important;
-  font-weight: 600 !important;
+  color: #0f3b4c !important;
+  font-weight: 700 !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  font-size: 11px !important;
+}
+
+.field-label {
+  font-weight: 600 !important;
+  color: #1e2a32 !important;
+}
+
+.field-description {
+  color: #5f6b73 !important;
+  line-height: 1.45 !important;
+}
+
+.tabs-field__tab-button {
+  font-weight: 600 !important;
+}
+
+.collapsible {
+  border-radius: 12px !important;
+  border-color: #e3e7e4 !important;
+  background-color: #ffffff !important;
 }

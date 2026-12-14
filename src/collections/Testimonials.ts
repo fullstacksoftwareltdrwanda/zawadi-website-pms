@@ -5,9 +5,14 @@ import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
+  labels: {
+    singular: 'Testimonial',
+    plural: 'Testimonials',
+  },
   admin: {
     useAsTitle: 'authorName',
     group: 'Website',
+    description: 'Client reviews shown on the public website once published.',
     defaultColumns: ['authorName', 'authorRole', 'published'],
   },
   access: {
@@ -49,30 +54,48 @@ export const Testimonials: CollectionConfig = {
   fields: [
     {
       name: 'quote',
+      label: 'Client Review / Quote',
       type: 'textarea',
       localized: true,
       required: true,
     },
     {
-      name: 'authorName',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'authorRole',
-      type: 'text',
-      localized: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'authorName',
+          label: 'Client Name',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'authorRole',
+          label: 'Client Role or Location (Optional)',
+          type: 'text',
+          localized: true,
+          admin: {
+            description: 'Example: "Homeowner in Kigali".',
+          },
+        },
+      ],
     },
     {
       name: 'photo',
+      label: 'Client Photo (Optional)',
       type: 'upload',
       relationTo: 'media',
       filterOptions: { usage: { equals: 'testimonial' } },
+      admin: {
+        description:
+          'When uploading a new photo here, choose "Client Testimonial Photo" as where the photo is used.',
+      },
     },
     {
       name: 'published',
+      label: 'Show on Website (Published)',
       type: 'checkbox',
       defaultValue: false,
+      admin: { position: 'sidebar' },
     },
   ],
 }

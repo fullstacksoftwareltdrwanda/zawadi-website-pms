@@ -3,9 +3,14 @@ import { isAdmin } from '@/lib/access'
 
 export const Visits: CollectionConfig = {
   slug: 'visits',
+  labels: {
+    singular: 'Visitor Log',
+    plural: 'Visitor Stats',
+  },
   admin: {
     useAsTitle: 'path',
     group: 'Settings',
+    description: 'Anonymous non-bot visitor records (summarized automatically on the Dashboard).',
     defaultColumns: ['path', 'locale', 'deviceType', 'browser', 'isBot', 'createdAt'],
     baseFilter: () => ({ isBot: { equals: false } }),
   },

@@ -3,9 +3,14 @@ import { isAdmin } from '@/lib/access'
 
 export const AuditLogs: CollectionConfig = {
   slug: 'audit-logs',
+  labels: {
+    singular: 'Activity Log',
+    plural: 'Activity History',
+  },
   admin: {
     useAsTitle: 'summary',
     group: 'Settings',
+    description: 'Read-only log of sign-ins and changes made inside the admin portal.',
     defaultColumns: ['action', 'collection', 'summary', 'createdAt'],
   },
   access: {

@@ -47,6 +47,30 @@ const cardStyle: React.CSSProperties = {
   color: '#1E2A32',
 }
 
+const quickCardStyle: React.CSSProperties = {
+  backgroundColor: '#FFFFFF',
+  border: '1px solid #E3E7E4',
+  borderRadius: '14px',
+  padding: '16px 18px',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+  gap: '10px',
+  color: '#1E2A32',
+}
+
+const pillLinkStyle: React.CSSProperties = {
+  display: 'inline-block',
+  backgroundColor: '#F6F7F5',
+  color: '#0F3B4C',
+  border: '1px solid #D5DBD7',
+  borderRadius: '9999px',
+  padding: '4px 10px',
+  fontSize: '12px',
+  fontWeight: 600,
+  textDecoration: 'none',
+}
+
 export default function DashboardClient({
   initialData,
   ownerName,
@@ -55,6 +79,7 @@ export default function DashboardClient({
   ownerName: string
 }) {
   const [data, setData] = useState<DashboardSummaryData>(initialData)
+  const [showGuide, setShowGuide] = useState(false)
 
   const refreshSummary = async () => {
     try {
@@ -85,6 +110,7 @@ export default function DashboardClient({
 
   return (
     <div style={{ padding: '24px 32px', maxWidth: '1240px', margin: '0 auto' }}>
+      {/* Welcome & Top Actions */}
       <div
         style={{
           display: 'flex',
@@ -92,15 +118,15 @@ export default function DashboardClient({
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: '16px',
-          marginBottom: '24px',
+          marginBottom: '22px',
         }}
       >
         <div>
           <h1 style={{ margin: 0, fontSize: '26px', color: '#0F3B4C' }}>
-            ZAWADI HOMES Control Room
+            Welcome, {ownerName}
           </h1>
-          <p style={{ margin: '4px 0 0 0', color: '#5F6B73', fontSize: '14px' }}>
-            Welcome back, {ownerName}. Overview updates automatically every 60 seconds.
+          <p style={{ margin: '6px 0 0 0', color: '#5F6B73', fontSize: '14px' }}>
+            Manage your listings, website pages, client requests, and rental records from one place.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -109,14 +135,29 @@ export default function DashboardClient({
             style={{
               backgroundColor: '#0F3B4C',
               color: '#FFFFFF',
-              padding: '9px 16px',
+              padding: '10px 18px',
+              borderRadius: '10px',
+              fontSize: '13px',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            + Add a New Property
+          </a>
+          <a
+            href="/zawa/admin/collections/media/create"
+            style={{
+              backgroundColor: '#FFFFFF',
+              color: '#0F3B4C',
+              border: '1px solid #D5DBD7',
+              padding: '10px 16px',
               borderRadius: '10px',
               fontSize: '13px',
               fontWeight: 500,
               textDecoration: 'none',
             }}
           >
-            Add property
+            Upload Photos
           </a>
           <a
             href="/"
@@ -126,15 +167,194 @@ export default function DashboardClient({
               backgroundColor: '#FFFFFF',
               color: '#0F3B4C',
               border: '1px solid #0F3B4C',
-              padding: '9px 16px',
+              padding: '10px 16px',
               borderRadius: '10px',
               fontSize: '13px',
               fontWeight: 500,
               textDecoration: 'none',
             }}
           >
-            View live site
+            View Live Website
           </a>
+        </div>
+      </div>
+
+      {/* Quick Actions Grid for Non-Technical Daily Use */}
+      <div
+        style={{
+          backgroundColor: '#FFFFFF',
+          border: '1px solid #E3E7E4',
+          borderRadius: '16px',
+          padding: '20px',
+          marginBottom: '24px',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '12px',
+            marginBottom: '14px',
+          }}
+        >
+          <div>
+            <h2 style={{ margin: 0, fontSize: '17px', color: '#0F3B4C' }}>
+              What would you like to do?
+            </h2>
+            <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#5F6B73' }}>
+              Pick any shortcut below instead of searching through the side menu.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowGuide((prev) => !prev)}
+            style={{
+              backgroundColor: '#F6F7F5',
+              color: '#0F3B4C',
+              border: '1px solid #D5DBD7',
+              borderRadius: '8px',
+              padding: '7px 12px',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            {showGuide ? 'Hide 4-step property guide' : 'How to add a property (4 easy steps)'}
+          </button>
+        </div>
+
+        {showGuide && (
+          <div
+            style={{
+              backgroundColor: '#F6F7F5',
+              border: '1px solid #E3E7E4',
+              borderRadius: '12px',
+              padding: '14px 16px',
+              marginBottom: '16px',
+              fontSize: '13px',
+              color: '#1E2A32',
+              lineHeight: 1.6,
+            }}
+          >
+            <strong style={{ color: '#0F3B4C', display: 'block', marginBottom: '6px' }}>
+              Adding a new property takes less than 2 minutes:
+            </strong>
+            <div>
+              1. <strong>Essentials &amp; Price:</strong> Enter the English Title, choose For Sale or
+              For Rent, pick Property Type, enter the Price, and write a short Description. (Leave
+              French blank if you only have English right now.)
+            </div>
+            <div>
+              2. <strong>Photos &amp; Video:</strong> Add your house photos. The first photo becomes
+              the cover image, and the ZAWADI HOMES watermark is applied automatically.
+            </div>
+            <div>
+              3. <strong>Location &amp; Features:</strong> Pick the District and Sector, add bedrooms
+              / bathrooms (or plot size for land), and tick any amenities.
+            </div>
+            <div>
+              4. <strong>Publish:</strong> In the right sidebar, check{' '}
+              <strong>Show on Website (Published)</strong> and click <strong>Save</strong>.
+            </div>
+          </div>
+        )}
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '12px',
+          }}
+        >
+          <div style={quickCardStyle}>
+            <div>
+              <div style={{ fontWeight: 600, color: '#0F3B4C', fontSize: '15px' }}>
+                Add or Edit Properties
+              </div>
+              <div style={{ fontSize: '12px', color: '#5F6B73', marginTop: '4px', lineHeight: 1.45 }}>
+                Post new houses, apartments, or land, update prices, or mark listings Reserved/Sold.
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <a href="/zawa/admin/collections/properties/create" style={pillLinkStyle}>
+                + New Property
+              </a>
+              <a href="/zawa/admin/collections/properties" style={pillLinkStyle}>
+                All Properties
+              </a>
+              <a href="/zawa/admin/collections/developments" style={pillLinkStyle}>
+                Developments
+              </a>
+            </div>
+          </div>
+
+          <div style={quickCardStyle}>
+            <div>
+              <div style={{ fontWeight: 600, color: '#0F3B4C', fontSize: '15px' }}>
+                Website Pages &amp; Photos
+              </div>
+              <div style={{ fontSize: '12px', color: '#5F6B73', marginTop: '4px', lineHeight: 1.45 }}>
+                Edit Home, About, Contact, Fees, or upload images for pages and listings.
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <a href="/zawa/admin/collections/pages" style={pillLinkStyle}>
+                Website Pages
+              </a>
+              <a href="/zawa/admin/collections/media" style={pillLinkStyle}>
+                Photos &amp; Images
+              </a>
+              <a href="/zawa/admin/globals/navigation" style={pillLinkStyle}>
+                Menus &amp; Footer
+              </a>
+            </div>
+          </div>
+
+          <div style={quickCardStyle}>
+            <div>
+              <div style={{ fontWeight: 600, color: '#0F3B4C', fontSize: '15px' }}>
+                Services, Team &amp; Reviews
+              </div>
+              <div style={{ fontSize: '12px', color: '#5F6B73', marginTop: '4px', lineHeight: 1.45 }}>
+                Update company services, team member bios and portraits, or client testimonials.
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <a href="/zawa/admin/collections/services" style={pillLinkStyle}>
+                Services
+              </a>
+              <a href="/zawa/admin/collections/team-members" style={pillLinkStyle}>
+                Team Members
+              </a>
+              <a href="/zawa/admin/collections/testimonials" style={pillLinkStyle}>
+                Testimonials
+              </a>
+            </div>
+          </div>
+
+          <div style={quickCardStyle}>
+            <div>
+              <div style={{ fontWeight: 600, color: '#0F3B4C', fontSize: '15px' }}>
+                Settings &amp; Client Requests
+              </div>
+              <div style={{ fontSize: '12px', color: '#5F6B73', marginTop: '4px', lineHeight: 1.45 }}>
+                Update WhatsApp/phone, USD rate, follow up on leads, or send owner PDF reports.
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <a href="/zawa/admin/globals/settings" style={pillLinkStyle}>
+                Phone &amp; USD Rate
+              </a>
+              <a href="/zawa/admin/collections/intents" style={pillLinkStyle}>
+                WhatsApp Requests
+              </a>
+              <a href="/zawa/admin/collections/owners" style={pillLinkStyle}>
+                Owners &amp; Reports
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -150,7 +370,7 @@ export default function DashboardClient({
           }}
         >
           <div style={{ fontWeight: 700, color: '#B5523B', marginBottom: '8px', fontSize: '14px' }}>
-            Urgent maintenance attention ({data.urgentMaintenance.length})
+            Urgent repairs needing attention ({data.urgentMaintenance.length})
           </div>
           {data.urgentMaintenance.map((m) => (
             <div
@@ -170,7 +390,7 @@ export default function DashboardClient({
                 href={`/zawa/admin/collections/maintenance/${m.id}`}
                 style={{ color: '#0F3B4C', fontWeight: 600 }}
               >
-                Open
+                Open Repair
               </a>
             </div>
           ))}
@@ -193,7 +413,7 @@ export default function DashboardClient({
           <strong style={{ fontSize: '26px', color: '#0F3B4C' }}>
             {data.visitorsToday} / {data.visitorsLast7Days}
           </strong>
-          <span style={{ fontSize: '12px', color: '#5E8C8A' }}>Unique non-bot visits</span>
+          <span style={{ fontSize: '12px', color: '#5E8C8A' }}>Real human visits</span>
         </a>
 
         <a href="/zawa/admin/collections/intents" style={cardStyle}>
@@ -206,7 +426,7 @@ export default function DashboardClient({
 
         <a href="/zawa/admin/collections/inquiries" style={cardStyle}>
           <span style={{ fontSize: '12px', color: '#5F6B73', fontWeight: 600 }}>
-            NEW INQUIRIES &amp; MEETINGS
+            NEW MESSAGES &amp; MEETINGS
           </span>
           <strong style={{ fontSize: '26px', color: '#0F3B4C' }}>{data.newInquiries}</strong>
           <span style={{ fontSize: '12px', color: '#5E8C8A' }}>Awaiting reply</span>
@@ -219,7 +439,7 @@ export default function DashboardClient({
           <strong style={{ fontSize: '26px', color: '#0F3B4C' }}>
             {data.confirmedSubscribers} / {data.pendingSubscribers}
           </strong>
-          <span style={{ fontSize: '12px', color: '#5E8C8A' }}>Double opt-in list</span>
+          <span style={{ fontSize: '12px', color: '#5E8C8A' }}>Email newsletter list</span>
         </a>
 
         <a href="/zawa/admin/collections/leases" style={cardStyle}>
@@ -232,7 +452,7 @@ export default function DashboardClient({
 
         <a href="/zawa/admin/collections/maintenance" style={cardStyle}>
           <span style={{ fontSize: '12px', color: '#5F6B73', fontWeight: 600 }}>
-            OPEN MAINTENANCE REQUESTS
+            OPEN REPAIRS
           </span>
           <strong style={{ fontSize: '26px', color: '#0F3B4C' }}>
             {data.openMaintenanceCount}
@@ -337,7 +557,7 @@ export default function DashboardClient({
         </div>
         {data.notifications.length === 0 ? (
           <p style={{ margin: 0, fontSize: '14px', color: '#5F6B73' }}>
-            All unread notifications have been reviewed.
+            You are all caught up — no unread alerts right now.
           </p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

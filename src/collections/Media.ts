@@ -7,8 +7,40 @@ import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024 // 25 MB (Section 7.2)
 
+const USAGE_DEFAULT_ALTS: Record<string, string> = {
+  property: 'ZAWADI HOMES property photo',
+  development: 'ZAWADI HOMES development photo',
+  team: 'ZAWADI HOMES team portrait',
+  testimonial: 'ZAWADI HOMES client photo',
+  general: 'ZAWADI HOMES website image',
+}
+
+function buildFriendlyAlt(originalName: string | undefined, usage: string): string {
+  if (originalName) {
+    const base = path.basename(originalName, path.extname(originalName))
+    const cleaned = base
+      .replace(/[_-]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+    // Ignore purely numeric / camera-style IDs such as IMG_1234 or UUIDs
+    const looksGeneric =
+      !cleaned ||
+      cleaned.length < 3 ||
+      /^(img|dsc|pxl|photo|image|whatsapp|screenshot)[\s0-9a-f-]*$/i.test(cleaned) ||
+      /^[0-9a-f]{8,}$/i.test(cleaned.replace(/\s+/g, ''))
+    if (!looksGeneric) {
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
+    }
+  }
+  return USAGE_DEFAULT_ALTS[usage] || 'ZAWADI HOMES photo'
+}
+
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Photo',
+    plural: 'Photos & Images',
+  },
   upload: {
     staticDir: process.env.MEDIA_PRIVATE_DIR || './storage/private-media',
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
@@ -22,6 +54,8 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'alt',
     group: 'Website',
+    description:
+      'Upload photos here or directly inside a property. Property and development photos are resized and watermarked automatically.',
     defaultColumns: ['alt', 'usage', 'processingStatus', 'updatedAt'],
   },
   access: {
@@ -43,13 +77,17 @@ export const Media: CollectionConfig = {
           const safeExt = ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif'].includes(rawExt)
             ? rawExt
             : '.jpg'
+          ;(args as any).req.context = {
+            ...((args as any).req.context || {}),
+            originalUploadName: origName,
+          }
           ;(args as any).req.file.name = `${crypto.randomUUID()}${safeExt}`
         }
         return args
       },
     ],
     beforeValidate: [
-      ({ data, req }) => {
+      ({ data, req, originalDoc }) => {
         if (!data) return data
 
         const fileSize = (req as any)?.file?.size || data.filesize
@@ -57,15 +95,12 @@ export const Media: CollectionConfig = {
           throwValidationError('media', 'filesize', 'File exceeds the 25 MB upload limit.', req)
         }
 
-        const usage = data.usage || 'property'
-        if ((usage === 'property' || usage === 'development') && (!data.alt || !String(data.alt).trim())) {
-          // Provide helpful validation message matching Section 7.2
-          throwValidationError(
-            'media',
-            'alt',
-            'Alt text is required for property and development photos.',
-            req
-          )
+        const usage = String(data.usage || originalDoc?.usage || 'property')
+        const currentAlt = typeof data.alt === 'string' ? data.alt.trim() : ''
+        const existingAlt = typeof originalDoc?.alt === 'string' ? originalDoc.alt.trim() : ''
+        if (!currentAlt && !existingAlt) {
+          const origName = (req as any)?.context?.originalUploadName as string | undefined
+          data.alt = buildFriendlyAlt(origName, usage)
         }
 
         return data
@@ -139,43 +174,58 @@ export const Media: CollectionConfig = {
   },
   fields: [
     {
-      name: 'alt',
-      type: 'text',
-      localized: true,
-      required: false,
-      admin: {
-        description: 'Required for property and development photos (describes the image cleanly).',
-      },
-    },
-    {
       name: 'usage',
+      label: 'Where is this photo used?',
       type: 'select',
       required: true,
       options: [
-        { label: 'Property Photo (Watermarked)', value: 'property' },
-        { label: 'Development Photo (Watermarked)', value: 'development' },
-        { label: 'Team Member Photo', value: 'team' },
-        { label: 'Testimonial Photo', value: 'testimonial' },
-        { label: 'General / Block Photo', value: 'general' },
+        { label: 'Property Listing Photo (Watermarked automatically)', value: 'property' },
+        { label: 'Development Photo (Watermarked automatically)', value: 'development' },
+        { label: 'Team Member Portrait (No watermark)', value: 'team' },
+        { label: 'Client Testimonial Photo (No watermark)', value: 'testimonial' },
+        { label: 'Website Page / Banner Photo (No watermark)', value: 'general' },
       ],
       defaultValue: 'property',
     },
     {
-      name: 'derivatives',
-      type: 'array',
+      name: 'alt',
+      label: 'Photo Description (Optional — auto-filled if left blank)',
+      type: 'text',
+      localized: true,
+      required: false,
       admin: {
-        readOnly: true,
+        description:
+          'Short label describing the photo (for example: "Kibagabaga Villa Living Room"). Leave blank to fill automatically.',
+      },
+    },
+    {
+      type: 'collapsible',
+      label: 'Generated Web Sizes (Automatic)',
+      admin: {
+        initCollapsed: true,
+        condition: (data) => Boolean(data?.id),
+        description: 'AVIF and WebP sizes created automatically for fast loading.',
       },
       fields: [
-        { name: 'size', type: 'text' },
-        { name: 'format', type: 'text' },
-        { name: 'url', type: 'text' },
-        { name: 'width', type: 'number' },
-        { name: 'height', type: 'number' },
+        {
+          name: 'derivatives',
+          type: 'array',
+          admin: {
+            readOnly: true,
+          },
+          fields: [
+            { name: 'size', type: 'text' },
+            { name: 'format', type: 'text' },
+            { name: 'url', type: 'text' },
+            { name: 'width', type: 'number' },
+            { name: 'height', type: 'number' },
+          ],
+        },
       ],
     },
     {
       name: 'processingStatus',
+      label: 'Processing Status',
       type: 'select',
       defaultValue: 'queued',
       options: [
@@ -184,14 +234,18 @@ export const Media: CollectionConfig = {
         { label: 'Failed', value: 'failed' },
       ],
       admin: {
+        position: 'sidebar',
         readOnly: true,
       },
     },
     {
       name: 'processingError',
+      label: 'Processing Error',
       type: 'text',
       admin: {
+        position: 'sidebar',
         readOnly: true,
+        condition: (data) => data?.processingStatus === 'failed',
       },
     },
   ],

@@ -4,9 +4,15 @@ import { writeAuditLog } from '@/lib/audit'
 
 export const Subscribers: CollectionConfig = {
   slug: 'subscribers',
+  labels: {
+    singular: 'Subscriber',
+    plural: 'Newsletter Subscribers',
+  },
   admin: {
     useAsTitle: 'email',
     group: 'Requests',
+    description:
+      'Confirmed and pending email subscribers. Click "Export CSV" above to download the full list.',
     defaultColumns: ['email', 'name', 'locale', 'status', 'confirmedAt'],
     components: {
       beforeListTable: ['/components/admin/SubscribersExportButton'],

@@ -4,9 +4,15 @@ import { writeAuditLog } from '@/lib/audit'
 
 export const Campaigns: CollectionConfig = {
   slug: 'campaigns',
+  labels: {
+    singular: 'Newsletter Campaign',
+    plural: 'Email Newsletters',
+  },
   admin: {
     useAsTitle: 'subject',
     group: 'Requests',
+    description:
+      'Step 1: Write Subject and Message (switch to FR at top for French). Step 2: Click Save. Step 3: Click "Send to confirmed subscribers".',
     defaultColumns: ['subject', 'status', 'recipientCount', 'sentAt'],
     components: {
       edit: {
@@ -36,10 +42,23 @@ export const Campaigns: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'subject', type: 'text', localized: true, required: true },
-    { name: 'body', type: 'richText', localized: true, required: true },
+    {
+      name: 'subject',
+      label: 'Email Subject Line',
+      type: 'text',
+      localized: true,
+      required: true,
+    },
+    {
+      name: 'body',
+      label: 'Newsletter Message',
+      type: 'richText',
+      localized: true,
+      required: true,
+    },
     {
       name: 'status',
+      label: 'Delivery Status',
       type: 'select',
       defaultValue: 'draft',
       options: [
@@ -47,9 +66,20 @@ export const Campaigns: CollectionConfig = {
         { label: 'Sending', value: 'sending' },
         { label: 'Sent', value: 'sent' },
       ],
-      admin: { readOnly: true },
+      admin: { position: 'sidebar', readOnly: true },
     },
-    { name: 'sentAt', type: 'date', admin: { readOnly: true } },
-    { name: 'recipientCount', type: 'number', defaultValue: 0, admin: { readOnly: true } },
+    {
+      name: 'sentAt',
+      label: 'Sent Date',
+      type: 'date',
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
+      name: 'recipientCount',
+      label: 'Subscribers Sent To',
+      type: 'number',
+      defaultValue: 0,
+      admin: { position: 'sidebar', readOnly: true },
+    },
   ],
 }

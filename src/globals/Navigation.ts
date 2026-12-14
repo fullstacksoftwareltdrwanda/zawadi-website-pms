@@ -5,8 +5,10 @@ import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
+  label: 'Menus & Footer',
   admin: {
     group: 'Website',
+    description: 'Edit the top menu links and footer text shown across the public website.',
   },
   access: {
     read: ({ req }) => {
@@ -33,27 +35,40 @@ export const Navigation: GlobalConfig = {
   fields: [
     {
       name: 'headerLinks',
+      label: 'Top Header Menu Links (Up to 6)',
       type: 'array',
       maxRows: 6,
+      admin: {
+        description:
+          'Links shown in the top bar. Switch the locale toggle at the top to translate labels into French.',
+      },
       fields: [
-        { name: 'label', type: 'text', localized: true, required: true },
         {
-          name: 'type',
-          type: 'select',
-          defaultValue: 'url',
-          options: [
-            { label: 'URL', value: 'url' },
-            { label: 'Page', value: 'page' },
+          type: 'row',
+          fields: [
+            { name: 'label', label: 'Button / Link Text', type: 'text', localized: true, required: true },
+            {
+              name: 'type',
+              label: 'Link Destination Type',
+              type: 'select',
+              defaultValue: 'url',
+              options: [
+                { label: 'Web Path (e.g. /properties)', value: 'url' },
+                { label: 'Website Page', value: 'page' },
+              ],
+            },
           ],
         },
         {
           name: 'page',
+          label: 'Select Website Page',
           type: 'relationship',
           relationTo: 'pages',
           admin: { condition: (_, siblingData) => siblingData?.type === 'page' },
         },
         {
           name: 'url',
+          label: 'Web Path or URL',
           type: 'text',
           admin: { condition: (_, siblingData) => siblingData?.type !== 'page' },
         },
@@ -61,21 +76,29 @@ export const Navigation: GlobalConfig = {
     },
     {
       name: 'footerColumns',
+      label: 'Footer Link Columns',
       type: 'array',
       fields: [
-        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'title', label: 'Column Heading', type: 'text', localized: true, required: true },
         {
           name: 'links',
+          label: 'Links in Column',
           type: 'array',
           fields: [
-            { name: 'label', type: 'text', localized: true, required: true },
-            { name: 'url', type: 'text', required: true },
+            {
+              type: 'row',
+              fields: [
+                { name: 'label', label: 'Link Text', type: 'text', localized: true, required: true },
+                { name: 'url', label: 'Web Path or URL', type: 'text', required: true },
+              ],
+            },
           ],
         },
       ],
     },
     {
       name: 'footerText',
+      label: 'Footer Bottom Line',
       type: 'text',
       localized: true,
       defaultValue: 'ZAWADI HOMES · Kigali, Rwanda · info@zawa.rw · +250 788 211 515',

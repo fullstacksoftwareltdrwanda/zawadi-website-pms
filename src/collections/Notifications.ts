@@ -3,9 +3,14 @@ import { isAdmin } from '@/lib/access'
 
 export const Notifications: CollectionConfig = {
   slug: 'notifications',
+  labels: {
+    singular: 'Alert',
+    plural: 'Alerts & Reminders',
+  },
   admin: {
     useAsTitle: 'message',
     group: 'Requests',
+    description: 'Unread notifications shown on your Dashboard.',
     defaultColumns: ['kind', 'message', 'read', 'createdAt'],
   },
   access: {

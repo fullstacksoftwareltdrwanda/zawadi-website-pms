@@ -14,6 +14,10 @@ function hashSecretValue(value: string): string {
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: {
+    singular: 'Admin Account',
+    plural: 'Admin Account',
+  },
   auth: {
     tokenExpiration: 28800, // 8 hours
     maxLoginAttempts: 5,
@@ -22,6 +26,7 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Settings',
+    description: 'Update your display name, sign-in email, profile photo, or password.',
   },
   access: {
     admin: ({ req }) => Boolean(req.user),

@@ -9,9 +9,15 @@ const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024 // 10 MB (Section 7.20)
 
 export const Owners: CollectionConfig = {
   slug: 'owners',
+  labels: {
+    singular: 'Property Owner',
+    plural: 'Property Owners',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Management',
+    description:
+      'Private landlord contacts. Open any saved owner to download or email their monthly PDF report.',
     defaultColumns: ['name', 'phone', 'email'],
     components: {
       edit: {
@@ -54,18 +60,28 @@ export const Owners: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
-    { name: 'phone', type: 'text', required: true },
-    { name: 'email', type: 'email' },
-    { name: 'notes', type: 'textarea' },
+    { name: 'name', label: 'Owner Full Name', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'phone', label: 'Phone / WhatsApp', type: 'text', required: true },
+        { name: 'email', label: 'Email (Used for PDF Reports)', type: 'email' },
+      ],
+    },
+    { name: 'notes', label: 'Private Notes', type: 'textarea' },
   ],
 }
 
 export const Tenants: CollectionConfig = {
   slug: 'tenants',
+  labels: {
+    singular: 'Tenant',
+    plural: 'Tenants',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Management',
+    description: 'Private tenant contact directory (never visible on the public website).',
     defaultColumns: ['name', 'phone', 'email'],
   },
   access: {
@@ -103,18 +119,28 @@ export const Tenants: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
-    { name: 'phone', type: 'text', required: true },
-    { name: 'email', type: 'email' },
-    { name: 'notes', type: 'textarea' },
+    { name: 'name', label: 'Tenant Full Name', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'phone', label: 'Phone / WhatsApp', type: 'text', required: true },
+        { name: 'email', label: 'Email (Optional)', type: 'email' },
+      ],
+    },
+    { name: 'notes', label: 'Private Notes', type: 'textarea' },
   ],
 }
 
 export const Units: CollectionConfig = {
   slug: 'units',
+  labels: {
+    singular: 'Unit',
+    plural: 'Units',
+  },
   admin: {
     useAsTitle: 'label',
     group: 'Management',
+    description: 'Optional sub-units (like Apartment 1A, Floor 2) inside a larger property.',
     defaultColumns: ['label', 'property', 'floor', 'status'],
   },
   access: {
@@ -152,29 +178,41 @@ export const Units: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'property', type: 'relationship', relationTo: 'properties', required: true },
-    { name: 'label', type: 'text', required: true },
-    { name: 'floor', type: 'text' },
+    { name: 'property', label: 'Property', type: 'relationship', relationTo: 'properties', required: true },
     {
-      name: 'status',
-      type: 'select',
-      defaultValue: 'vacant',
-      options: [
-        { label: 'Vacant', value: 'vacant' },
-        { label: 'Occupied', value: 'occupied' },
-        { label: 'Reserved', value: 'reserved' },
-        { label: 'Maintenance', value: 'maintenance' },
+      type: 'row',
+      fields: [
+        { name: 'label', label: 'Unit Name / Number (e.g. Apt 2B)', type: 'text', required: true },
+        { name: 'floor', label: 'Floor (Optional)', type: 'text' },
+        {
+          name: 'status',
+          label: 'Unit Status',
+          type: 'select',
+          defaultValue: 'vacant',
+          options: [
+            { label: 'Vacant', value: 'vacant' },
+            { label: 'Occupied', value: 'occupied' },
+            { label: 'Reserved', value: 'reserved' },
+            { label: 'Maintenance', value: 'maintenance' },
+          ],
+        },
       ],
     },
-    { name: 'notes', type: 'textarea' },
+    { name: 'notes', label: 'Private Notes', type: 'textarea' },
   ],
 }
 
 export const Leases: CollectionConfig = {
   slug: 'leases',
+  labels: {
+    singular: 'Lease',
+    plural: 'Leases',
+  },
   admin: {
     useAsTitle: 'id',
     group: 'Management',
+    description:
+      'Saving an active lease automatically marks a rental property as Occupied and reminds you 60 days before it ends.',
     defaultColumns: ['property', 'tenant', 'startDate', 'endDate', 'rentAmount', 'status'],
   },
   access: {
@@ -277,21 +315,45 @@ export const Leases: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'property', type: 'relationship', relationTo: 'properties', required: true },
-    { name: 'unit', type: 'relationship', relationTo: 'units' },
-    { name: 'tenant', type: 'relationship', relationTo: 'tenants', required: true },
-    { name: 'startDate', type: 'date', required: true },
-    { name: 'endDate', type: 'date', required: true },
-    { name: 'rentAmount', type: 'number', required: true, min: 1 },
-    { name: 'rentCurrency', type: 'select', options: ['RWF', 'USD'], defaultValue: 'RWF', required: true },
-    { name: 'rentPeriod', type: 'select', options: ['monthly', 'yearly'], defaultValue: 'monthly', required: true },
-    { name: 'depositAmount', type: 'number', min: 0 },
+    {
+      type: 'row',
+      fields: [
+        { name: 'property', label: 'Property', type: 'relationship', relationTo: 'properties', required: true },
+        { name: 'tenant', label: 'Tenant', type: 'relationship', relationTo: 'tenants', required: true },
+      ],
+    },
+    { name: 'unit', label: 'Specific Unit (Optional)', type: 'relationship', relationTo: 'units' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'startDate', label: 'Start Date', type: 'date', required: true },
+        { name: 'endDate', label: 'End Date', type: 'date', required: true },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'rentAmount', label: 'Rent Amount', type: 'number', required: true, min: 1 },
+        { name: 'rentCurrency', label: 'Currency', type: 'select', options: ['RWF', 'USD'], defaultValue: 'RWF', required: true },
+        { name: 'rentPeriod', label: 'Paid Every', type: 'select', options: [{ label: 'Month', value: 'monthly' }, { label: 'Year', value: 'yearly' }], defaultValue: 'monthly', required: true },
+      ],
+    },
+    { name: 'depositAmount', label: 'Security Deposit (Optional)', type: 'number', min: 0 },
     {
       name: 'status',
+      label: 'Lease Status (Auto)',
       type: 'select',
       defaultValue: 'upcoming',
-      options: ['upcoming', 'active', 'ended'],
-      admin: { readOnly: true },
+      options: [
+        { label: 'Upcoming', value: 'upcoming' },
+        { label: 'Active', value: 'active' },
+        { label: 'Ended', value: 'ended' },
+      ],
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Calculated automatically from Start Date and End Date.',
+      },
     },
     {
       name: 'reminderSent',
@@ -299,15 +361,20 @@ export const Leases: CollectionConfig = {
       defaultValue: false,
       hidden: true,
     },
-    { name: 'notes', type: 'textarea' },
+    { name: 'notes', label: 'Private Lease Notes', type: 'textarea' },
   ],
 }
 
 export const Maintenance: CollectionConfig = {
   slug: 'maintenance',
+  labels: {
+    singular: 'Repair & Maintenance',
+    plural: 'Repairs & Maintenance',
+  },
   admin: {
     useAsTitle: 'title',
     group: 'Management',
+    description: 'Track repairs, technicians, and costs. Urgent open items appear on your Dashboard.',
     defaultColumns: ['title', 'property', 'priority', 'status', 'cost'],
   },
   access: {
@@ -354,45 +421,68 @@ export const Maintenance: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'property', type: 'relationship', relationTo: 'properties', required: true },
-    { name: 'unit', type: 'relationship', relationTo: 'units' },
-    { name: 'title', type: 'text', required: true },
-    { name: 'description', type: 'textarea' },
+    { name: 'title', label: 'What needs fixing?', type: 'text', required: true },
     {
-      name: 'priority',
-      type: 'select',
-      defaultValue: 'normal',
-      options: [
-        { label: 'Low', value: 'low' },
-        { label: 'Normal', value: 'normal' },
-        { label: 'Urgent', value: 'urgent' },
+      type: 'row',
+      fields: [
+        { name: 'property', label: 'Property', type: 'relationship', relationTo: 'properties', required: true },
+        { name: 'unit', label: 'Unit (Optional)', type: 'relationship', relationTo: 'units' },
       ],
-      required: true,
+    },
+    { name: 'description', label: 'Details', type: 'textarea' },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'priority',
+          label: 'Urgency',
+          type: 'select',
+          defaultValue: 'normal',
+          options: [
+            { label: 'Low', value: 'low' },
+            { label: 'Normal', value: 'normal' },
+            { label: 'Urgent', value: 'urgent' },
+          ],
+          required: true,
+        },
+        {
+          name: 'status',
+          label: 'Repair Status',
+          type: 'select',
+          defaultValue: 'open',
+          options: [
+            { label: 'Open', value: 'open' },
+            { label: 'In Progress', value: 'in_progress' },
+            { label: 'Done', value: 'done' },
+          ],
+          required: true,
+        },
+      ],
     },
     {
-      name: 'status',
-      type: 'select',
-      defaultValue: 'open',
-      options: [
-        { label: 'Open', value: 'open' },
-        { label: 'In Progress', value: 'in_progress' },
-        { label: 'Done', value: 'done' },
+      type: 'row',
+      fields: [
+        { name: 'vendorName', label: 'Technician / Vendor (Optional)', type: 'text' },
+        { name: 'cost', label: 'Cost (Optional)', type: 'number', min: 0 },
+        { name: 'costCurrency', label: 'Currency', type: 'select', options: ['RWF', 'USD'], defaultValue: 'RWF' },
       ],
-      required: true,
     },
-    { name: 'vendorName', type: 'text' },
-    { name: 'cost', type: 'number', min: 0 },
-    { name: 'costCurrency', type: 'select', options: ['RWF', 'USD'], defaultValue: 'RWF' },
-    { name: 'openedAt', type: 'date', defaultValue: () => new Date().toISOString() },
-    { name: 'closedAt', type: 'date' },
+    { name: 'openedAt', label: 'Opened Date', type: 'date', defaultValue: () => new Date().toISOString(), admin: { position: 'sidebar' } },
+    { name: 'closedAt', label: 'Completed Date', type: 'date', admin: { position: 'sidebar' } },
   ],
 }
 
 export const Documents: CollectionConfig = {
   slug: 'documents',
+  labels: {
+    singular: 'Private Document',
+    plural: 'Private Documents',
+  },
   admin: {
     useAsTitle: 'title',
     group: 'Management',
+    description:
+      'Store private contracts, receipts, or PDFs (up to 10 MB). Only you can download them while signed in.',
     defaultColumns: ['title', 'property', 'owner', 'tenant', 'createdAt'],
   },
   upload: {
@@ -475,10 +565,20 @@ export const Documents: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'title', type: 'text', required: true },
-    { name: 'property', type: 'relationship', relationTo: 'properties' },
-    { name: 'lease', type: 'relationship', relationTo: 'leases' },
-    { name: 'owner', type: 'relationship', relationTo: 'owners' },
-    { name: 'tenant', type: 'relationship', relationTo: 'tenants' },
+    { name: 'title', label: 'Document Name', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'property', label: 'Property (Link at least one below)', type: 'relationship', relationTo: 'properties' },
+        { name: 'lease', label: 'Lease', type: 'relationship', relationTo: 'leases' },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'owner', label: 'Property Owner', type: 'relationship', relationTo: 'owners' },
+        { name: 'tenant', label: 'Tenant', type: 'relationship', relationTo: 'tenants' },
+      ],
+    },
   ],
 }

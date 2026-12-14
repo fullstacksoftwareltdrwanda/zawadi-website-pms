@@ -5,9 +5,15 @@ import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 
 export const Locations: CollectionConfig = {
   slug: 'locations',
+  labels: {
+    singular: 'District & Sector',
+    plural: 'Districts & Sectors',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Properties',
+    description:
+      'All 30 districts are already set up. Use this section mainly to add new sectors under a district.',
     defaultColumns: ['name', 'level', 'parent'],
   },
   access: {
@@ -23,11 +29,15 @@ export const Locations: CollectionConfig = {
     beforeValidate: [
       async ({ data, req, originalDoc }) => {
         if (!data) return data
-        if (!data.slug && data.name) {
-          data.slug = String(data.name)
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '')
+        const incomingSlug = typeof data.slug === 'string' ? data.slug.trim() : ''
+        const existingSlug = typeof originalDoc?.slug === 'string' ? originalDoc.slug.trim() : ''
+        const effectiveName = data.name ?? originalDoc?.name
+        if (!incomingSlug && !existingSlug && effectiveName) {
+          data.slug =
+            String(effectiveName)
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/(^-|-$)/g, '') || 'location'
         }
 
         const level = data.level || originalDoc?.level
@@ -93,33 +103,53 @@ export const Locations: CollectionConfig = {
   },
   fields: [
     {
-      name: 'name',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      index: true,
-    },
-    {
-      name: 'level',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'Province', value: 'province' },
-        { label: 'District', value: 'district' },
-        { label: 'Sector', value: 'sector' },
+      type: 'row',
+      fields: [
+        {
+          name: 'name',
+          label: 'Location Name',
+          type: 'text',
+          required: true,
+        },
+        {
+          name: 'level',
+          label: 'Level',
+          type: 'select',
+          required: true,
+          defaultValue: 'sector',
+          options: [
+            { label: 'Province', value: 'province' },
+            { label: 'District', value: 'district' },
+            { label: 'Sector', value: 'sector' },
+          ],
+        },
       ],
     },
     {
       name: 'parent',
+      label: 'Parent Province or District',
       type: 'relationship',
       relationTo: 'locations',
+      filterOptions: ({ data, siblingData }) => {
+        const level = (siblingData as any)?.level ?? (data as any)?.level
+        if (level === 'district') return { level: { equals: 'province' } }
+        if (level === 'sector') return { level: { equals: 'district' } }
+        return true
+      },
       admin: {
         condition: (data) => data.level === 'district' || data.level === 'sector',
-        description: 'District requires a Province; Sector requires a District.',
+        description: 'Pick the District (when adding a Sector) or Province (when adding a District).',
+      },
+    },
+    {
+      name: 'slug',
+      label: 'Web Filter Slug (Auto)',
+      type: 'text',
+      required: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Created automatically from the name if left blank.',
       },
     },
   ],

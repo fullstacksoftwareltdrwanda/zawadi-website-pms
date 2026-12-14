@@ -55,7 +55,7 @@ export default buildConfig({
       },
     },
     meta: {
-      titleSuffix: ' · ZAWADI HOMES Control Room',
+      titleSuffix: ' · ZAWADI HOMES',
       icons: [
         {
           rel: 'icon',
@@ -71,29 +71,34 @@ export default buildConfig({
     fallback: true,
   },
   collections: [
-    Users,
-    Media,
-    Locations,
-    Features,
+    // 1. Properties (most frequent daily actions)
     Properties,
     Developments,
+    Features,
+    Locations,
+    // 2. Website Content
     Pages,
+    Media,
     Services,
     TeamMembers,
     Testimonials,
+    // 3. Customer Requests & Newsletters
     Intents,
     Inquiries,
     Subscribers,
     Campaigns,
-    Visits,
     Notifications,
-    AuditLogs,
+    // 4. Property Management (Private PMS)
     Owners,
     Tenants,
     Units,
     Leases,
     Maintenance,
     Documents,
+    // 5. Settings & Logs
+    Users,
+    Visits,
+    AuditLogs,
   ],
   globals: [Settings, Navigation],
   jobs: {

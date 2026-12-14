@@ -4,12 +4,19 @@ import { computePriceRwf } from '@/lib/currency'
 import { isValidVirtualTourUrl } from '@/lib/validators'
 import { writeAuditLog } from '@/lib/audit'
 import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
+import { filterSectorsByDistrict, resolveUniqueSlug } from '@/lib/admin-helpers'
 
 export const Properties: CollectionConfig = {
   slug: 'properties',
+  labels: {
+    singular: 'Property',
+    plural: 'Properties',
+  },
   admin: {
     useAsTitle: 'title',
     group: 'Properties',
+    description:
+      'Add and manage houses, apartments, studios, offices, shops, and land. Set "Show on Website" on when ready to publish.',
     defaultColumns: ['reference', 'title', 'listingCategory', 'status', 'priceRwf', 'published'],
   },
   access: {
@@ -43,50 +50,27 @@ export const Properties: CollectionConfig = {
         }
 
         // 2. Auto slug from English title if empty
-        if (!data.slug && data.title) {
-          const titleStr =
-            typeof data.title === 'string'
-              ? data.title
-              : (data.title as any)?.en || 'property'
-          const baseSlug = titleStr
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '') || 'property'
-
-          let candidate = baseSlug
-          let suffix = 2
-          while (true) {
-            const exists = await req.payload.find({
-              collection: 'properties',
-              where: {
-                and: [
-                  { slug: { equals: candidate } },
-                  ...(originalDoc?.id ? [{ id: { not_equals: originalDoc.id } }] : []),
-                ],
-              },
-              limit: 1,
-              depth: 0,
-              overrideAccess: true,
-            })
-            if (exists.totalDocs === 0) break
-            candidate = `${baseSlug}-${suffix++}`
-          }
-          data.slug = candidate
+        const autoSlug = await resolveUniqueSlug({
+          payload: req.payload,
+          collection: 'properties',
+          incomingSlug: data.slug,
+          existingSlug: originalDoc?.slug,
+          sourceValue: data.title ?? originalDoc?.title,
+          fallback: 'property',
+          excludeId: originalDoc?.id,
+        })
+        if (autoSlug) {
+          data.slug = autoSlug
         }
 
-        // 3. Enforce pricePeriod rules (Section 7.5: Sale and land use total; Rent uses monthly or yearly)
+        // 3. Enforce pricePeriod rules cleanly (Sale/Land -> total; Rent -> monthly/yearly)
         const category = data.listingCategory || originalDoc?.listingCategory
         const propType = data.propertyType || originalDoc?.propertyType
         const period = data.pricePeriod || originalDoc?.pricePeriod
         if ((category === 'sale' || propType === 'land') && period !== 'total') {
           data.pricePeriod = 'total'
-        } else if (category === 'rent' && propType !== 'land' && period === 'total') {
-          throwValidationError(
-            'properties',
-            'pricePeriod',
-            'Rental properties must use a monthly or yearly price period.',
-            req
-          )
+        } else if (category === 'rent' && propType !== 'land' && (!period || period === 'total')) {
+          data.pricePeriod = 'monthly'
         }
 
         // 4. Plot size required for land
@@ -198,241 +182,162 @@ export const Properties: CollectionConfig = {
       type: 'tabs',
       tabs: [
         {
-          label: 'Basics',
-          description: 'Title, listing category, property type, and live visibility status.',
+          label: '1. Essentials & Price',
+          description: 'Title, type, price, and description — everything needed to describe the property.',
           fields: [
             {
               name: 'title',
+              label: 'Property Title',
               type: 'text',
               localized: true,
               required: true,
               admin: {
-                description: 'Required in English; use the locale switch at the top to add French.',
-              },
-            },
-            {
-              name: 'slug',
-              type: 'text',
-              required: true,
-              unique: true,
-              index: true,
-              admin: {
-                description: 'Auto-generated from English title if left blank.',
-              },
-            },
-            {
-              name: 'reference',
-              type: 'text',
-              required: true,
-              unique: true,
-              index: true,
-              admin: {
-                readOnly: true,
-                description: 'Unique ZAWADI HOMES reference code generated automatically.',
-              },
-            },
-            {
-              name: 'listingCategory',
-              type: 'select',
-              required: true,
-              options: [
-                { label: 'For Sale', value: 'sale' },
-                { label: 'For Rent', value: 'rent' },
-              ],
-            },
-            {
-              name: 'propertyType',
-              type: 'select',
-              required: true,
-              options: [
-                { label: 'House', value: 'house' },
-                { label: 'Apartment', value: 'apartment' },
-                { label: 'Studio', value: 'studio' },
-                { label: 'Office', value: 'office' },
-                { label: 'Commercial Store', value: 'commercial' },
-                { label: 'Land', value: 'land' },
-              ],
-            },
-            {
-              name: 'status',
-              type: 'select',
-              required: true,
-              defaultValue: 'available',
-              options: [
-                { label: 'Available', value: 'available' },
-                { label: 'Reserved', value: 'reserved' },
-                { label: 'Occupied', value: 'occupied' },
-                { label: 'Under Construction', value: 'under_construction' },
-                { label: 'Sold', value: 'sold' },
-                { label: 'Inactive', value: 'inactive' },
-              ],
-              admin: {
                 description:
-                  'Search shows Available, Reserved, and Under Construction. Sold and Occupied show a notice by direct link only.',
+                  'Example: "4-Bedroom Villa in Kibagabaga". Switch to FR at the top only if adding French.',
               },
             },
-          ],
-        },
-        {
-          label: 'Price & Fees',
-          description: 'Base price, currency, billing period, and transparent visit/booking fees.',
-          fields: [
             {
-              name: 'price',
-              type: 'number',
-              required: true,
-              min: 1,
-            },
-            {
-              name: 'currency',
-              type: 'select',
-              required: true,
-              defaultValue: 'RWF',
-              options: [
-                { label: 'RWF', value: 'RWF' },
-                { label: 'USD', value: 'USD' },
+              type: 'row',
+              fields: [
+                {
+                  name: 'listingCategory',
+                  label: 'Listing Type',
+                  type: 'select',
+                  required: true,
+                  options: [
+                    { label: 'For Sale', value: 'sale' },
+                    { label: 'For Rent', value: 'rent' },
+                  ],
+                },
+                {
+                  name: 'propertyType',
+                  label: 'Property Type',
+                  type: 'select',
+                  required: true,
+                  options: [
+                    { label: 'House', value: 'house' },
+                    { label: 'Apartment', value: 'apartment' },
+                    { label: 'Studio', value: 'studio' },
+                    { label: 'Office', value: 'office' },
+                    { label: 'Commercial Store', value: 'commercial' },
+                    { label: 'Land', value: 'land' },
+                  ],
+                },
               ],
             },
             {
-              name: 'pricePeriod',
-              type: 'select',
-              required: true,
-              defaultValue: 'total',
-              options: [
-                { label: 'Total', value: 'total' },
-                { label: 'Monthly', value: 'monthly' },
-                { label: 'Yearly', value: 'yearly' },
-              ],
-              admin: {
-                description: 'Sale and Land properties always use Total; Rentals use Monthly or Yearly.',
-              },
-            },
-            {
-              name: 'priceRwf',
-              type: 'number',
-              index: true,
-              admin: {
-                readOnly: true,
-                description: 'Computed automatically from price, currency, and Settings rate.',
-              },
-            },
-            {
-              name: 'visitFee',
-              type: 'number',
-              defaultValue: 0,
-              min: 0,
-              admin: {
-                description: 'Set 0 to show "No visit fee".',
-              },
-            },
-            {
-              name: 'bookingFee',
-              type: 'number',
-              defaultValue: 0,
-              min: 0,
-              admin: {
-                description: 'Set 0 to show "No booking fee".',
-              },
-            },
-            {
-              name: 'feeCurrency',
-              type: 'select',
-              defaultValue: 'RWF',
-              options: [
-                { label: 'RWF', value: 'RWF' },
-                { label: 'USD', value: 'USD' },
+              type: 'row',
+              fields: [
+                {
+                  name: 'price',
+                  label: 'Price',
+                  type: 'number',
+                  required: true,
+                  min: 1,
+                },
+                {
+                  name: 'currency',
+                  label: 'Currency',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'RWF',
+                  options: [
+                    { label: 'RWF', value: 'RWF' },
+                    { label: 'USD', value: 'USD' },
+                  ],
+                },
+                {
+                  name: 'pricePeriod',
+                  label: 'Rent Billing Period',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'total',
+                  options: [
+                    { label: 'Total', value: 'total' },
+                    { label: 'Monthly', value: 'monthly' },
+                    { label: 'Yearly', value: 'yearly' },
+                  ],
+                  admin: {
+                    condition: (data) =>
+                      data.listingCategory === 'rent' && data.propertyType !== 'land',
+                    description: 'Choose Monthly or Yearly for rentals.',
+                  },
+                },
               ],
             },
-          ],
-        },
-        {
-          label: 'Location',
-          description: 'District, optional sector, and Google Maps coordinates.',
-          fields: [
             {
-              name: 'district',
-              type: 'relationship',
-              relationTo: 'locations',
-              filterOptions: { level: { equals: 'district' } },
+              name: 'description',
+              label: 'Property Description',
+              type: 'textarea',
+              localized: true,
               required: true,
-            },
-            {
-              name: 'sector',
-              type: 'relationship',
-              relationTo: 'locations',
-              filterOptions: { level: { equals: 'sector' } },
-            },
-            {
-              name: 'latitude',
-              type: 'number',
               admin: {
-                description: 'Right-click the spot on Google Maps and copy the two numbers.',
+                description: 'Highlight key features, nearby landmarks, and neighborhood details.',
               },
             },
             {
-              name: 'longitude',
-              type: 'number',
+              type: 'collapsible',
+              label: 'Visit & Booking Fees (Optional — leave 0 for no fee)',
               admin: {
-                description: 'Right-click the spot on Google Maps and copy the two numbers.',
+                initCollapsed: true,
+                description:
+                  'Leave at 0 to display "No visit fee" / "No booking fee" on the public listing.',
               },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'visitFee',
+                      label: 'Visit Fee',
+                      type: 'number',
+                      defaultValue: 0,
+                      min: 0,
+                    },
+                    {
+                      name: 'bookingFee',
+                      label: 'Booking Fee',
+                      type: 'number',
+                      defaultValue: 0,
+                      min: 0,
+                    },
+                    {
+                      name: 'feeCurrency',
+                      label: 'Fee Currency',
+                      type: 'select',
+                      defaultValue: 'RWF',
+                      options: [
+                        { label: 'RWF', value: 'RWF' },
+                        { label: 'USD', value: 'USD' },
+                      ],
+                    },
+                  ],
+                },
+              ],
             },
           ],
         },
         {
-          label: 'Details',
-          description: 'Property dimensions, rooms, amenities, and optional linked development.',
-          fields: [
-            {
-              name: 'plotSizeSqm',
-              type: 'number',
-              admin: {
-                condition: (data) => data.propertyType === 'land',
-                description: 'Required for Land listings (area in square metres).',
-              },
-            },
-            {
-              name: 'bedrooms',
-              type: 'number',
-              admin: {
-                condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
-              },
-            },
-            {
-              name: 'bathrooms',
-              type: 'number',
-              admin: {
-                condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
-              },
-            },
-            {
-              name: 'features',
-              type: 'relationship',
-              relationTo: 'features',
-              hasMany: true,
-            },
-            {
-              name: 'development',
-              type: 'relationship',
-              relationTo: 'developments',
-            },
-          ],
-        },
-        {
-          label: 'Photos',
+          label: '2. Photos & Video',
           description:
-            'Upload property photos. The first photo is the cover; all property photos receive the ZAWADI HOMES watermark.',
+            'Upload photos from your computer or phone. The first photo is the cover image, and the ZAWADI HOMES watermark is added automatically.',
           fields: [
             {
               name: 'gallery',
+              label: 'Property Photos',
               type: 'array',
-              required: true,
+              labels: {
+                singular: 'Photo',
+                plural: 'Photos',
+              },
               admin: {
                 description:
-                  'First photo serves as the cover. At least one photo is required before publishing.',
+                  'First photo becomes the cover photo. Drag rows to reorder. At least 1 photo is required before publishing.',
               },
               fields: [
                 {
                   name: 'photo',
+                  label: 'Photo',
                   type: 'upload',
                   relationTo: 'media',
                   filterOptions: { usage: { equals: 'property' } },
@@ -440,71 +345,217 @@ export const Properties: CollectionConfig = {
                 },
               ],
             },
-          ],
-        },
-        {
-          label: 'Description & Tour',
-          description: 'Property narrative (English and French) and optional virtual walkthrough embed.',
-          fields: [
-            {
-              name: 'description',
-              type: 'textarea',
-              localized: true,
-              required: true,
-            },
             {
               name: 'virtualTourUrl',
+              label: 'Video / Virtual Tour Link (Optional)',
               type: 'text',
               admin: {
                 description:
-                  'Optional https:// link from youtube.com, youtu.be, vimeo.com, or my.matterport.com.',
+                  'Optional HTTPS link from YouTube, Vimeo, or Matterport (example: https://youtu.be/...).',
               },
             },
           ],
         },
         {
-          label: 'Publish',
-          description: 'Control live visibility, featured placement, private owner link, and search SEO.',
+          label: '3. Location & Features',
+          description: 'Where the property is located, room counts or plot size, and amenities.',
           fields: [
             {
-              name: 'featured',
-              type: 'checkbox',
-              defaultValue: false,
+              type: 'row',
+              fields: [
+                {
+                  name: 'district',
+                  label: 'District',
+                  type: 'relationship',
+                  relationTo: 'locations',
+                  filterOptions: { level: { equals: 'district' } },
+                  required: true,
+                },
+                {
+                  name: 'sector',
+                  label: 'Sector (Optional)',
+                  type: 'relationship',
+                  relationTo: 'locations',
+                  filterOptions: filterSectorsByDistrict,
+                  admin: {
+                    description: 'Shows sectors in the selected district.',
+                  },
+                },
+              ],
             },
             {
-              name: 'published',
-              type: 'checkbox',
-              defaultValue: false,
+              type: 'row',
+              fields: [
+                {
+                  name: 'plotSizeSqm',
+                  label: 'Plot Size (sq m)',
+                  type: 'number',
+                  admin: {
+                    condition: (data) => data.propertyType === 'land',
+                    description: 'Required for Land listings.',
+                  },
+                },
+                {
+                  name: 'bedrooms',
+                  label: 'Bedrooms',
+                  type: 'number',
+                  admin: {
+                    condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
+                  },
+                },
+                {
+                  name: 'bathrooms',
+                  label: 'Bathrooms',
+                  type: 'number',
+                  admin: {
+                    condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
+                  },
+                },
+              ],
+            },
+            {
+              name: 'features',
+              label: 'Amenities & Features',
+              type: 'relationship',
+              relationTo: 'features',
+              hasMany: true,
+              admin: {
+                description: 'Pick all that apply (Parking, Water, Security, Garden, etc.).',
+              },
+            },
+            {
+              name: 'development',
+              label: 'Linked Construction Development (Optional)',
+              type: 'relationship',
+              relationTo: 'developments',
+            },
+            {
+              type: 'collapsible',
+              label: 'Map Pin Coordinates (Optional)',
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Optional. Right-click the spot on Google Maps, click the latitude/longitude numbers to copy, and paste them here.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'latitude', label: 'Latitude', type: 'number' },
+                    { name: 'longitude', label: 'Longitude', type: 'number' },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: '4. Search & Advanced (Optional)',
+          description: 'Auto-generated web link, RWF equivalent, and optional Google search text.',
+          fields: [
+            {
+              name: 'slug',
+              label: 'Web Page Link Slug (Auto)',
+              type: 'text',
+              required: true,
+              unique: true,
               index: true,
               admin: {
-                description: 'Only published properties appear on the public website.',
+                description: 'Created automatically from the title if left blank.',
               },
             },
             {
-              name: 'owner',
-              type: 'relationship',
-              relationTo: 'owners',
-              access: {
-                read: isAdmin,
-                update: isAdmin,
-              },
+              name: 'priceRwf',
+              label: 'Price in RWF (Auto-calculated)',
+              type: 'number',
+              index: true,
               admin: {
-                description: 'Private landlord reference (admin only).',
+                readOnly: true,
+                description: 'Calculated automatically from Price, Currency, and Settings rate.',
               },
             },
             {
               name: 'seoTitle',
+              label: 'Google Search Title (Optional)',
               type: 'text',
               localized: true,
             },
             {
               name: 'seoDescription',
+              label: 'Google Search Summary (Optional)',
               type: 'text',
               localized: true,
             },
           ],
         },
       ],
+    },
+    {
+      name: 'published',
+      label: 'Show on Website (Published)',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Turn on when ready to appear publicly (requires at least 1 photo).',
+      },
+    },
+    {
+      name: 'featured',
+      label: 'Feature on Home Page',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'status',
+      label: 'Availability Status',
+      type: 'select',
+      required: true,
+      defaultValue: 'available',
+      options: [
+        { label: 'Available', value: 'available' },
+        { label: 'Reserved', value: 'reserved' },
+        { label: 'Occupied', value: 'occupied' },
+        { label: 'Under Construction', value: 'under_construction' },
+        { label: 'Sold', value: 'sold' },
+        { label: 'Inactive (Hidden)', value: 'inactive' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'Inactive hides the property everywhere. Sold and Occupied show an unavailable notice by direct link only.',
+      },
+    },
+    {
+      name: 'reference',
+      label: 'Property Code (Auto)',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Assigned automatically when saved (e.g., ZH-0001).',
+      },
+    },
+    {
+      name: 'owner',
+      label: 'Property Owner (Private)',
+      type: 'relationship',
+      relationTo: 'owners',
+      access: {
+        read: isAdmin,
+        update: isAdmin,
+      },
+      admin: {
+        position: 'sidebar',
+        description: 'Private landlord link for management reports (never shown publicly).',
+      },
     },
   ],
 }

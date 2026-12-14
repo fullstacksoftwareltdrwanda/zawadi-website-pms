@@ -4,9 +4,14 @@ import { writeAuditLog } from '@/lib/audit'
 
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
+  labels: {
+    singular: 'Message & Meeting',
+    plural: 'Messages & Meetings',
+  },
   admin: {
     useAsTitle: 'name',
     group: 'Requests',
+    description: 'Messages and meeting requests sent from the website Contact page.',
     defaultColumns: ['name', 'type', 'phone', 'email', 'status', 'createdAt'],
   },
   access: {
@@ -34,34 +39,62 @@ export const Inquiries: CollectionConfig = {
   },
   fields: [
     {
-      name: 'type',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'Enquiry', value: 'inquiry' },
-        { label: 'Meeting Request', value: 'meeting' },
-      ],
-    },
-    { name: 'name', type: 'text', required: true },
-    { name: 'phone', type: 'text' },
-    { name: 'email', type: 'email' },
-    { name: 'message', type: 'textarea', required: true },
-    { name: 'preferredTime', type: 'text' },
-    {
-      name: 'property',
-      type: 'relationship',
-      relationTo: 'properties',
-    },
-    { name: 'locale', type: 'select', options: ['en', 'fr'], required: true },
-    { name: 'consentAt', type: 'date', required: true },
-    {
       name: 'status',
+      label: 'Status',
       type: 'select',
       defaultValue: 'new',
       options: [
-        { label: 'New', value: 'new' },
+        { label: 'New (Needs Reply)', value: 'new' },
         { label: 'Handled', value: 'handled' },
       ],
+      admin: { position: 'sidebar' },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'type',
+          label: 'Type',
+          type: 'select',
+          required: true,
+          options: [
+            { label: 'Enquiry', value: 'inquiry' },
+            { label: 'Meeting Request', value: 'meeting' },
+          ],
+          admin: { readOnly: true },
+        },
+        { name: 'name', label: 'Visitor Name', type: 'text', required: true },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'phone', label: 'Phone / WhatsApp', type: 'text' },
+        { name: 'email', label: 'Email Address', type: 'email' },
+      ],
+    },
+    { name: 'preferredTime', label: 'Preferred Meeting Time', type: 'text' },
+    { name: 'message', label: 'Message', type: 'textarea', required: true },
+    {
+      name: 'property',
+      label: 'Related Property (If any)',
+      type: 'relationship',
+      relationTo: 'properties',
+    },
+    {
+      name: 'locale',
+      label: 'Visitor Language',
+      type: 'select',
+      options: ['en', 'fr'],
+      required: true,
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
+      name: 'consentAt',
+      label: 'Consent Recorded At',
+      type: 'date',
+      required: true,
+      admin: { position: 'sidebar', readOnly: true },
     },
   ],
 }
