@@ -1,0 +1,53 @@
+{
+  "common": {
+    "brand": "ZAWADI HOMES",
+    "tagline": "Beyond Property. Building Legacy.",
+    "address": "Kigali, Rwanda",
+    "hours": "8:00 to 17:00, every day",
+    "whatsappUs": "Message us on WhatsApp",
+    "browseProperties": "Browse properties",
+    "search": "Search",
+    "visit": "Visit",
+    "book": "Book",
+    "call": "Call",
+    "email": "Email",
+    "save": "Save",
+    "saved": "Saved",
+    "share": "Share",
+    "all": "All",
+    "forSale": "For sale",
+    "forRent": "For rent",
+    "land": "Land",
+    "developments": "Developments",
+    "available": "Available",
+    "reserved": "Reserved",
+    "underConstruction": "Under construction",
+    "sold": "Sold",
+    "occupied": "Occupied",
+    "noVisitFee": "No visit fee",
+    "noBookingFee": "No booking fee",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "approximateConversion": "About {amount}"
+  },
+  "nav": {
+    "properties": "Properties",
+    "developments": "Developments",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "fees": "Fees",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "home": {
+    "heroTitle": "Beyond Property. Building Legacy.",
+    "heroText": "Houses, apartments, land, and investments in Kigali and across Rwanda, with clear advice from the first visit to the final key.",
+    "featuredProperties": "Featured properties",
+    "exploreServices": "Our services",
+    "aboutSummary": "ZAWADI HOMES is a property company based in Kigali, Rwanda. We treat every property as a lasting decision.",
+    "newsletterTitle": "Get new listings by email.",
+    "newsletterText": "We'll send a confirmation link first.",
+    "newsletterButton": "Subscribe"
+  }
+}

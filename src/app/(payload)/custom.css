@@ -1,0 +1,36 @@
+/* ZAWADI HOMES Control Room Brand Theme */
+:root,
+[data-theme='light'] {
+  --theme-bg: #f6f7f5;
+  --theme-elevation-0: #f6f7f5;
+  --theme-elevation-50: #ffffff;
+  --theme-elevation-100: #ffffff;
+  --theme-elevation-150: #e3e7e4;
+  --theme-elevation-200: #d5dbd7;
+  --theme-elevation-800: #1e2a32;
+  --theme-elevation-900: #0f3b4c;
+  --theme-elevation-1000: #0f3b4c;
+  --theme-text: #1e2a32;
+  --theme-input-bg: #ffffff;
+  --theme-border-color: #e3e7e4;
+  --theme-success-500: #2e7d5b;
+  --theme-warning-500: #c98a2b;
+  --theme-error-500: #b5523b;
+}
+
+.btn--style-primary {
+  background-color: #0f3b4c !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+.btn--style-primary:hover {
+  background-color: #0b2d3a !important;
+}
+
+.nav-group__label {
+  color: #5f6b73 !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

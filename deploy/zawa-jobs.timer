@@ -1,0 +1,10 @@
+[Unit]
+Description=Run ZAWADI HOMES Background Jobs Every 5 Minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Unit=zawa-jobs.service
+
+[Install]
+WantedBy=timers.target

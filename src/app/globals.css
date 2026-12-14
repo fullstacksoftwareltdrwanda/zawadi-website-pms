@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F3B4C;
+  --color-secondary: #5E8C8A;
+  --color-accent: #C9A66B;
+  --color-canvas: #F6F7F5;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E2A32;
+  --color-muted: #5F6B73;
+  --color-border: #E3E7E4;
+  --color-success: #2E7D5B;
+  --color-warning: #C98A2B;
+  --color-info: #3D6A99;
+  --color-danger: #B5523B;
+  --color-neutral: #8A949C;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 59, 76, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 59, 76, 0.08);
+  --shadow-lg: 0 18px 46px rgba(15, 59, 76, 0.11);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.arch-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(15, 59, 76, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 59, 76, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

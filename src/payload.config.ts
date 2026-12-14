@@ -1,0 +1,118 @@
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { buildConfig } from 'payload'
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+
+import { Users } from './collections/Users'
+import { Media } from './collections/Media'
+import { Locations } from './collections/Locations'
+import { Features } from './collections/Features'
+import { Properties } from './collections/Properties'
+import { Developments } from './collections/Developments'
+import { Pages } from './collections/Pages'
+import { Services } from './collections/Services'
+import { TeamMembers } from './collections/TeamMembers'
+import { Testimonials } from './collections/Testimonials'
+import { Intents } from './collections/Intents'
+import { Inquiries } from './collections/Inquiries'
+import { Subscribers } from './collections/Subscribers'
+import { Campaigns } from './collections/Campaigns'
+import { Visits } from './collections/Visits'
+import { Notifications } from './collections/Notifications'
+import { AuditLogs } from './collections/AuditLogs'
+import { Owners, Tenants, Units, Leases, Maintenance, Documents } from './collections/PMS'
+
+import { Settings } from './globals/Settings'
+import { Navigation } from './globals/Navigation'
+import { allPayloadTasks } from './jobs/payloadTasks'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+export default buildConfig({
+  routes: {
+    admin: '/zawa/admin',
+  },
+  graphQL: {
+    disable: true,
+  },
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    components: {
+      actions: ['/components/admin/AdminHeaderSignOut'],
+      graphics: {
+        Icon: '/components/admin/AdminIcon',
+        Logo: '/components/admin/AdminLogo',
+      },
+      views: {
+        dashboard: {
+          Component: '/components/admin/Dashboard',
+        },
+      },
+    },
+    meta: {
+      titleSuffix: ' · ZAWADI HOMES Control Room',
+      icons: [
+        {
+          rel: 'icon',
+          type: 'image/svg+xml',
+          url: '/brand/icon.svg',
+        },
+      ],
+    },
+  },
+  localization: {
+    locales: ['en', 'fr'],
+    defaultLocale: 'en',
+    fallback: true,
+  },
+  collections: [
+    Users,
+    Media,
+    Locations,
+    Features,
+    Properties,
+    Developments,
+    Pages,
+    Services,
+    TeamMembers,
+    Testimonials,
+    Intents,
+    Inquiries,
+    Subscribers,
+    Campaigns,
+    Visits,
+    Notifications,
+    AuditLogs,
+    Owners,
+    Tenants,
+    Units,
+    Leases,
+    Maintenance,
+    Documents,
+  ],
+  globals: [Settings, Navigation],
+  jobs: {
+    tasks: allPayloadTasks,
+  },
+  editor: lexicalEditor(),
+  secret:
+    process.env.PAYLOAD_SECRET ||
+    'e4d29a5c68f18471b0b429d2bce376b3f71c4c92da104b28f731a5e182390145',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    push: process.env.PAYLOAD_DB_PUSH === 'true',
+    pool: {
+      connectionString:
+        process.env.DATABASE_URL ||
+        'postgres://zawa:zawa_secure_pass@127.0.0.1:5432/zawa_prod',
+      max: 15,
+    },
+  }),
+})

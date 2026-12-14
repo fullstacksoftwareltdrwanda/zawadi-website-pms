@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="ZAWADI HOMES">
+  <title>ZAWADI HOMES</title>
+  <rect x="26" y="60" width="68" height="46" rx="4" fill="#F6F7F5"/>
+  <path d="M16 62L60 26L104 62" fill="none" stroke="#F6F7F5" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="54" y="26" width="12" height="80" fill="#C9A66B"/>
+  <ellipse cx="50" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(-30 50 20)"/>
+  <ellipse cx="70" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(30 70 20)"/>
+  <circle cx="60" cy="22" r="5" fill="#C9A66B"/>
+</svg>

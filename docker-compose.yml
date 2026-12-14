@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: zawa_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: zawa
+      POSTGRES_PASSWORD: zawa_secure_pass
+      POSTGRES_DB: zawa_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

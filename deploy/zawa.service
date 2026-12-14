@@ -1,0 +1,16 @@
+[Unit]
+Description=ZAWADI HOMES Next.js Application
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=zawa
+WorkingDirectory=/var/www/zawa/current
+EnvironmentFile=/var/www/zawa/shared/.env
+Environment=PORT=3100 HOSTNAME=127.0.0.1 NODE_ENV=production
+ExecStart=/usr/bin/node .next/standalone/server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

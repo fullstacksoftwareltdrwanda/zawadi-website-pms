@@ -1,0 +1,36 @@
+import createMiddleware from 'next-intl/middleware'
+import { routing } from '@/i18n/routing'
+import { NextRequest, NextResponse } from 'next/server'
+
+const intlMiddleware = createMiddleware(routing)
+
+export default function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+
+  // Redirect legacy /admin paths cleanly to canonical /zawa/admin
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const suffix = pathname.slice('/admin'.length)
+    return NextResponse.redirect(new URL(`/zawa/admin${suffix}${search}`, request.url))
+  }
+
+  // Skip admin, api, media, newsletter action handlers, and static assets from i18n rewriting
+  if (
+    pathname.startsWith('/zawa/admin') ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/media') ||
+    pathname.startsWith('/brand') ||
+    pathname === '/newsletter/confirm' ||
+    pathname === '/newsletter/unsubscribe' ||
+    pathname.startsWith('/_next') ||
+    pathname.includes('.')
+  ) {
+    return NextResponse.next()
+  }
+
+  return intlMiddleware(request)
+}
+
+export const config = {
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+}

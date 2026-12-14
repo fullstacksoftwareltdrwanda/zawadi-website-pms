@@ -1,0 +1,53 @@
+{
+  "common": {
+    "brand": "ZAWADI HOMES",
+    "tagline": "Au-delà de la propriété. Bâtir un héritage.",
+    "address": "Kigali, Rwanda",
+    "hours": "8h00 à 17h00, tous les jours",
+    "whatsappUs": "Écrivez-nous sur WhatsApp",
+    "browseProperties": "Voir les biens",
+    "search": "Rechercher",
+    "visit": "Visiter",
+    "book": "Réserver",
+    "call": "Appeler",
+    "email": "E-mail",
+    "save": "Enregistrer",
+    "saved": "Enregistré",
+    "share": "Partager",
+    "all": "Tous",
+    "forSale": "À vendre",
+    "forRent": "À louer",
+    "land": "Terrains",
+    "developments": "Projets",
+    "available": "Disponible",
+    "reserved": "Réservé",
+    "underConstruction": "En construction",
+    "sold": "Vendu",
+    "occupied": "Occupé",
+    "noVisitFee": "Sans frais de visite",
+    "noBookingFee": "Sans frais de réservation",
+    "perMonth": "/mois",
+    "perYear": "/an",
+    "approximateConversion": "Environ {amount}"
+  },
+  "nav": {
+    "properties": "Biens",
+    "developments": "Développements",
+    "services": "Services",
+    "about": "À propos",
+    "contact": "Contact",
+    "fees": "Frais",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "home": {
+    "heroTitle": "Au-delà de la propriété. Bâtir un héritage.",
+    "heroText": "Maisons, appartements, terrains et investissements à Kigali et partout au Rwanda, avec des conseils clairs de la première visite à la remise des clés.",
+    "featuredProperties": "Biens en vedette",
+    "exploreServices": "Nos services",
+    "aboutSummary": "ZAWADI HOMES est une entreprise immobilière basée à Kigali, au Rwanda. Nous traitons chaque bien comme une décision durable.",
+    "newsletterTitle": "Recevez les nouvelles annonces par e-mail.",
+    "newsletterText": "Nous vous enverrons d'abord un lien de confirmation.",
+    "newsletterButton": "S'abonner"
+  }
+}

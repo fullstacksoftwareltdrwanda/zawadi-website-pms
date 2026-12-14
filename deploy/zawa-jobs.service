@@ -1,0 +1,9 @@
+[Unit]
+Description=ZAWADI HOMES Job Runner
+After=network.target
+
+[Service]
+Type=oneshot
+User=zawa
+EnvironmentFile=/var/www/zawa/shared/.env
+ExecStart=/usr/bin/curl -fsS -X POST -H "Authorization: Bearer ${JOBS_SECRET}" http://127.0.0.1:3100/api/internal/jobs/run

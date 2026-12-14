@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZAWADI HOMES · Brand Lockups</title>
+    <style>
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 500 700;
+        font-display: block;
+        src: url('./fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Plus Jakarta Sans';
+        font-style: normal;
+        font-weight: 500 700;
+        font-display: block;
+        src: url('./fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: block;
+        src: url('./fonts/inter-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: block;
+        src: url('./fonts/inter-latin-ext.woff2') format('woff2');
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px;
+        background: transparent;
+        font-family: 'Inter', system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+
+      .wordmark {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      /* Primary Lockup */
+      #primary-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 28px;
+        width: max-content;
+      }
+
+      #primary-lockup .wordmark {
+        font-size: 64px;
+        color: #0f3b4c;
+      }
+
+      /* Stacked Lockup */
+      #stacked-lockup {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: max-content;
+      }
+
+      #stacked-lockup .wordmark {
+        font-size: 44px;
+        color: #0f3b4c;
+      }
+
+      /* Watermark Lockup (1200px wide, 85% primary plate, 14px radius, Section 10.5) */
+      #watermark-lockup {
+        width: 1200px;
+        height: 280px;
+        background: rgba(15, 59, 76, 0.85);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+        padding: 0 56px;
+      }
+
+      #watermark-lockup .wordmark {
+        font-size: 92px;
+        color: #ffffff;
+      }
+
+      /* Default Open Graph Card (1200x630, #F6F7F5 canvas, Section 10.5) */
+      #og-default {
+        width: 1200px;
+        height: 630px;
+        background: #f6f7f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        position: relative;
+      }
+
+      #og-default .og-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background: #0f3b4c;
+      }
+
+      #og-default .og-ribbon {
+        width: 96px;
+        height: 4px;
+        border-radius: 9999px;
+        background: #c9a66b;
+      }
+
+      #og-default .og-tagline {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 600;
+        font-size: 30px;
+        color: #5e8c8a;
+        margin: 0;
+      }
+
+      #og-default .og-meta {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 20px;
+        color: #5f6b73;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="primary-lockup">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+        <rect x="26" y="60" width="68" height="46" rx="4" fill="#0F3B4C" />
+        <path d="M16 62L60 26L104 62" fill="none" stroke="#0F3B4C" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+        <rect x="54" y="26" width="12" height="80" fill="#C9A66B" />
+        <ellipse cx="50" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(-30 50 20)" />
+        <ellipse cx="70" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(30 70 20)" />
+        <circle cx="60" cy="22" r="5" fill="#C9A66B" />
+      </svg>
+      <span class="wordmark">ZAWADI HOMES</span>
+    </div>
+
+    <div id="stacked-lockup">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="108" height="108" aria-hidden="true">
+        <rect x="26" y="60" width="68" height="46" rx="4" fill="#0F3B4C" />
+        <path d="M16 62L60 26L104 62" fill="none" stroke="#0F3B4C" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+        <rect x="54" y="26" width="12" height="80" fill="#C9A66B" />
+        <ellipse cx="50" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(-30 50 20)" />
+        <ellipse cx="70" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(30 70 20)" />
+        <circle cx="60" cy="22" r="5" fill="#C9A66B" />
+      </svg>
+      <span class="wordmark">ZAWADI HOMES</span>
+    </div>
+
+    <div id="watermark-lockup">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="160" height="160" aria-hidden="true">
+        <rect x="26" y="60" width="68" height="46" rx="4" fill="#FFFFFF" />
+        <path d="M16 62L60 26L104 62" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+        <rect x="54" y="26" width="12" height="80" fill="#C9A66B" />
+        <ellipse cx="50" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(-30 50 20)" />
+        <ellipse cx="70" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(30 70 20)" />
+        <circle cx="60" cy="22" r="5" fill="#C9A66B" />
+      </svg>
+      <span class="wordmark">ZAWADI HOMES</span>
+    </div>
+
+    <div id="og-default">
+      <div class="og-accent-bar"></div>
+      <div style="display: flex; align-items: center; gap: 32px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="124" height="124" aria-hidden="true">
+          <rect x="26" y="60" width="68" height="46" rx="4" fill="#0F3B4C" />
+          <path d="M16 62L60 26L104 62" fill="none" stroke="#0F3B4C" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" />
+          <rect x="54" y="26" width="12" height="80" fill="#C9A66B" />
+          <ellipse cx="50" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(-30 50 20)" />
+          <ellipse cx="70" cy="20" rx="9" ry="6" fill="#C9A66B" transform="rotate(30 70 20)" />
+          <circle cx="60" cy="22" r="5" fill="#C9A66B" />
+        </svg>
+        <span class="wordmark" style="font-size: 68px; color: #0F3B4C;">ZAWADI HOMES</span>
+      </div>
+      <div class="og-ribbon"></div>
+      <p class="og-tagline">Beyond Property. Building Legacy.</p>
+      <p class="og-meta">Kigali, Rwanda · zawa.rw</p>
+    </div>
+  </body>
+</html>
