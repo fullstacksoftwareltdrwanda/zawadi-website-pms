@@ -35,14 +35,26 @@ const LABELS_FR: Record<StatusKey, string> = {
   inactive: 'Inactif',
 }
 
-export function StatusBadge({ status, locale }: { status: string; locale: string }) {
+export function StatusBadge({
+  status,
+  locale,
+  elevated = false,
+}: {
+  status: string
+  locale: string
+  elevated?: boolean
+}) {
   const key = (status in STATUS_STYLE ? status : 'available') as StatusKey
   const style = STATUS_STYLE[key]
   const label = locale === 'fr' ? LABELS_FR[key] : LABELS_EN[key]
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-ink ${style.bg}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-ink ${
+        elevated
+          ? 'bg-surface/95 backdrop-blur-sm border border-border shadow-sm'
+          : style.bg
+      }`}
     >
       <span className={`w-2 h-2 rounded-full ${style.dot}`} aria-hidden="true" />
       <span>{label}</span>

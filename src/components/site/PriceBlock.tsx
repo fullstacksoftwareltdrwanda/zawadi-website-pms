@@ -35,8 +35,8 @@ export function PriceBlock({
   return (
     <div className="space-y-0.5">
       <div
-        className={`font-display font-bold text-primary leading-[1.1] ${
-          size === 'lg' ? 'text-[26px] md:text-[32px]' : 'text-[22px]'
+        className={`font-display font-bold text-primary leading-[1.1] tabular-nums ${
+          size === 'lg' ? 'text-[26px] md:text-[32px]' : 'text-[21px]'
         }`}
       >
         {baseFormatted}

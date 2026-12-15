@@ -338,11 +338,23 @@ export default async function PropertyDetailPage({
               </dt>
               <dd className="font-mono font-medium text-ink mt-0.5">{property.reference}</dd>
             </div>
-            {property.propertyType === 'land' && typeof property.plotSizeSqm === 'number' && (
-              <div className="bg-canvas rounded-[10px] p-3 col-span-2">
+            {typeof property.plotSizeSqm === 'number' && property.plotSizeSqm > 0 && (
+              <div
+                className={`bg-canvas rounded-[10px] p-3 ${
+                  property.propertyType === 'land' ? 'col-span-2' : 'col-span-2 sm:col-span-1'
+                }`}
+              >
                 <dt className="text-xs text-muted flex items-center gap-1.5">
                   <Maximize2 className="w-3.5 h-3.5 text-secondary" />
-                  <span>{isFr ? 'Superficie du terrain' : 'Plot size'}</span>
+                  <span>
+                    {property.propertyType === 'land'
+                      ? isFr
+                        ? 'Superficie du terrain'
+                        : 'Plot size'
+                      : isFr
+                        ? 'Surface'
+                        : 'Floor area'}
+                  </span>
                 </dt>
                 <dd className="font-medium text-ink mt-0.5">
                   {property.plotSizeSqm.toLocaleString()} m²

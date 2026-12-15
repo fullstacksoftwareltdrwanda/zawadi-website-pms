@@ -1,8 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import { ArrowRight, Building2, Home, KeyRound, Maximize2, MessageCircle, ShieldCheck } from 'lucide-react'
-import { HomeSearch } from '@/components/site/HomeSearch'
+import { ArrowRight, Building2, Home, KeyRound, Maximize2 } from 'lucide-react'
 import { NewsletterForm } from '@/components/site/NewsletterForm'
 import { PropertyCard } from '@/components/site/PropertyCard'
 import { DevelopmentCard } from '@/components/site/DevelopmentComponents'
@@ -10,6 +9,7 @@ import { ServiceCard, TestimonialCard } from '@/components/site/ContentCards'
 import { MotionReveal } from '@/components/site/MotionReveal'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 import { ArchitecturalBackdrop } from '@/components/site/ArchitecturalBackdrop'
+import { HomeEntranceHero } from '@/components/site/HomeEntranceHero'
 import { buildRealEstateAgentJsonLd } from '@/lib/seo'
 import { buildCmsPageMetadata } from '@/lib/pages'
 import { formatOpeningHoursSummary } from '@/lib/hours'
@@ -112,95 +112,40 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. Hero + 2. Quick Search (architectural backdrop with glass search dock) */}
-      <section className="relative overflow-hidden bg-canvas pt-12 pb-16 md:pt-20 md:pb-24 border-b border-border/70">
-        <ArchitecturalBackdrop
-          variant="villa"
-          priority
-          className="absolute inset-0 w-full h-full"
-          imgClassName="object-cover object-[72%_65%] sm:object-[78%_55%]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#F6F7F5]/95 via-[#F6F7F5]/82 to-[#F6F7F5]/95 md:bg-[linear-gradient(95deg,rgba(246,247,245,0.97)_0%,rgba(246,247,245,0.88)_44%,rgba(246,247,245,0.28)_76%,rgba(246,247,245,0.12)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F7F5] via-[#F6F7F5]/75 to-transparent"
-        />
-
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-12">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-surface/90 backdrop-blur-sm border border-border px-3.5 py-1.5 text-xs font-semibold text-primary shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              <span>Kigali &amp; Rwanda · ZAWADI HOMES</span>
-            </div>
-            <h1 className="font-display font-bold tracking-[-0.02em] text-4xl sm:text-5xl md:text-[56px] text-primary leading-[1.06]">
-              {isFr
-                ? settings?.taglineFr || 'Au-delà de la propriété. Bâtir un héritage.'
-                : settings?.taglineEn || 'Beyond Property. Building Legacy.'}
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-ink/80 leading-relaxed">
-              {isFr
-                ? 'Maisons, appartements, terrains et investissements à Kigali et partout au Rwanda, avec des conseils clairs de la première visite à la remise des clés.'
-                : 'Houses, apartments, land, and investments in Kigali and across Rwanda, with clear advice from the first visit to the final key.'}
-            </p>
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Link
-                href="/properties"
-                className="min-h-[48px] inline-flex items-center gap-2 bg-primary text-white px-7 py-3 rounded-[10px] text-[15px] font-medium hover:bg-[#0b2d3a] shadow-sm hover:shadow-md transition-all"
-              >
-                <span>{isFr ? 'Voir les biens' : 'Browse properties'}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[48px] inline-flex items-center gap-2 bg-surface/92 backdrop-blur-sm border border-primary/80 text-primary px-6 py-3 rounded-[10px] text-[15px] font-medium hover:bg-surface transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 text-accent" aria-hidden="true" />
-                <span>{isFr ? 'Écrivez-nous sur WhatsApp' : 'Message us on WhatsApp'}</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <HomeSearch locale={locale} districts={districts} />
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-ink/80 px-1">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-primary" aria-hidden="true" />
-                {isFr ? 'Biens vérifiés à Kigali et au Rwanda' : 'Verified listings in Kigali and Rwanda'}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
-                {isFr ? 'Frais de visite et de réservation clairs' : 'Upfront visit and booking fee terms'}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
-                {isFr ? 'Conseils directs sur WhatsApp' : 'Direct advice on WhatsApp'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Entrance Video Hero + Quick Search */}
+      <HomeEntranceHero
+        locale={locale}
+        districts={districts}
+        whatsappUrl={whatsappUrl}
+        heading={
+          isFr
+            ? settings?.taglineFr || 'Au-delà de la propriété. Bâtir un héritage.'
+            : settings?.taglineEn || 'Beyond Property. Building Legacy.'
+        }
+        text={
+          isFr
+            ? 'Maisons, appartements, terrains et investissements à Kigali et partout au Rwanda, avec des conseils clairs de la première visite à la remise des clés.'
+            : 'Houses, apartments, land, and investments in Kigali and across Rwanda, with clear advice from the first visit to the final key.'
+        }
+      />
 
       {/* 3. Featured properties (hidden if none, Section 9.3) */}
       {featuredProperties.length > 0 && (
-        <section className="bg-surface py-16 border-y border-border">
+        <section className="bg-surface py-16 border-b border-border">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-1">
-                <h2 className="font-display font-semibold text-2xl md:text-4xl text-primary">
+              <div className="space-y-1.5">
+                <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+                <h2 className="font-display font-semibold text-3xl md:text-4xl text-primary">
                   {isFr ? 'Biens en vedette' : 'Featured properties'}
                 </h2>
                 <p className="text-sm text-muted">
                   {isFr
-                    ? 'Sélection actuelle à Kigali et à travers le Rwanda.'
-                    : 'Current selection in Kigali and across Rwanda.'}
+                    ? 'Villas meublées, résidences modernes et appartements à Kigali.'
+                    : 'Turnkey villas, modern homes, and apartment suites across Kigali.'}
                 </p>
               </div>
-              <Link href="/properties" className="text-sm font-medium text-primary hover:underline">
+              <Link href="/properties" className="text-sm font-semibold text-primary hover:underline">
                 {isFr ? 'Voir tous les biens →' : 'Browse all properties →'}
               </Link>
             </div>
@@ -215,6 +160,45 @@ export default async function HomePage({
                 />
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Developments in progress */}
+      {developments.length > 0 && (
+        <section className="bg-stone/65 py-16 border-b border-border">
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+                <h2 className="font-display font-semibold text-3xl md:text-4xl text-primary">
+                  {isFr ? 'Projets immobiliers en cours' : 'Developments in progress'}
+                </h2>
+                <p className="text-sm text-muted">
+                  {isFr
+                    ? 'Plans architecturaux, design intérieur et unités disponibles sur plan.'
+                    : 'Architectural renders, interior progress milestones, and available units.'}
+                </p>
+              </div>
+              <Link href="/developments" className="text-sm font-semibold text-primary hover:underline">
+                {isFr ? 'Voir tous les projets →' : 'View all developments →'}
+              </Link>
+            </div>
+            {developments.length === 1 ? (
+              <DevelopmentCard
+                key={String(developments[0].id)}
+                development={developments[0]}
+                locale={locale}
+                priority
+                featured
+              />
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {developments.map((dev) => (
+                  <DevelopmentCard key={String(dev.id)} development={dev} locale={locale} priority />
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -398,28 +382,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* 7. Developments strip (hidden if none, Section 9.3) */}
-      {developments.length > 0 && (
-        <section className="bg-surface py-16 border-y border-border">
-          <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display font-semibold text-2xl md:text-4xl text-primary">
-                {isFr ? 'Développements en cours' : 'Developments under construction'}
-              </h2>
-              <Link href="/developments" className="text-sm font-medium text-primary hover:underline">
-                {isFr ? 'Voir tous les projets →' : 'View all developments →'}
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {developments.map((dev) => (
-                <DevelopmentCard key={String(dev.id)} development={dev} locale={locale} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 8. Testimonials (hidden if none, Section 9.3 & 17.10) */}
+      {/* 7. Testimonials (hidden if none, Section 9.3 & 17.10) */}
       {testimonials.length > 0 && (
         <section className="bg-canvas py-16">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">

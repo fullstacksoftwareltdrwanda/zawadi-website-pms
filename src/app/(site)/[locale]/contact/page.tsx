@@ -82,22 +82,26 @@ export default async function ContactPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="relative overflow-hidden bg-surface border-b border-border py-10 md:py-12">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border py-12 md:py-14">
         <ArchitecturalBackdrop
           variant="skyline"
-          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-22"
+          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-20 mix-blend-luminosity"
           imgClassName="object-cover object-right"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-surface via-surface/94 to-surface/65"
+          className="arch-grid-dark absolute inset-0 opacity-50 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/65"
         />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-3">
-          <div className="w-10 h-1 rounded-full bg-accent" aria-hidden="true" />
-          <h1 className="font-display font-bold text-3xl md:text-5xl text-primary max-w-2xl">
+          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+          <h1 className="font-display font-bold text-3xl md:text-5xl text-white max-w-2xl">
             {cmsPage?.title || (isFr ? 'Contacter ZAWADI HOMES' : 'Contact ZAWADI HOMES')}
           </h1>
-          <p className="text-base md:text-lg text-muted max-w-2xl">
+          <p className="text-base md:text-lg text-white/85 max-w-2xl">
             {isFr
               ? 'Écrivez-nous sur WhatsApp, appelez-nous ou envoyez-nous un message. Nous sommes ouverts tous les jours, de 8h00 à 17h00.'
               : 'Message us on WhatsApp, call us, or send us a message. We’re open every day, from 8:00 to 17:00.'}

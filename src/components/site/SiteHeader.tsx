@@ -55,11 +55,12 @@ export function SiteHeader({
     <header
       className={`sticky top-0 z-40 transition-all duration-200 ${
         scrolled
-          ? 'bg-surface/92 backdrop-blur-md border-b border-border shadow-[0_6px_24px_rgba(15,59,76,0.06)]'
-          : 'bg-surface/85 backdrop-blur-md border-b border-border/70'
+          ? 'bg-surface/95 backdrop-blur-xl border-b border-border shadow-[0_8px_28px_rgba(10,42,54,0.08)]'
+          : 'bg-surface/92 backdrop-blur-lg border-b border-border/80'
       }`}
     >
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#0F3B4C] via-[#C9A66B] to-[#0F3B4C]" aria-hidden="true" />
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-[76px] flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 min-h-[44px] group">
           <Image
             src="/brand/icon.svg"

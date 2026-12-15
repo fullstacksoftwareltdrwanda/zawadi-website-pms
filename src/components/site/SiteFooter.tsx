@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { Link } from '@/i18n/routing'
-import { NewsletterForm } from './NewsletterForm'
+import { FooterNewsletterGate } from './FooterNewsletterGate'
 import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
 import { formatOpeningHoursSummary } from '@/lib/hours'
 
@@ -57,7 +57,7 @@ export function SiteFooter({
 
   return (
     <footer className="bg-surface border-t border-border mt-20 pt-16 pb-12 relative">
-      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-accent/60 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-[#C9A66B] to-primary" aria-hidden="true" />
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-border">
           {/* Brand Col */}
@@ -137,21 +137,7 @@ export function SiteFooter({
           ))}
         </div>
 
-        <div className="bg-canvas border border-border rounded-[16px] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-1 max-w-md">
-            <h3 className="font-display font-semibold text-lg text-primary">
-              {isFr ? 'Recevez les nouvelles annonces par e-mail' : 'Get new listings by email'}
-            </h3>
-            <p className="text-xs text-muted">
-              {isFr
-                ? 'Nous vous enverrons d’abord un lien de confirmation.'
-                : 'We’ll send a confirmation link first.'}
-            </p>
-          </div>
-          <div className="w-full lg:max-w-md">
-            <NewsletterForm locale={locale} compact />
-          </div>
-        </div>
+        <FooterNewsletterGate locale={locale} />
 
         <div className="text-center text-xs text-muted">
           {navigation?.footerText ||

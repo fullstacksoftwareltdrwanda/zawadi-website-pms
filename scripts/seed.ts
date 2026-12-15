@@ -433,6 +433,7 @@ async function seed() {
           secondaryButtonText: 'Message us on WhatsApp',
         },
         { blockType: 'featuredProperties', heading: 'Featured properties', count: 6, mode: 'featured' },
+        { blockType: 'developmentsStrip', heading: 'Developments in progress', count: 3 },
         { blockType: 'categoryTiles', heading: 'Explore by category' },
         { blockType: 'servicesGrid', heading: 'Our services' },
         {
@@ -443,7 +444,6 @@ async function seed() {
           buttonType: 'url',
           buttonUrl: '/about',
         },
-        { blockType: 'developmentsStrip', heading: 'Developments under construction', count: 3 },
         { blockType: 'testimonials', heading: 'What clients say' },
         { blockType: 'newsletter', heading: 'Get new listings by email', text: "We'll send a confirmation link first." },
         { blockType: 'contactDetails', heading: 'Contact ZAWADI HOMES' },
@@ -458,6 +458,7 @@ async function seed() {
           secondaryButtonText: 'Écrivez-nous sur WhatsApp',
         },
         { blockType: 'featuredProperties', heading: 'Biens en vedette', count: 6, mode: 'featured' },
+        { blockType: 'developmentsStrip', heading: 'Projets immobiliers en cours', count: 3 },
         { blockType: 'categoryTiles', heading: 'Parcourir par catégorie' },
         { blockType: 'servicesGrid', heading: 'Nos services' },
         {
@@ -468,7 +469,6 @@ async function seed() {
           buttonType: 'url',
           buttonUrl: '/about',
         },
-        { blockType: 'developmentsStrip', heading: 'Développements en cours', count: 3 },
         { blockType: 'testimonials', heading: 'Témoignages' },
         { blockType: 'newsletter', heading: 'Recevez les nouvelles annonces par e-mail', text: "Nous vous enverrons d'abord un lien de confirmation." },
         { blockType: 'contactDetails', heading: 'Contacter ZAWADI HOMES' },

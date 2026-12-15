@@ -388,11 +388,11 @@ export const Properties: CollectionConfig = {
               fields: [
                 {
                   name: 'plotSizeSqm',
-                  label: 'Plot Size (sq m)',
+                  label: 'Area / Plot Size (sq m)',
                   type: 'number',
                   admin: {
-                    condition: (data) => data.propertyType === 'land',
-                    description: 'Required for Land listings.',
+                    description:
+                      'Living/floor area in m² for houses & apartments (e.g. 150) or plot size for Land (required for Land).',
                   },
                 },
                 {

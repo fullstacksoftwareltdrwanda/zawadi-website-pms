@@ -42,25 +42,29 @@ export default async function DevelopmentsPage({
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-surface border-b border-border py-10 md:py-12">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border py-12 md:py-14">
         <ArchitecturalBackdrop
           variant="skyline"
-          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-22"
+          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-20 mix-blend-luminosity"
           imgClassName="object-cover object-right"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-surface via-surface/94 to-surface/65"
+          className="arch-grid-dark absolute inset-0 opacity-50 pointer-events-none"
         />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-2 max-w-2xl lg:max-w-[1200px]">
-          <div className="w-10 h-1 rounded-full bg-accent" aria-hidden="true" />
-          <h1 className="font-display font-bold text-3xl md:text-5xl text-primary">
-            {isFr ? 'Développements immobiliers' : 'Developments'}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/65"
+        />
+        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-2.5 max-w-2xl lg:max-w-[1200px]">
+          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+          <h1 className="font-display font-bold text-3xl md:text-5xl text-white">
+            {isFr ? 'Projets immobiliers en cours' : 'Developments in progress'}
           </h1>
-          <p className="text-muted max-w-2xl">
+          <p className="text-white/85 max-w-2xl">
             {isFr
-              ? 'Suivez l’avancement des projets en cours de construction à Kigali et au Rwanda.'
-              : 'Follow construction stages, dated updates, and available units across new developments.'}
+              ? 'Suivez l’avancement architectural, les intérieurs et les unités disponibles sur plan à Kigali et au Rwanda.'
+              : 'Follow architectural progress milestones, interior designs, and available off-plan residences across Kigali.'}
           </p>
         </div>
       </section>
@@ -81,10 +85,18 @@ export default async function DevelopmentsPage({
             actionLabel={isFr ? 'Écrivez-nous sur WhatsApp' : 'Message us on WhatsApp'}
             actionHref={getGenericWhatsAppUrl(whatsappNumber, locale)}
           />
+        ) : developments.length === 1 ? (
+          <DevelopmentCard
+            key={String(developments[0].id)}
+            development={developments[0]}
+            locale={locale}
+            priority
+            featured
+          />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {developments.map((dev) => (
-              <DevelopmentCard key={String(dev.id)} development={dev} locale={locale} />
+              <DevelopmentCard key={String(dev.id)} development={dev} locale={locale} priority />
             ))}
           </div>
         )}

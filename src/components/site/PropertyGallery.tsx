@@ -4,6 +4,7 @@ import React, { useState, useCallback, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 import { ResponsiveImage } from './ResponsiveImage'
 import { ZawaModal } from '@/components/ui/primitives'
+import { extractMediaSources } from '@/lib/media-utils'
 
 export function PropertyGallery({
   gallery,
@@ -49,16 +50,25 @@ export function PropertyGallery({
   }
 
   const currentMedia = items[activeIndex]?.photo
+  const currentMeta = extractMediaSources(currentMedia, altBase)
+  const isTallSingleBanner = Boolean(currentMeta && currentMeta.height > currentMeta.width)
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-canvas border border-border group">
+      <div
+        className={`relative w-full rounded-[16px] overflow-hidden bg-stone/40 border border-border group ${
+          isTallSingleBanner && count === 1
+            ? 'aspect-[4/5] max-h-[760px]'
+            : 'aspect-[16/10]'
+        }`}
+      >
         <ResponsiveImage
           media={currentMedia}
           altFallback={`${altBase} (${activeIndex + 1})`}
           sizes="(max-width: 1024px) 100vw, 66vw"
           priority={activeIndex === 0}
           className="w-full h-full"
+          imgClassName={isTallSingleBanner ? 'object-contain bg-stone/35' : 'object-cover'}
         />
 
         <button

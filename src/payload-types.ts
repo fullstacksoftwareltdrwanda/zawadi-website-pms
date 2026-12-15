@@ -67,13 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
-    locations: Location;
-    features: Feature;
     properties: Property;
     developments: Development;
+    features: Feature;
+    locations: Location;
     pages: Page;
+    media: Media;
     services: Service;
     'team-members': TeamMember;
     testimonials: Testimonial;
@@ -81,15 +80,16 @@ export interface Config {
     inquiries: Inquiry;
     subscribers: Subscriber;
     campaigns: Campaign;
-    visits: Visit;
     notifications: Notification;
-    'audit-logs': AuditLog;
     owners: Owner;
     tenants: Tenant;
     units: Unit;
     leases: Lease;
     maintenance: Maintenance;
     documents: Document;
+    users: User;
+    visits: Visit;
+    'audit-logs': AuditLog;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -98,13 +98,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    locations: LocationsSelect<false> | LocationsSelect<true>;
-    features: FeaturesSelect<false> | FeaturesSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     developments: DevelopmentsSelect<false> | DevelopmentsSelect<true>;
+    features: FeaturesSelect<false> | FeaturesSelect<true>;
+    locations: LocationsSelect<false> | LocationsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -112,15 +111,16 @@ export interface Config {
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
-    visits: VisitsSelect<false> | VisitsSelect<true>;
     notifications: NotificationsSelect<false> | NotificationsSelect<true>;
-    'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     owners: OwnersSelect<false> | OwnersSelect<true>;
     tenants: TenantsSelect<false> | TenantsSelect<true>;
     units: UnitsSelect<false> | UnitsSelect<true>;
     leases: LeasesSelect<false> | LeasesSelect<true>;
     maintenance: MaintenanceSelect<false> | MaintenanceSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
+    visits: VisitsSelect<false> | VisitsSelect<true>;
+    'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -178,49 +178,106 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Add and manage houses, apartments, studios, offices, shops, and land. Set "Show on Website" on when ready to publish.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "properties".
  */
-export interface User {
+export interface Property {
   id: number;
-  name: string;
-  avatar?: (number | null) | Media;
   /**
-   * When enabled, you must set a new password of at least 8 characters before accessing other sections.
+   * Example: "4-Bedroom Villa in Kibagabaga". Switch to FR at the top only if adding French.
    */
-  mustChangePassword?: boolean | null;
-  passwordDigestHistory?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  title: string;
+  listingCategory: 'sale' | 'rent';
+  propertyType: 'house' | 'apartment' | 'studio' | 'office' | 'commercial' | 'land';
+  price: number;
+  currency: 'RWF' | 'USD';
+  /**
+   * Choose Monthly or Yearly for rentals.
+   */
+  pricePeriod?: ('total' | 'monthly' | 'yearly') | null;
+  /**
+   * Highlight key features, nearby landmarks, and neighborhood details.
+   */
+  description: string;
+  visitFee?: number | null;
+  bookingFee?: number | null;
+  feeCurrency?: ('RWF' | 'USD') | null;
+  /**
+   * First photo becomes the cover photo. Drag rows to reorder. At least 1 photo is required before publishing.
+   */
+  gallery?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        photo: number | Media;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  /**
+   * Optional HTTPS link from YouTube, Vimeo, or Matterport (example: https://youtu.be/...).
+   */
+  virtualTourUrl?: string | null;
+  district: number | Location;
+  /**
+   * Shows sectors in the selected district.
+   */
+  sector?: (number | null) | Location;
+  /**
+   * Living/floor area in m² for houses & apartments (e.g. 150) or plot size for Land (required for Land).
+   */
+  plotSizeSqm?: number | null;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  /**
+   * Pick all that apply (Parking, Water, Security, Garden, etc.).
+   */
+  features?: (number | Feature)[] | null;
+  development?: (number | null) | Development;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * Created automatically from the title if left blank.
+   */
+  slug: string;
+  /**
+   * Calculated automatically from Price, Currency, and Settings rate.
+   */
+  priceRwf?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  /**
+   * Turn on when ready to appear publicly (requires at least 1 photo).
+   */
+  published?: boolean | null;
+  featured?: boolean | null;
+  /**
+   * Inactive hides the property everywhere. Sold and Occupied show an unavailable notice by direct link only.
+   */
+  status: 'available' | 'reserved' | 'occupied' | 'under_construction' | 'sold' | 'inactive';
+  /**
+   * Assigned automatically when saved (e.g., ZH-0001).
+   */
+  reference: string;
+  /**
+   * Private landlord link for management reports (never shown publicly).
+   */
+  owner?: (number | null) | Owner;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
+ * Upload photos here or directly inside a property. Property and development photos are resized and watermarked automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  usage: 'property' | 'development' | 'team' | 'testimonial' | 'general';
   /**
-   * Required for property and development photos (describes the image cleanly).
+   * Short label describing the photo (for example: "Kibagabaga Villa Living Room"). Leave blank to fill automatically.
    */
   alt?: string | null;
-  usage: 'property' | 'development' | 'team' | 'testimonial' | 'general';
   derivatives?:
     | {
         size?: string | null;
@@ -246,29 +303,38 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * All 30 districts are already set up. Use this section mainly to add new sectors under a district.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations".
  */
 export interface Location {
   id: number;
   name: string;
-  slug: string;
   level: 'province' | 'district' | 'sector';
   /**
-   * District requires a Province; Sector requires a District.
+   * Pick the District (when adding a Sector) or Province (when adding a District).
    */
   parent?: (number | null) | Location;
+  /**
+   * Created automatically from the name if left blank.
+   */
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Manage property amenities (Parking, Security, Garden, Solar, etc.) selectable on listings.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "features".
  */
 export interface Feature {
   id: number;
+  /**
+   * Switch to FR at the top to add the French name.
+   */
   name: string;
-  slug: string;
   icon:
     | 'parking-circle'
     | 'droplet'
@@ -283,111 +349,32 @@ export interface Feature {
     | 'lock'
     | 'waves';
   sort?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "properties".
- */
-export interface Property {
-  id: number;
   /**
-   * Required in English; use the locale switch at the top to add French.
-   */
-  title: string;
-  /**
-   * Auto-generated from English title if left blank.
+   * Created automatically from the amenity name if left blank.
    */
   slug: string;
-  /**
-   * Unique ZAWADI HOMES reference code generated automatically.
-   */
-  reference: string;
-  listingCategory: 'sale' | 'rent';
-  propertyType: 'house' | 'apartment' | 'studio' | 'office' | 'commercial' | 'land';
-  /**
-   * Search shows Available, Reserved, and Under Construction. Sold and Occupied show a notice by direct link only.
-   */
-  status: 'available' | 'reserved' | 'occupied' | 'under_construction' | 'sold' | 'inactive';
-  price: number;
-  currency: 'RWF' | 'USD';
-  /**
-   * Sale and Land properties always use Total; Rentals use Monthly or Yearly.
-   */
-  pricePeriod: 'total' | 'monthly' | 'yearly';
-  /**
-   * Computed automatically from price, currency, and Settings rate.
-   */
-  priceRwf?: number | null;
-  /**
-   * Set 0 to show "No visit fee".
-   */
-  visitFee?: number | null;
-  /**
-   * Set 0 to show "No booking fee".
-   */
-  bookingFee?: number | null;
-  feeCurrency?: ('RWF' | 'USD') | null;
-  district: number | Location;
-  sector?: (number | null) | Location;
-  /**
-   * Right-click the spot on Google Maps and copy the two numbers.
-   */
-  latitude?: number | null;
-  /**
-   * Right-click the spot on Google Maps and copy the two numbers.
-   */
-  longitude?: number | null;
-  /**
-   * Required for Land listings (area in square metres).
-   */
-  plotSizeSqm?: number | null;
-  bedrooms?: number | null;
-  bathrooms?: number | null;
-  features?: (number | Feature)[] | null;
-  development?: (number | null) | Development;
-  /**
-   * First photo serves as the cover. At least one photo is required before publishing.
-   */
-  gallery: {
-    photo: number | Media;
-    id?: string | null;
-  }[];
-  description: string;
-  /**
-   * Optional https:// link from youtube.com, youtu.be, vimeo.com, or my.matterport.com.
-   */
-  virtualTourUrl?: string | null;
-  featured?: boolean | null;
-  /**
-   * Only published properties appear on the public website.
-   */
-  published?: boolean | null;
-  /**
-   * Private landlord reference (admin only).
-   */
-  owner?: (number | null) | Owner;
-  seoTitle?: string | null;
-  seoDescription?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Manage properties under construction, progress percentages, and photo updates. Setting status to Completed moves linked properties to Available.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "developments".
  */
 export interface Development {
   id: number;
+  /**
+   * English name required; use the locale toggle at the top to add French.
+   */
   name: string;
-  slug: string;
   description?: string | null;
-  progressStage: 'planning' | 'foundation' | 'structure' | 'roofing' | 'finishing' | 'completed';
-  progressPercent: number;
-  expectedCompletion?: string | null;
-  cover: number | Media;
   district: number | Location;
   sector?: (number | null) | Location;
+  /**
+   * When uploading a new photo here, choose "Development Photo" as where the photo is used.
+   */
+  cover: number | Media;
   updates?:
     | {
         date: string;
@@ -402,11 +389,26 @@ export interface Development {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Requires a cover photo.
+   */
   published?: boolean | null;
+  /**
+   * Selecting Completed automatically marks linked Under Construction properties as Available.
+   */
+  progressStage: 'planning' | 'foundation' | 'structure' | 'roofing' | 'finishing' | 'completed';
+  progressPercent: number;
+  expectedCompletion?: string | null;
+  /**
+   * Created automatically from the name if left blank.
+   */
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Private landlord contacts. Open any saved owner to download or email their monthly PDF report.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "owners".
  */
@@ -420,13 +422,20 @@ export interface Owner {
   createdAt: string;
 }
 /**
+ * Edit any public page (Home, About, Services, Contact, Fees, Privacy, Terms) or create a new page. Changes autosave as drafts until you click Publish.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: number;
+  /**
+   * Title shown at the top of the page (switch to FR at the top for French).
+   */
   title: string;
-  slug: string;
+  /**
+   * Click "Add Section" to add content blocks, or drag sections to reorder.
+   */
   layout: (
     | {
         eyebrow?: string | null;
@@ -566,6 +575,10 @@ export interface Page {
         blockType: 'propertyMap';
       }
   )[];
+  /**
+   * Created automatically from the title for new pages. Keep built-in slugs (home, about, services, contact, fees, privacy, terms) unchanged.
+   */
+  slug: string;
   seoTitle?: string | null;
   seoDescription?: string | null;
   updatedAt: string;
@@ -573,13 +586,14 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Services displayed on your Home and Services pages.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
 export interface Service {
   id: number;
   title: string;
-  slug: string;
   summary: string;
   body?: {
     root: {
@@ -596,13 +610,22 @@ export interface Service {
     };
     [k: string]: unknown;
   } | null;
-  icon: 'home' | 'trending-up' | 'key-round' | 'building-2' | 'calculator' | 'map';
-  sort?: number | null;
   published?: boolean | null;
+  icon: 'home' | 'trending-up' | 'key-round' | 'building-2' | 'calculator' | 'map';
+  /**
+   * Smaller numbers appear first.
+   */
+  sort?: number | null;
+  /**
+   * Created automatically from Service Name if left blank.
+   */
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Manage team bios and portraits shown on the About page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "team-members".
  */
@@ -611,13 +634,21 @@ export interface TeamMember {
   name: string;
   role: string;
   bio?: string | null;
+  /**
+   * When uploading a new portrait here, choose "Team Member Portrait" as where the photo is used. Initials show automatically if blank.
+   */
   photo?: (number | null) | Media;
-  sort?: number | null;
   published?: boolean | null;
+  /**
+   * Smaller numbers appear first.
+   */
+  sort?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Client reviews shown on the public website once published.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
@@ -625,18 +656,31 @@ export interface Testimonial {
   id: number;
   quote: string;
   authorName: string;
+  /**
+   * Example: "Homeowner in Kigali".
+   */
   authorRole?: string | null;
+  /**
+   * When uploading a new photo here, choose "Client Testimonial Photo" as where the photo is used.
+   */
   photo?: (number | null) | Media;
   published?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Visitors who tapped Visit or Book on a property to chat on WhatsApp. Update status and add private notes here.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "intents".
  */
 export interface Intent {
   id: number;
+  /**
+   * When you confirm a booking on WhatsApp, remember to also update the property status to Reserved.
+   */
+  status?: ('new' | 'in_conversation' | 'confirmed' | 'completed' | 'cancelled') | null;
+  adminNote?: string | null;
   type: 'visit' | 'booking';
   property: number | Property;
   referenceSnapshot: string;
@@ -646,31 +690,33 @@ export interface Intent {
   feeCurrency: 'RWF' | 'USD';
   locale: 'en' | 'fr';
   deviceType: 'mobile' | 'tablet' | 'desktop' | 'other';
-  status?: ('new' | 'in_conversation' | 'confirmed' | 'completed' | 'cancelled') | null;
-  adminNote?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Messages and meeting requests sent from the website Contact page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries".
  */
 export interface Inquiry {
   id: number;
+  status?: ('new' | 'handled') | null;
   type: 'inquiry' | 'meeting';
   name: string;
   phone?: string | null;
   email?: string | null;
-  message: string;
   preferredTime?: string | null;
+  message: string;
   property?: (number | null) | Property;
   locale: 'en' | 'fr';
   consentAt: string;
-  status?: ('new' | 'handled') | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Confirmed and pending email subscribers. Click "Export CSV" above to download the full list.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
  */
@@ -690,6 +736,8 @@ export interface Subscriber {
   createdAt: string;
 }
 /**
+ * Step 1: Write Subject and Message (switch to FR at top for French). Step 2: Click Save. Step 3: Click "Send to confirmed subscribers".
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "campaigns".
  */
@@ -718,23 +766,8 @@ export interface Campaign {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visits".
- */
-export interface Visit {
-  id: number;
-  visitorHash: string;
-  path: string;
-  locale: 'en' | 'fr';
-  property?: (number | null) | Property;
-  deviceType?: ('mobile' | 'tablet' | 'desktop' | 'other') | null;
-  browser?: string | null;
-  referrerHost?: string | null;
-  isBot?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Unread notifications shown on your Dashboard.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notifications".
  */
@@ -748,20 +781,8 @@ export interface Notification {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "audit-logs".
- */
-export interface AuditLog {
-  id: number;
-  actor?: (number | null) | User;
-  action: 'create' | 'update' | 'delete' | 'send' | 'login';
-  collection?: string | null;
-  documentId?: string | null;
-  summary: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Private tenant contact directory (never visible on the public website).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tenants".
  */
@@ -775,6 +796,8 @@ export interface Tenant {
   createdAt: string;
 }
 /**
+ * Optional sub-units (like Apartment 1A, Floor 2) inside a larger property.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "units".
  */
@@ -789,20 +812,25 @@ export interface Unit {
   createdAt: string;
 }
 /**
+ * Saving an active lease automatically marks a rental property as Occupied and reminds you 60 days before it ends.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leases".
  */
 export interface Lease {
   id: number;
   property: number | Property;
-  unit?: (number | null) | Unit;
   tenant: number | Tenant;
+  unit?: (number | null) | Unit;
   startDate: string;
   endDate: string;
   rentAmount: number;
   rentCurrency: 'RWF' | 'USD';
   rentPeriod: 'monthly' | 'yearly';
   depositAmount?: number | null;
+  /**
+   * Calculated automatically from Start Date and End Date.
+   */
   status?: ('upcoming' | 'active' | 'ended') | null;
   reminderSent?: boolean | null;
   notes?: string | null;
@@ -810,14 +838,16 @@ export interface Lease {
   createdAt: string;
 }
 /**
+ * Track repairs, technicians, and costs. Urgent open items appear on your Dashboard.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "maintenance".
  */
 export interface Maintenance {
   id: number;
+  title: string;
   property: number | Property;
   unit?: (number | null) | Unit;
-  title: string;
   description?: string | null;
   priority: 'low' | 'normal' | 'urgent';
   status: 'open' | 'in_progress' | 'done';
@@ -830,6 +860,8 @@ export interface Maintenance {
   createdAt: string;
 }
 /**
+ * Store private contracts, receipts, or PDFs (up to 10 MB). Only you can download them while signed in.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
  */
@@ -851,6 +883,76 @@ export interface Document {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Update your display name, sign-in email, profile photo, or password.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name: string;
+  avatar?: (number | null) | Media;
+  /**
+   * When enabled, you must set a new password of at least 8 characters before accessing other sections.
+   */
+  mustChangePassword?: boolean | null;
+  passwordDigestHistory?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * Anonymous non-bot visitor records (summarized automatically on the Dashboard).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visits".
+ */
+export interface Visit {
+  id: number;
+  visitorHash: string;
+  path: string;
+  locale: 'en' | 'fr';
+  property?: (number | null) | Property;
+  deviceType?: ('mobile' | 'tablet' | 'desktop' | 'other') | null;
+  browser?: string | null;
+  referrerHost?: string | null;
+  isBot?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Read-only log of sign-ins and changes made inside the admin portal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-logs".
+ */
+export interface AuditLog {
+  id: number;
+  actor?: (number | null) | User;
+  action: 'create' | 'update' | 'delete' | 'send' | 'login';
+  collection?: string | null;
+  documentId?: string | null;
+  summary: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -971,22 +1073,6 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null)
-    | ({
-        relationTo: 'media';
-        value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'locations';
-        value: number | Location;
-      } | null)
-    | ({
-        relationTo: 'features';
-        value: number | Feature;
-      } | null)
-    | ({
         relationTo: 'properties';
         value: number | Property;
       } | null)
@@ -995,8 +1081,20 @@ export interface PayloadLockedDocument {
         value: number | Development;
       } | null)
     | ({
+        relationTo: 'features';
+        value: number | Feature;
+      } | null)
+    | ({
+        relationTo: 'locations';
+        value: number | Location;
+      } | null)
+    | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: number | Media;
       } | null)
     | ({
         relationTo: 'services';
@@ -1027,16 +1125,8 @@ export interface PayloadLockedDocument {
         value: number | Campaign;
       } | null)
     | ({
-        relationTo: 'visits';
-        value: number | Visit;
-      } | null)
-    | ({
         relationTo: 'notifications';
         value: number | Notification;
-      } | null)
-    | ({
-        relationTo: 'audit-logs';
-        value: number | AuditLog;
       } | null)
     | ({
         relationTo: 'owners';
@@ -1061,6 +1151,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'documents';
         value: number | Document;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null)
+    | ({
+        relationTo: 'visits';
+        value: number | Visit;
+      } | null)
+    | ({
+        relationTo: 'audit-logs';
+        value: number | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1106,126 +1208,44 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  avatar?: T;
-  mustChangePassword?: T;
-  passwordDigestHistory?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  usage?: T;
-  derivatives?:
-    | T
-    | {
-        size?: T;
-        format?: T;
-        url?: T;
-        width?: T;
-        height?: T;
-        id?: T;
-      };
-  processingStatus?: T;
-  processingError?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations_select".
- */
-export interface LocationsSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  level?: T;
-  parent?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "features_select".
- */
-export interface FeaturesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  icon?: T;
-  sort?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "properties_select".
  */
 export interface PropertiesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
-  reference?: T;
   listingCategory?: T;
   propertyType?: T;
-  status?: T;
   price?: T;
   currency?: T;
   pricePeriod?: T;
-  priceRwf?: T;
+  description?: T;
   visitFee?: T;
   bookingFee?: T;
   feeCurrency?: T;
-  district?: T;
-  sector?: T;
-  latitude?: T;
-  longitude?: T;
-  plotSizeSqm?: T;
-  bedrooms?: T;
-  bathrooms?: T;
-  features?: T;
-  development?: T;
   gallery?:
     | T
     | {
         photo?: T;
         id?: T;
       };
-  description?: T;
   virtualTourUrl?: T;
-  featured?: T;
-  published?: T;
-  owner?: T;
+  district?: T;
+  sector?: T;
+  plotSizeSqm?: T;
+  bedrooms?: T;
+  bathrooms?: T;
+  features?: T;
+  development?: T;
+  latitude?: T;
+  longitude?: T;
+  slug?: T;
+  priceRwf?: T;
   seoTitle?: T;
   seoDescription?: T;
+  published?: T;
+  featured?: T;
+  status?: T;
+  reference?: T;
+  owner?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1235,14 +1255,10 @@ export interface PropertiesSelect<T extends boolean = true> {
  */
 export interface DevelopmentsSelect<T extends boolean = true> {
   name?: T;
-  slug?: T;
   description?: T;
-  progressStage?: T;
-  progressPercent?: T;
-  expectedCompletion?: T;
-  cover?: T;
   district?: T;
   sector?: T;
+  cover?: T;
   updates?:
     | T
     | {
@@ -1258,6 +1274,34 @@ export interface DevelopmentsSelect<T extends boolean = true> {
         id?: T;
       };
   published?: T;
+  progressStage?: T;
+  progressPercent?: T;
+  expectedCompletion?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features_select".
+ */
+export interface FeaturesSelect<T extends boolean = true> {
+  name?: T;
+  icon?: T;
+  sort?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations_select".
+ */
+export interface LocationsSelect<T extends boolean = true> {
+  name?: T;
+  level?: T;
+  parent?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1267,7 +1311,6 @@ export interface DevelopmentsSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
   layout?:
     | T
     | {
@@ -1410,6 +1453,7 @@ export interface PagesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
+  slug?: T;
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;
@@ -1418,16 +1462,47 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  usage?: T;
+  alt?: T;
+  derivatives?:
+    | T
+    | {
+        size?: T;
+        format?: T;
+        url?: T;
+        width?: T;
+        height?: T;
+        id?: T;
+      };
+  processingStatus?: T;
+  processingError?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
   summary?: T;
   body?: T;
+  published?: T;
   icon?: T;
   sort?: T;
-  published?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1440,8 +1515,8 @@ export interface TeamMembersSelect<T extends boolean = true> {
   role?: T;
   bio?: T;
   photo?: T;
-  sort?: T;
   published?: T;
+  sort?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1463,6 +1538,8 @@ export interface TestimonialsSelect<T extends boolean = true> {
  * via the `definition` "intents_select".
  */
 export interface IntentsSelect<T extends boolean = true> {
+  status?: T;
+  adminNote?: T;
   type?: T;
   property?: T;
   referenceSnapshot?: T;
@@ -1472,8 +1549,6 @@ export interface IntentsSelect<T extends boolean = true> {
   feeCurrency?: T;
   locale?: T;
   deviceType?: T;
-  status?: T;
-  adminNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1482,16 +1557,16 @@ export interface IntentsSelect<T extends boolean = true> {
  * via the `definition` "inquiries_select".
  */
 export interface InquiriesSelect<T extends boolean = true> {
+  status?: T;
   type?: T;
   name?: T;
   phone?: T;
   email?: T;
-  message?: T;
   preferredTime?: T;
+  message?: T;
   property?: T;
   locale?: T;
   consentAt?: T;
-  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1528,22 +1603,6 @@ export interface CampaignsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visits_select".
- */
-export interface VisitsSelect<T extends boolean = true> {
-  visitorHash?: T;
-  path?: T;
-  locale?: T;
-  property?: T;
-  deviceType?: T;
-  browser?: T;
-  referrerHost?: T;
-  isBot?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notifications_select".
  */
 export interface NotificationsSelect<T extends boolean = true> {
@@ -1551,19 +1610,6 @@ export interface NotificationsSelect<T extends boolean = true> {
   message?: T;
   link?: T;
   read?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "audit-logs_select".
- */
-export interface AuditLogsSelect<T extends boolean = true> {
-  actor?: T;
-  action?: T;
-  collection?: T;
-  documentId?: T;
-  summary?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1610,8 +1656,8 @@ export interface UnitsSelect<T extends boolean = true> {
  */
 export interface LeasesSelect<T extends boolean = true> {
   property?: T;
-  unit?: T;
   tenant?: T;
+  unit?: T;
   startDate?: T;
   endDate?: T;
   rentAmount?: T;
@@ -1629,9 +1675,9 @@ export interface LeasesSelect<T extends boolean = true> {
  * via the `definition` "maintenance_select".
  */
 export interface MaintenanceSelect<T extends boolean = true> {
+  title?: T;
   property?: T;
   unit?: T;
-  title?: T;
   description?: T;
   priority?: T;
   status?: T;
@@ -1664,6 +1710,62 @@ export interface DocumentsSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  avatar?: T;
+  mustChangePassword?: T;
+  passwordDigestHistory?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visits_select".
+ */
+export interface VisitsSelect<T extends boolean = true> {
+  visitorHash?: T;
+  path?: T;
+  locale?: T;
+  property?: T;
+  deviceType?: T;
+  browser?: T;
+  referrerHost?: T;
+  isBot?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-logs_select".
+ */
+export interface AuditLogsSelect<T extends boolean = true> {
+  actor?: T;
+  action?: T;
+  collection?: T;
+  documentId?: T;
+  summary?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1737,17 +1839,31 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Update your phone, WhatsApp, opening hours, USD exchange rate, photo watermark, and email alerts.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
 export interface Setting {
   id: number;
   name: string;
+  email: string;
+  callNumber: string;
+  whatsappNumber: string;
+  addressText: string;
   taglineEn: string;
   taglineFr: string;
-  addressText: string;
-  mapCentreLat?: number | null;
-  mapCentreLng?: number | null;
+  /**
+   * Leave blank to hide the Instagram icon.
+   */
+  instagramUrl?: string | null;
+  /**
+   * Leave blank to hide the TikTok icon.
+   */
+  tiktokUrl?: string | null;
+  /**
+   * Used on the Contact page and site footer.
+   */
   openingHours?:
     | {
         day: string;
@@ -1757,23 +1873,27 @@ export interface Setting {
         id?: string | null;
       }[]
     | null;
-  whatsappNumber: string;
-  callNumber: string;
-  email: string;
-  instagramUrl?: string | null;
-  tiktokUrl?: string | null;
+  /**
+   * Saving a new rate automatically updates RWF prices across all USD listings.
+   */
   rwfPerUsd: number;
   rateUpdatedAt?: string | null;
+  /**
+   * Changing watermark settings automatically updates existing property and development photos.
+   */
   watermarkEnabled?: boolean | null;
   watermarkPosition?: ('bottom-left' | 'bottom-right') | null;
   watermarkWidthPercent?: number | null;
   /**
-   * Comma-separated email addresses for admin notifications (Admin only).
+   * Separate multiple email addresses with commas (for example: info@zawa.rw, michelle@zawa.rw).
    */
   adminRecipients?: string | null;
   instantVisitAlerts?: boolean | null;
   dailyDigestEnabled?: boolean | null;
   digestHour?: number | null;
+  /**
+   * Keep {reference}, {title}, and {location} so they fill in automatically.
+   */
   visitTemplateEn?: string | null;
   visitTemplateFr?: string | null;
   bookingTemplateEn?: string | null;
@@ -1781,6 +1901,8 @@ export interface Setting {
   defaultTitle?: string | null;
   defaultDescription?: string | null;
   defaultOgImage?: (number | null) | Media;
+  mapCentreLat?: number | null;
+  mapCentreLng?: number | null;
   visitDays?: number | null;
   inquiryDays?: number | null;
   lastDailyRunDate?: string | null;
@@ -1789,11 +1911,16 @@ export interface Setting {
   createdAt?: string | null;
 }
 /**
+ * Edit the top menu links and footer text shown across the public website.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
  */
 export interface Navigation {
   id: number;
+  /**
+   * Links shown in the top bar. Switch the locale toggle at the top to translate labels into French.
+   */
   headerLinks?:
     | {
         label: string;
@@ -1826,11 +1953,14 @@ export interface Navigation {
  */
 export interface SettingsSelect<T extends boolean = true> {
   name?: T;
+  email?: T;
+  callNumber?: T;
+  whatsappNumber?: T;
+  addressText?: T;
   taglineEn?: T;
   taglineFr?: T;
-  addressText?: T;
-  mapCentreLat?: T;
-  mapCentreLng?: T;
+  instagramUrl?: T;
+  tiktokUrl?: T;
   openingHours?:
     | T
     | {
@@ -1840,11 +1970,6 @@ export interface SettingsSelect<T extends boolean = true> {
         closed?: T;
         id?: T;
       };
-  whatsappNumber?: T;
-  callNumber?: T;
-  email?: T;
-  instagramUrl?: T;
-  tiktokUrl?: T;
   rwfPerUsd?: T;
   rateUpdatedAt?: T;
   watermarkEnabled?: T;
@@ -1861,6 +1986,8 @@ export interface SettingsSelect<T extends boolean = true> {
   defaultTitle?: T;
   defaultDescription?: T;
   defaultOgImage?: T;
+  mapCentreLat?: T;
+  mapCentreLng?: T;
   visitDays?: T;
   inquiryDays?: T;
   lastDailyRunDate?: T;

@@ -63,8 +63,12 @@ export function HomeSearch({
   return (
     <form
       onSubmit={handleSearch}
-      className="bg-surface/95 backdrop-blur-md text-ink p-4 sm:p-5 rounded-[18px] border border-border/90 shadow-[0_20px_50px_rgba(15,59,76,0.12)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"
+      className="relative overflow-hidden bg-surface text-ink p-4 sm:p-5 rounded-[18px] border border-[#C9A66B]/35 shadow-[0_24px_56px_rgba(0,0,0,0.22)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0F3B4C] via-[#C9A66B] to-[#0F3B4C]"
+      />
       <div>
         <label
           htmlFor="home-search-category"
