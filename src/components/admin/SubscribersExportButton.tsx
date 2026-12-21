@@ -10,8 +10,9 @@ export default function SubscribersExportButton() {
         download="zawadi-subscribers.csv"
         style={{
           display: 'inline-block',
-          backgroundColor: '#0F3B4C',
-          color: '#FFFFFF',
+          backgroundColor: '#FFFFFF',
+          color: '#0F3B4C',
+          border: '1px solid #DCE3E7',
           padding: '8px 14px',
           borderRadius: '8px',
           fontSize: '13px',

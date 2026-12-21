@@ -1,58 +1,604 @@
-/* ZAWADI HOMES Control Room Brand Theme */
-:root,
-[data-theme='light'] {
-  --theme-bg: #f6f7f5;
-  --theme-elevation-0: #f6f7f5;
-  --theme-elevation-50: #ffffff;
-  --theme-elevation-100: #ffffff;
-  --theme-elevation-150: #e3e7e4;
-  --theme-elevation-200: #d5dbd7;
-  --theme-elevation-800: #1e2a32;
-  --theme-elevation-900: #0f3b4c;
-  --theme-elevation-1000: #0f3b4c;
-  --theme-text: #1e2a32;
-  --theme-input-bg: #ffffff;
-  --theme-border-color: #e3e7e4;
-  --theme-success-500: #2e7d5b;
-  --theme-warning-500: #c98a2b;
-  --theme-error-500: #b5523b;
+/* ZAWADI HOMES Control Room — Cool Maritime Navy/Slate Theme (English-only chrome) */
+:root {
+  --theme-bg: #F4F6F8;
+  --theme-elevation-0: #FFFFFF;
+  --theme-elevation-50: #F4F6F8;
+  --theme-elevation-100: #EAEFF2;
+  --theme-elevation-150: #DCE3E7;
+  --theme-elevation-200: #CBD5DB;
+  --theme-elevation-500: #52626D;
+  --theme-elevation-800: #0F3B4C;
+  --theme-elevation-900: #071E2B;
+  --theme-elevation-1000: #13212A;
+  --theme-success-500: #216E50;
+  --theme-warning-500: #8A5A12;
+  --theme-error-500: #A63A2B;
+  --ease-zawadi: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html, body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background-color: #F4F6F8;
+  color: #13212A;
+}
+
+/* Remove global header locale dropdown, avatar link, and redundant Create New button on Properties list */
+.app-header .localizer,
+.app-header__localizer,
+.app-header__account,
+.list-header a[href="/zawa/admin/collections/properties/create"],
+.collection-list__header a[href="/zawa/admin/collections/properties/create"] {
+  display: none !important;
+}
+
+.app-header {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #DCE3E7 !important;
+  min-height: 60px;
+}
+
+.app-header__controls {
+  gap: 10px;
+}
+
+/* Primary single header action button */
+.zawa-admin-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: #0F3B4C;
+  color: #FFFFFF !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #0F3B4C;
+  transition: background-color 150ms var(--ease-zawadi), transform 150ms var(--ease-zawadi);
+  white-space: nowrap;
+}
+
+.zawa-admin-primary-btn:hover {
+  background-color: #0A2A3B;
+}
+
+.zawa-admin-primary-btn:active {
+  transform: translateY(1px);
+}
+
+/* Persistent dark navy left sidebar */
+.nav {
+  background-color: #071E2B !important;
+  border-right: 1px solid #12364A !important;
+  padding: 0 !important;
+}
+
+.nav__wrap {
+  height: 100%;
+  padding: 0 !important;
+}
+
+.zawa-sb {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #071E2B;
+  color: #E8EEF2;
+}
+
+.zawa-sb__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid #12364A;
+}
+
+.zawa-sb__brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.zawa-sb__hamburger .hamburger {
+  color: #FFFFFF;
+}
+
+.zawa-sb__scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zawa-sb__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zawa-sb__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8AA6B8;
+}
+
+.zawa-sb__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background-color: #1F6E8C;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zawa-sb__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zawa-sb__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #C6D5DF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 150ms var(--ease-zawadi), color 150ms var(--ease-zawadi);
+}
+
+.zawa-sb__item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.zawa-sb__item.is-active {
+  background-color: #1F6E8C;
+  color: #FFFFFF;
+}
+
+.zawa-sb__item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.zawa-sb__item-left span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zawa-sb__item-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background-color: #15455D;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zawa-sb__item.is-active .zawa-sb__item-badge {
+  background-color: #FFFFFF;
+  color: #071E2B;
+}
+
+.zawa-sb__footer {
+  border-top: 1px solid #12364A;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zawa-sb__user {
+  padding: 2px 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9FB7C7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zawa-sb__footer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-zawadi);
+}
+
+.zawa-sb__footer-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.zawa-sb__signout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: transparent;
+  color: #D4E1E8;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-zawadi);
+}
+
+.zawa-sb__signout:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+/* Dashboard Control Room */
+.zawa-admin-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.zawa-admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.zawa-admin-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0F3B4C;
+  line-height: 1.2;
+}
+
+.zawa-admin-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: #52626D;
+}
+
+.zawa-admin-toast {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: #E6F4EE;
+  border: 1px solid #BBDCCB;
+  color: #174F39;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.zawa-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .zawa-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .zawa-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zawa-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE3E7;
+  border-top: 3px solid #0F3B4C;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 150ms var(--ease-zawadi);
+}
+
+.zawa-stat-card:hover {
+  border-color: #1F6E8C;
+}
+
+.zawa-stat-card__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #52626D;
+}
+
+.zawa-stat-card__value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0F3B4C;
+}
+
+.zawa-stat-card__meta {
+  font-size: 12px;
+  color: #52626D;
+}
+
+/* Side-by-side tables (no row animation) */
+.zawa-tables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1120px) {
+  .zawa-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.zawa-panel {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE3E7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zawa-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #DCE3E7;
+}
+
+.zawa-panel__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0F3B4C;
+}
+
+.zawa-panel__links {
+  display: flex;
+  gap: 14px;
+}
+
+.zawa-panel__link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F6E8C;
+  text-decoration: none;
+}
+
+.zawa-panel__link:hover {
+  text-decoration: underline;
+}
+
+.zawa-tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zawa-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.zawa-tbl th {
+  padding: 10px 12px;
+  background-color: #F4F6F8;
+  border-bottom: 1px solid #DCE3E7;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #52626D;
+  white-space: nowrap;
+}
+
+.zawa-tbl td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #EAEFF2;
+  vertical-align: middle;
+}
+
+.zawa-tbl tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.zawa-tbl__main {
+  font-weight: 500;
+  color: #13212A;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zawa-tbl__sub {
+  font-size: 12px;
+  color: #52626D;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.zawa-tbl__date {
+  font-size: 12px;
+  color: #52626D;
+  white-space: nowrap;
+}
+
+.zawa-tbl__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zawa-tbl__link {
+  color: #0F3B4C;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.zawa-tbl__link:hover {
+  text-decoration: underline;
+}
+
+.zawa-tbl__btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #DCE3E7;
+  background-color: #FFFFFF;
+  color: #13212A;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.zawa-tbl__btn:hover {
+  background-color: #F4F6F8;
+}
+
+.zawa-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.zawa-pill--warning {
+  background-color: #FBF3E4;
+  color: #6B440C;
+  border: 1px solid #E8D0A0;
+}
+
+.zawa-pill--info {
+  background-color: #E6F0F4;
+  color: #0F3B4C;
+  border: 1px solid #C1DAE4;
+}
+
+.zawa-pill--danger {
+  background-color: #FBECE9;
+  color: #7D291D;
+  border: 1px solid #ECC3BC;
+}
+
+.zawa-pill--success {
+  background-color: #E6F4EE;
+  color: #174F39;
+  border: 1px solid #BBDCCB;
+}
+
+.zawa-pill--neutral {
+  background-color: #EEF1F3;
+  color: #3F4D56;
+  border: 1px solid #DCE3E7;
+}
+
+.zawa-empty {
+  padding: 28px 20px;
+}
+
+.zawa-empty__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #13212A;
+}
+
+.zawa-empty__text {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #52626D;
+}
+
+/* Payload core buttons & forms alignment */
 .btn--style-primary {
-  background-color: #0f3b4c !important;
-  color: #ffffff !important;
-  border-radius: 10px !important;
+  background-color: #0F3B4C !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
   font-weight: 600 !important;
 }
 
 .btn--style-primary:hover {
-  background-color: #0b2d3a !important;
-}
-
-.nav-group__label {
-  color: #0f3b4c !important;
-  font-weight: 700 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 11px !important;
+  background-color: #0A2A3B !important;
 }
 
 .field-label {
   font-weight: 600 !important;
-  color: #1e2a32 !important;
+  color: #13212A !important;
 }
 
 .field-description {
-  color: #5f6b73 !important;
-  line-height: 1.45 !important;
-}
-
-.tabs-field__tab-button {
-  font-weight: 600 !important;
+  color: #52626D !important;
+  font-size: 13px !important;
 }
 
 .collapsible {
-  border-radius: 12px !important;
-  border-color: #e3e7e4 !important;
-  background-color: #ffffff !important;
+  border-radius: 10px !important;
+  border-color: #DCE3E7 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

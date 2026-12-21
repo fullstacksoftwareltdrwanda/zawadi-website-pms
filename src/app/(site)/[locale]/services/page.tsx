@@ -2,7 +2,6 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { ServiceCard } from '@/components/site/ContentCards'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
-import { ArchitecturalBackdrop } from '@/components/site/ArchitecturalBackdrop'
 import { buildCmsPageMetadata } from '@/lib/pages'
 import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
 import { Link } from '@/i18n/routing'
@@ -62,26 +61,12 @@ export default async function ServicesPage({
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border py-12 md:py-14">
-        <ArchitecturalBackdrop
-          variant="villa"
-          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-20 mix-blend-luminosity"
-          imgClassName="object-cover object-right"
-        />
-        <div
-          aria-hidden="true"
-          className="arch-grid-dark absolute inset-0 opacity-50 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/65"
-        />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-3">
-          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-          <h1 className="font-display font-bold text-3xl md:text-5xl text-white max-w-2xl">
+      <section className="bg-[#0A2A3B] text-white border-b border-[#12364A] py-10 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+          <h1 className="font-display font-bold text-3xl md:text-4xl text-white max-w-2xl">
             {cmsPage?.title || (isFr ? 'Nos services' : 'Our services')}
           </h1>
-          <p className="text-white/85 text-lg max-w-2xl">
+          <p className="text-[#D4E1E8] text-sm sm:text-base max-w-2xl">
             {isFr
               ? 'Un accompagnement clair et rigoureux pour chaque projet immobilier à Kigali et dans tout le Rwanda.'
               : 'Practical, transparent real estate services across Kigali and Rwanda.'}
@@ -89,8 +74,8 @@ export default async function ServicesPage({
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-[12px] overflow-hidden">
           {services.map((srv) => (
             <ServiceCard key={String(srv.id)} service={srv} locale={locale} />
           ))}
@@ -98,38 +83,29 @@ export default async function ServicesPage({
 
         {extraBlocks.length > 0 && <RenderBlocks blocks={extraBlocks} locale={locale} />}
 
-        <div className="relative overflow-hidden bg-primary text-white rounded-[20px] p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
-          <ArchitecturalBackdrop
-            variant="skyline"
-            className="absolute inset-0 w-full h-full opacity-30"
-            imgClassName="object-cover object-right"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0F3B4C]/95 via-[#0F3B4C]/88 to-[#0F3B4C]/60"
-          />
-          <div className="relative z-10 space-y-1 max-w-xl">
+        <div className="bg-[#0A2A3B] text-white border border-[#12364A] rounded-[12px] p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-1 max-w-xl">
             <h2 className="font-display font-semibold text-2xl">
               {isFr ? 'Parlons de votre projet' : 'Talk to us about your property goals'}
             </h2>
-            <p className="text-white/90 text-sm">
+            <p className="text-[#D4E1E8] text-sm">
               {isFr
                 ? 'Écrivez-nous directement sur WhatsApp ou envoyez-nous un message.'
                 : 'Message us directly on WhatsApp or send us an enquiry through our contact page.'}
             </p>
           </div>
-          <div className="relative z-10 flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <a
               href={getGenericWhatsAppUrl(whatsappNumber, locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center px-6 rounded-[10px] bg-surface text-primary font-medium text-sm hover:bg-canvas"
+              className="min-h-[44px] inline-flex items-center px-5 rounded-[8px] bg-surface text-primary font-medium text-sm hover:bg-accent-soft"
             >
               {isFr ? 'WhatsApp' : 'Message us on WhatsApp'}
             </a>
             <Link
               href="/contact"
-              className="min-h-[44px] inline-flex items-center px-6 rounded-[10px] border border-white/40 text-white font-medium text-sm hover:bg-white/10"
+              className="min-h-[44px] inline-flex items-center px-5 rounded-[8px] border border-white/30 text-white font-medium text-sm hover:bg-white/10"
             >
               {isFr ? 'Contact' : 'Contact form'}
             </Link>

@@ -83,9 +83,9 @@ export function MapViewClient({
           markerEl.style.height = '28px'
           markerEl.style.borderRadius = '9999px'
           markerEl.style.backgroundColor = '#0F3B4C'
-          markerEl.style.border = '3px solid #C9A66B'
+          markerEl.style.border = '3px solid #1F6E8C'
           markerEl.style.cursor = 'pointer'
-          markerEl.style.boxShadow = '0 2px 8px rgba(15, 59, 76, 0.35)'
+          markerEl.style.boxShadow = '0 2px 6px rgba(7, 30, 43, 0.28)'
 
           markerEl.addEventListener('click', (e) => {
             e.stopPropagation()

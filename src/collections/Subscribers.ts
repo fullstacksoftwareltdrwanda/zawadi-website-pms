@@ -10,9 +10,7 @@ export const Subscribers: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'email',
-    group: 'Requests',
-    description:
-      'Confirmed and pending email subscribers. Click "Export CSV" above to download the full list.',
+    group: 'Website',
     defaultColumns: ['email', 'name', 'locale', 'status', 'confirmedAt'],
     components: {
       beforeListTable: ['/components/admin/SubscribersExportButton'],

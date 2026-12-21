@@ -12,7 +12,6 @@ export const Testimonials: CollectionConfig = {
   admin: {
     useAsTitle: 'authorName',
     group: 'Website',
-    description: 'Client reviews shown on the public website once published.',
     defaultColumns: ['authorName', 'authorRole', 'published'],
   },
   access: {
@@ -52,6 +51,11 @@ export const Testimonials: CollectionConfig = {
     ],
   },
   fields: [
+    {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
     {
       name: 'quote',
       label: 'Client Review / Quote',

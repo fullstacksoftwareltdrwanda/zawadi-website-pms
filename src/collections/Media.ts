@@ -54,8 +54,6 @@ export const Media: CollectionConfig = {
   admin: {
     useAsTitle: 'alt',
     group: 'Website',
-    description:
-      'Upload photos here or directly inside a property. Property and development photos are resized and watermarked automatically.',
     defaultColumns: ['alt', 'usage', 'processingStatus', 'updatedAt'],
   },
   access: {

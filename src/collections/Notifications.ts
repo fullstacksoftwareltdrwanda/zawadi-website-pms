@@ -9,8 +9,7 @@ export const Notifications: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'message',
-    group: 'Requests',
-    description: 'Unread notifications shown on your Dashboard.',
+    group: 'Property management',
     defaultColumns: ['kind', 'message', 'read', 'createdAt'],
   },
   access: {

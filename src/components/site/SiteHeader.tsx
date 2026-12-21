@@ -1,14 +1,13 @@
 'use client'
 
-import React, { Suspense, useEffect, useState } from 'react'
-import Image from 'next/image'
-import { Menu, MessageCircle } from 'lucide-react'
+import React, { useState } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { Menu, MessageCircle, X } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/routing'
 import { LanguageSwitch } from './LanguageSwitch'
-import { ZawaModal } from '@/components/ui/primitives'
 import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
 
-export interface NavLinkItem {
+interface NavLinkItem {
   label: string
   url: string
 }
@@ -24,169 +23,149 @@ export function SiteHeader({
 }) {
   const isFr = locale === 'fr'
   const pathname = usePathname()
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const links: NavLinkItem[] =
+    headerLinks && headerLinks.length > 0
+      ? headerLinks
+      : isFr
+        ? [
+            { label: 'Biens', url: '/properties' },
+            { label: 'Développements', url: '/developments' },
+            { label: 'Services', url: '/services' },
+            { label: 'À propos', url: '/about' },
+            { label: 'Contact', url: '/contact' },
+          ]
+        : [
+            { label: 'Properties', url: '/properties' },
+            { label: 'Developments', url: '/developments' },
+            { label: 'Services', url: '/services' },
+            { label: 'About', url: '/about' },
+            { label: 'Contact', url: '/contact' },
+          ]
 
-  const defaultLinks: NavLinkItem[] = [
-    { url: '/properties', label: isFr ? 'Biens' : 'Properties' },
-    { url: '/developments', label: isFr ? 'Développements' : 'Developments' },
-    { url: '/services', label: 'Services' },
-    { url: '/about', label: isFr ? 'À propos' : 'About' },
-    { url: '/contact', label: 'Contact' },
-  ]
-
-  const navLinks = headerLinks && headerLinks.length > 0 ? headerLinks : defaultLinks
   const whatsappUrl = getGenericWhatsAppUrl(whatsappNumber, locale)
 
-  const isLinkActive = (url: string) => {
-    if (!pathname) return false
-    if (url === '/') return pathname === '/'
-    return pathname === url || pathname.startsWith(`${url}/`)
-  }
-
   return (
-    <header
-      className={`sticky top-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? 'bg-surface/95 backdrop-blur-xl border-b border-border shadow-[0_8px_28px_rgba(10,42,54,0.08)]'
-          : 'bg-surface/92 backdrop-blur-lg border-b border-border/80'
-      }`}
-    >
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#0F3B4C] via-[#C9A66B] to-[#0F3B4C]" aria-hidden="true" />
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-[76px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 shrink-0 min-h-[44px] group">
-          <Image
+    <header className="sticky top-0 z-40 bg-surface border-b border-border">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 text-primary font-display font-bold tracking-[0.06em] text-base sm:text-lg whitespace-nowrap shrink-0"
+        >
+          <img
             src="/brand/icon.svg"
-            alt="ZAWADI HOMES"
-            width={40}
-            height={40}
-            priority
-            className="transition-transform duration-200 group-hover:scale-[1.03]"
+            alt=""
+            width={30}
+            height={30}
+            className="shrink-0"
+            aria-hidden="true"
           />
-          <span className="font-display font-bold text-lg sm:text-xl tracking-[0.08em] text-primary">
-            ZAWADI HOMES
-          </span>
+          <span>ZAWADI HOMES</span>
         </Link>
 
-        {/* Desktop navigation */}
         <nav
-          aria-label={isFr ? 'Navigation principale' : 'Main navigation'}
-          className="hidden lg:flex items-center gap-7"
+          aria-label={isFr ? 'Navigation principale' : 'Primary navigation'}
+          className="hidden lg:flex items-center gap-6"
         >
-          {navLinks.map((link, idx) => {
-            const active = isLinkActive(link.url)
+          {links.map((item) => {
+            const active =
+              pathname === item.url || (item.url !== '/' && pathname.startsWith(item.url))
             return (
               <Link
-                key={idx}
-                href={link.url as any}
-                className={`relative py-2 text-[15px] transition-colors ${
-                  active
-                    ? 'text-primary font-semibold'
-                    : 'text-ink/85 hover:text-primary font-medium'
+                key={item.url}
+                href={item.url as any}
+                aria-current={active ? 'page' : undefined}
+                className={`text-sm font-medium transition-colors duration-150 ${
+                  active ? 'text-primary font-semibold' : 'text-ink hover:text-primary'
                 }`}
               >
-                {link.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-accent"
-                  />
-                )}
+                {item.label}
               </Link>
             )
           })}
         </nav>
 
-        {/* Right actions */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="hidden sm:block">
-            <Suspense fallback={<span className="inline-block w-[76px] h-[42px]" aria-hidden="true" />}>
-              <LanguageSwitch currentLocale={locale} />
-            </Suspense>
-          </div>
-
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <LanguageSwitch currentLocale={locale} />
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={isFr ? 'Écrivez-nous sur WhatsApp' : 'WhatsApp us'}
-            className="lg:hidden h-11 w-11 rounded-[10px] bg-primary text-white flex items-center justify-center shrink-0 shadow-sm"
+            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-[8px] bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-[#0A2A3B] active:translate-y-[1px] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>WhatsApp</span>
           </a>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden lg:inline-flex items-center justify-center gap-2 min-h-[44px] bg-primary text-white px-5 rounded-[10px] text-[15px] font-medium hover:bg-[#0b2d3a] shadow-sm hover:shadow-md transition-all shrink-0"
-          >
-            <MessageCircle className="w-4 h-4 text-accent" aria-hidden="true" />
-            <span>{isFr ? 'Écrivez-nous' : 'WhatsApp us'}</span>
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-label={isFr ? 'Ouvrir le menu' : 'Open menu'}
-            className="lg:hidden h-11 w-11 rounded-[10px] border border-border bg-surface text-ink flex items-center justify-center cursor-pointer hover:bg-canvas"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
         </div>
-      </div>
 
-      {/* Mobile navigation sheet */}
-      <ZawaModal
-        open={menuOpen}
-        onOpenChange={setMenuOpen}
-        title="ZAWADI HOMES"
-        drawer
-      >
-        <div className="space-y-6">
-          <nav aria-label={isFr ? 'Menu mobile' : 'Mobile menu'} className="flex flex-col gap-1">
-            {navLinks.map((link, idx) => {
-              const active = isLinkActive(link.url)
-              return (
-                <Link
-                  key={idx}
-                  href={link.url as any}
-                  onClick={() => setMenuOpen(false)}
-                  className={`min-h-[48px] flex items-center px-3.5 rounded-[10px] text-base transition-colors ${
-                    active
-                      ? 'bg-primary/8 text-primary font-semibold'
-                      : 'font-medium text-ink hover:bg-canvas hover:text-primary'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )
-            })}
-          </nav>
-
-          <div className="pt-4 border-t border-border flex items-center justify-between gap-4">
-            <Suspense fallback={<span className="inline-block w-[76px] h-[42px]" aria-hidden="true" />}>
-              <LanguageSwitch currentLocale={locale} />
-            </Suspense>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 bg-primary text-white px-5 rounded-[10px] text-sm font-medium"
+        <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+          <Dialog.Trigger asChild>
+            <button
+              type="button"
+              aria-label={isFr ? 'Ouvrir le menu' : 'Open menu'}
+              className="lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-[8px] border border-border text-ink hover:bg-canvas transition-colors duration-150 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 text-accent" />
-              <span>{isFr ? 'Écrivez-nous sur WhatsApp' : 'WhatsApp us'}</span>
-            </a>
-          </div>
-        </div>
-      </ZawaModal>
+              <Menu className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </Dialog.Trigger>
+          <Dialog.Portal>
+            <Dialog.Overlay className="zawa-overlay-enter fixed inset-0 z-50 bg-[#071E2B]/65 lg:hidden" />
+            <Dialog.Content className="zawa-sheet-enter fixed inset-y-0 right-0 z-50 w-[85vw] max-w-sm bg-surface border-l border-border p-6 flex flex-col justify-between lg:hidden focus:outline-none">
+              <div className="space-y-6">
+                <div className="flex items-center justify-between pb-4 border-b border-border">
+                  <Dialog.Title className="font-display font-bold tracking-[0.06em] text-base text-primary">
+                    ZAWADI HOMES
+                  </Dialog.Title>
+                  <Dialog.Close
+                    aria-label={isFr ? 'Fermer le menu' : 'Close menu'}
+                    className="h-11 w-11 rounded-[8px] border border-border inline-flex items-center justify-center text-ink hover:bg-canvas cursor-pointer"
+                  >
+                    <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+                  </Dialog.Close>
+                </div>
+
+                <nav
+                  aria-label={isFr ? 'Menu mobile' : 'Mobile menu'}
+                  className="flex flex-col space-y-1"
+                >
+                  {links.map((item) => {
+                    const active = pathname === item.url
+                    return (
+                      <Link
+                        key={item.url}
+                        href={item.url as any}
+                        onClick={() => setMobileOpen(false)}
+                        className={`min-h-[44px] flex items-center px-3 rounded-[8px] text-base font-medium transition-colors duration-150 ${
+                          active ? 'bg-accent-soft text-primary font-semibold' : 'text-ink hover:bg-canvas'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  })}
+                </nav>
+              </div>
+
+              <div className="space-y-4 pt-6 border-t border-border">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted">{isFr ? 'Langue' : 'Language'}</span>
+                  <LanguageSwitch currentLocale={locale} />
+                </div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-4 text-sm font-medium text-white hover:bg-[#0A2A3B]"
+                >
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>{isFr ? 'Écrire sur WhatsApp' : 'Message on WhatsApp'}</span>
+                </a>
+              </div>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </div>
     </header>
   )
 }

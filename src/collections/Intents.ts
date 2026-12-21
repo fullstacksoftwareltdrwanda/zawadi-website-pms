@@ -11,8 +11,6 @@ export const Intents: CollectionConfig = {
   admin: {
     useAsTitle: 'referenceSnapshot',
     group: 'Requests',
-    description:
-      'Visitors who tapped Visit or Book on a property to chat on WhatsApp. Update status and add private notes here.',
     defaultColumns: ['type', 'referenceSnapshot', 'titleSnapshot', 'status', 'createdAt'],
   },
   access: {

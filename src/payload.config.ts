@@ -43,7 +43,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      actions: ['/components/admin/AdminHeaderSignOut'],
+      Nav: '/components/admin/AdminNav',
+      actions: ['/components/admin/AdminHeaderAction'],
       graphics: {
         Icon: '/components/admin/AdminIcon',
         Logo: '/components/admin/AdminLogo',
@@ -51,6 +52,10 @@ export default buildConfig({
       views: {
         dashboard: {
           Component: '/components/admin/Dashboard',
+        },
+        reports: {
+          path: '/reports',
+          Component: '/components/admin/AdminReportsView',
         },
       },
     },

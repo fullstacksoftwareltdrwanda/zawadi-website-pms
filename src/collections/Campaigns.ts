@@ -10,9 +10,7 @@ export const Campaigns: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'subject',
-    group: 'Requests',
-    description:
-      'Step 1: Write Subject and Message (switch to FR at top for French). Step 2: Click Save. Step 3: Click "Send to confirmed subscribers".',
+    group: 'Website',
     defaultColumns: ['subject', 'status', 'recipientCount', 'sentAt'],
     components: {
       edit: {
@@ -42,6 +40,11 @@ export const Campaigns: CollectionConfig = {
     ],
   },
   fields: [
+    {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
     {
       name: 'subject',
       label: 'Email Subject Line',

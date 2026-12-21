@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import { Pause, Play, Volume2, VolumeX, Sparkles } from 'lucide-react'
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
 export function EntranceVideoPlayer({
   src = '/videos/entrance-walkthrough.mp4',
@@ -57,15 +57,8 @@ export function EntranceVideoPlayer({
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[390px] lg:max-w-[420px]">
-      {/* Subtle architectural outer gold hairline offset frame */}
-      <div
-        aria-hidden="true"
-        className="hidden sm:block absolute -inset-3 rounded-[28px] border border-[#C9A66B]/30 pointer-events-none"
-      />
-
-      <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full rounded-[22px] overflow-hidden bg-[#061A22] border border-white/15 shadow-[0_28px_72px_rgba(0,0,0,0.45)]">
-        {/* Slight zoom crops the letterbox bars baked inside the source clip while keeping full interior framing */}
+    <div className="relative w-full max-w-[400px] lg:ml-auto">
+      <div className="relative aspect-[16/10] sm:aspect-[4/5] w-full rounded-[12px] overflow-hidden bg-[#071E2B] border border-white/15">
         <video
           ref={videoRef}
           src={src}
@@ -78,9 +71,9 @@ export function EntranceVideoPlayer({
           aria-label={
             isFr
               ? 'Visite vidéo d’une résidence moderne à Kigali'
-              : 'Evening architectural walkthrough tour in Kigali'
+              : 'Residence walkthrough video in Kigali'
           }
-          className="w-full h-full object-cover object-center scale-[1.22]"
+          className="w-full h-full object-cover object-center scale-[1.18]"
         >
           <track
             kind="captions"
@@ -90,77 +83,62 @@ export function EntranceVideoPlayer({
           />
         </video>
 
-        {/* Soft architectural vignette for crisp button and label contrast */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#061A22]/85 via-[#061A22]/35 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#061A22]/92 via-[#061A22]/55 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071E2B]/90 via-[#071E2B]/35 to-transparent"
         />
 
-        {/* Top signature label */}
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#061A22]/80 backdrop-blur-md border border-[#C9A66B]/40 text-[11px] font-semibold tracking-wide text-[#F3E7CC]">
-            <Sparkles className="w-3.5 h-3.5 text-[#C9A66B]" aria-hidden="true" />
-            <span>{isFr ? 'VISITE EN VIDÉO · KIGALI' : 'ENTRANCE TOUR · KIGALI'}</span>
-          </span>
+        {/* Place playback controls at top-right so bottom area remains uncluttered on mobile */}
+        <div className="absolute top-3 right-3 flex items-center gap-2 z-10">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={
+              isPlaying
+                ? isFr
+                  ? 'Mettre la vidéo en pause'
+                  : 'Pause video'
+                : isFr
+                  ? 'Lire la vidéo'
+                  : 'Play video'
+            }
+            className="h-10 w-10 rounded-[8px] bg-[#071E2B]/90 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center transition-colors duration-150 active:translate-y-[1px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {isPlaying ? (
+              <Pause className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Play className="w-4 h-4 translate-x-[1px]" strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={
+              isMuted
+                ? isFr
+                  ? 'Activer le son de la vidéo'
+                  : 'Unmute video'
+                : isFr
+                  ? 'Couper le son de la vidéo'
+                  : 'Mute video'
+            }
+            className="h-10 w-10 rounded-[8px] bg-[#071E2B]/90 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center transition-colors duration-150 active:translate-y-[1px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Volume2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
         </div>
 
-        {/* Bottom caption + accessible playback controls */}
-        <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-3">
-          <div className="space-y-0.5 pointer-events-none">
-            <div className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#F3E7CC]">
-              ZAWADI HOMES
-            </div>
-            <div className="font-display font-semibold text-sm sm:text-base text-white leading-snug">
-              {isFr ? 'Architecture & intérieurs de Kigali' : 'Kigali Signature Residences'}
-            </div>
+        <div className="absolute inset-x-3 bottom-3 pointer-events-none">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80">
+            ZAWADI HOMES
           </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={
-                isPlaying
-                  ? isFr
-                    ? 'Mettre la vidéo en pause'
-                    : 'Pause entrance video'
-                  : isFr
-                    ? 'Lire la vidéo'
-                    : 'Play entrance video'
-              }
-              className="h-11 w-11 rounded-full bg-[#061A22]/85 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A66B]"
-            >
-              {isPlaying ? (
-                <Pause className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Play className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={
-                isMuted
-                  ? isFr
-                    ? 'Activer le son de la vidéo'
-                    : 'Unmute entrance video'
-                  : isFr
-                    ? 'Couper le son de la vidéo'
-                    : 'Mute entrance video'
-              }
-              className="h-11 w-11 rounded-full bg-[#061A22]/85 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A66B]"
-            >
-              {isMuted ? (
-                <VolumeX className="w-4 h-4 text-[#F3E7CC]" aria-hidden="true" />
-              ) : (
-                <Volume2 className="w-4 h-4 text-[#C9A66B]" aria-hidden="true" />
-              )}
-            </button>
+          <div className="font-display font-medium text-sm text-white">
+            {isFr ? 'Kigali · Visite guidée' : 'Kigali · Property tour'}
           </div>
         </div>
       </div>

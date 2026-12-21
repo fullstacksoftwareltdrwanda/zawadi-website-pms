@@ -176,7 +176,7 @@ export default async function PropertyDetailPage({
 
       {/* Unavailable notice for Sold or Occupied */}
       {isUnavailable && (
-        <div className="bg-[#B5523B]/10 border border-[#B5523B]/40 rounded-[14px] p-5 text-ink space-y-1">
+        <div className="bg-[#A63A2B]/8 border border-[#A63A2B]/35 rounded-[12px] p-5 text-ink space-y-1">
           <div className="font-display font-semibold text-base text-ink">
             {isFr ? "Ce bien n'est plus disponible" : 'This property is no longer available'}
           </div>
@@ -296,11 +296,11 @@ export default async function PropertyDetailPage({
         </div>
 
         {/* Right sticky panel */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-surface border border-border rounded-[16px] p-6 sm:p-7 shadow-sm space-y-6">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-surface border border-border rounded-[12px] p-6 space-y-5">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <StatusBadge status={property.status} locale={locale} />
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-canvas border border-border text-ink">
+              <span className="px-2.5 py-0.5 rounded-[6px] text-xs font-medium bg-canvas border border-border text-ink">
                 {categoryLabel}
               </span>
             </div>
@@ -308,7 +308,7 @@ export default async function PropertyDetailPage({
               {titleStr}
             </h1>
             <div className="flex items-center gap-1.5 text-sm text-muted">
-              <MapPin className="w-4 h-4 text-secondary shrink-0" />
+              <MapPin className="w-4 h-4 text-secondary shrink-0" strokeWidth={1.75} />
               <span>{locationText}</span>
             </div>
           </div>

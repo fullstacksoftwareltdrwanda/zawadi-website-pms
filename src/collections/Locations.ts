@@ -12,8 +12,6 @@ export const Locations: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Properties',
-    description:
-      'All 30 districts are already set up. Use this section mainly to add new sectors under a district.',
     defaultColumns: ['name', 'level', 'parent'],
   },
   access: {

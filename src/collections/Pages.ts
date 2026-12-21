@@ -25,8 +25,6 @@ export const Pages: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Website',
-    description:
-      'Edit any public page (Home, About, Services, Contact, Fees, Privacy, Terms) or create a new page. Changes autosave as drafts until you click Publish.',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
   },
   versions: {
@@ -104,14 +102,16 @@ export const Pages: CollectionConfig = {
   },
   fields: [
     {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
+    {
       name: 'title',
       label: 'Page Title',
       type: 'text',
       localized: true,
       required: true,
-      admin: {
-        description: 'Title shown at the top of the page (switch to FR at the top for French).',
-      },
     },
     {
       name: 'layout',

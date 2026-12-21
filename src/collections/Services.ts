@@ -22,7 +22,6 @@ export const Services: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     group: 'Website',
-    description: 'Services displayed on your Home and Services pages.',
     defaultColumns: ['title', 'sort', 'published'],
   },
   access: {
@@ -80,6 +79,11 @@ export const Services: CollectionConfig = {
     ],
   },
   fields: [
+    {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
     {
       name: 'title',
       label: 'Service Name',

@@ -16,7 +16,7 @@ export default function AdminLogo() {
           ZAWADI HOMES
         </span>
       </div>
-      <span style={{ fontSize: '12px', color: '#5F6B73' }}>Control Room · Private Admin</span>
+      <span style={{ fontSize: '12px', color: '#52626D' }}>Control Room</span>
     </div>
   )
 }

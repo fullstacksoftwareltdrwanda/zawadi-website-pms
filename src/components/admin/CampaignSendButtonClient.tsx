@@ -23,7 +23,7 @@ export default function CampaignSendButtonClient({ campaignId }: { campaignId: s
       }
 
       const ok = window.confirm(
-        `Send this campaign now to ${count} confirmed subscriber${count === 1 ? '' : 's'}? Save your edits first.`
+        `Send this newsletter now to ${count} confirmed subscriber${count === 1 ? '' : 's'}? Save edits first.`
       )
       if (!ok) {
         setLoading(false)
@@ -36,12 +36,12 @@ export default function CampaignSendButtonClient({ campaignId }: { campaignId: s
       })
       const json = await res.json()
       if (res.ok) {
-        setMessage(`Campaign sent to ${json.recipientCount} subscriber(s).`)
+        setMessage(`Sent to ${json.recipientCount} subscriber(s).`)
       } else {
-        setMessage(json.error || 'Could not send campaign.')
+        setMessage(json.error || 'Could not send newsletter.')
       }
     } catch {
-      setMessage('Request failed while sending campaign.')
+      setMessage('Request failed while sending newsletter.')
     } finally {
       setLoading(false)
     }
@@ -54,11 +54,11 @@ export default function CampaignSendButtonClient({ campaignId }: { campaignId: s
         onClick={handleSend}
         disabled={loading}
         style={{
-          backgroundColor: '#0F3B4C',
-          color: '#FFFFFF',
-          border: 'none',
+          backgroundColor: '#FFFFFF',
+          color: '#0F3B4C',
+          border: '1px solid #0F3B4C',
           borderRadius: '8px',
-          padding: '8px 14px',
+          padding: '7px 14px',
           fontSize: '13px',
           fontWeight: 500,
           cursor: loading ? 'wait' : 'pointer',
@@ -66,7 +66,7 @@ export default function CampaignSendButtonClient({ campaignId }: { campaignId: s
       >
         {loading ? 'Sending...' : 'Send to confirmed subscribers'}
       </button>
-      {message && <span style={{ fontSize: '12px', color: '#1E2A32' }}>{message}</span>}
+      {message && <span style={{ fontSize: '12px', color: '#13212A' }}>{message}</span>}
     </div>
   )
 }

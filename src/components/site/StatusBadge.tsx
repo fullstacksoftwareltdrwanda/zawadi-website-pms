@@ -1,4 +1,5 @@
 import React from 'react'
+import { ZawaBadge, type ZawaBadgeTone } from '@/components/ui/badge'
 
 type StatusKey =
   | 'available'
@@ -8,13 +9,13 @@ type StatusKey =
   | 'occupied'
   | 'inactive'
 
-const STATUS_STYLE: Record<StatusKey, { bg: string; dot: string }> = {
-  available: { bg: 'bg-[#2E7D5B]/12', dot: 'bg-[#2E7D5B]' },
-  reserved: { bg: 'bg-[#C98A2B]/12', dot: 'bg-[#C98A2B]' },
-  under_construction: { bg: 'bg-[#3D6A99]/12', dot: 'bg-[#3D6A99]' },
-  sold: { bg: 'bg-[#B5523B]/12', dot: 'bg-[#B5523B]' },
-  occupied: { bg: 'bg-[#8A949C]/12', dot: 'bg-[#8A949C]' },
-  inactive: { bg: 'bg-[#8A949C]/12', dot: 'bg-[#8A949C]' },
+const STATUS_CONFIG: Record<StatusKey, { tone: ZawaBadgeTone; dot: string }> = {
+  available: { tone: 'success', dot: 'bg-[#216E50]' },
+  reserved: { tone: 'warning', dot: 'bg-[#8A5A12]' },
+  under_construction: { tone: 'info', dot: 'bg-[#1F6E8C]' },
+  sold: { tone: 'danger', dot: 'bg-[#A63A2B]' },
+  occupied: { tone: 'neutral', dot: 'bg-[#5C6B75]' },
+  inactive: { tone: 'neutral', dot: 'bg-[#5C6B75]' },
 }
 
 const LABELS_EN: Record<StatusKey, string> = {
@@ -44,20 +45,17 @@ export function StatusBadge({
   locale: string
   elevated?: boolean
 }) {
-  const key = (status in STATUS_STYLE ? status : 'available') as StatusKey
-  const style = STATUS_STYLE[key]
+  const key = (status in STATUS_CONFIG ? status : 'available') as StatusKey
+  const config = STATUS_CONFIG[key]
   const label = locale === 'fr' ? LABELS_FR[key] : LABELS_EN[key]
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-ink ${
-        elevated
-          ? 'bg-surface/95 backdrop-blur-sm border border-border shadow-sm'
-          : style.bg
-      }`}
+    <ZawaBadge
+      tone={elevated ? 'solid-light' : config.tone}
+      dot={config.dot}
+      className={elevated ? 'shadow-sm' : undefined}
     >
-      <span className={`w-2 h-2 rounded-full ${style.dot}`} aria-hidden="true" />
-      <span>{label}</span>
-    </span>
+      {label}
+    </ZawaBadge>
   )
 }

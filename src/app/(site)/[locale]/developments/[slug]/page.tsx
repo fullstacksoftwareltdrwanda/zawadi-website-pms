@@ -88,8 +88,8 @@ export default async function DevelopmentDetailPage({
 
         <div className="lg:col-span-5 bg-surface border border-border rounded-[20px] p-6 sm:p-8 shadow-sm space-y-6">
           <div className="space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#082430] text-white text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[6px] bg-[#071E2B] text-white text-xs font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#5AB2D1]" aria-hidden="true" />
               <span>{isFr ? 'Projet en cours' : 'Property in progress'}</span>
             </span>
             <h1 className="font-display font-bold text-3xl text-primary leading-tight">
@@ -132,9 +132,9 @@ export default async function DevelopmentDetailPage({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-primary text-white px-6 rounded-[10px] text-[15px] font-medium hover:bg-[#0b2d3a] shadow-sm transition-colors"
+            className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-primary text-white px-5 rounded-[8px] text-[15px] font-medium hover:bg-[#0A2A3B] transition-colors duration-150"
           >
-            <MessageCircle className="w-4 h-4 text-[#C9A66B]" aria-hidden="true" />
+            <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             <span>
               {isFr ? 'Demander le dossier & disponibilités' : 'Inquire about units on WhatsApp'}
             </span>
@@ -163,13 +163,10 @@ export default async function DevelopmentDetailPage({
       )}
 
       {/* Interior design & progress milestones timeline */}
-      <section className="pt-6 border-t border-border space-y-6">
-        <div className="space-y-1">
-          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-          <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
-            {isFr ? 'Design intérieur & étapes du projet' : 'Interior design & progress updates'}
-          </h2>
-        </div>
+      <section className="pt-6 border-t border-border space-y-5">
+        <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+          {isFr ? 'Design intérieur & étapes du projet' : 'Interior design & progress updates'}
+        </h2>
         <Timeline
           updates={development.updates || []}
           locale={locale}

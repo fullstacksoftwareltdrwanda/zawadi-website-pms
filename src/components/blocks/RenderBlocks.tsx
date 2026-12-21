@@ -1,8 +1,7 @@
 import React from 'react'
 import { Link } from '@/i18n/routing'
-import { ArrowRight, Building2, Home, KeyRound, Maximize2, MessageCircle } from 'lucide-react'
+import { ArrowRight, MessageCircle } from 'lucide-react'
 import { ResponsiveImage } from '@/components/site/ResponsiveImage'
-import { ArchitecturalBackdrop } from '@/components/site/ArchitecturalBackdrop'
 import { RichText } from '@/components/site/RichText'
 import { PropertyCard } from '@/components/site/PropertyCard'
 import { DevelopmentCard } from '@/components/site/DevelopmentComponents'
@@ -63,7 +62,6 @@ export async function RenderBlocks({
                 locale={locale}
                 districts={districts}
                 whatsappUrl={whatsappUrl}
-                eyebrow={block.eyebrow}
                 heading={
                   block.heading ||
                   (isFr ? 'Au-delà de la propriété. Bâtir un héritage.' : 'Beyond Property. Building Legacy.')
@@ -84,63 +82,35 @@ export async function RenderBlocks({
           return (
             <section
               key={block.id || idx}
-              className="relative overflow-hidden py-14 md:py-20 bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border"
+              className="relative overflow-hidden py-12 md:py-16 bg-[#0A2A3B] text-white border-b border-[#12364A]"
             >
-              <ArchitecturalBackdrop
-                variant="skyline"
-                priority
-                className="absolute inset-0 w-full h-full opacity-22 mix-blend-luminosity"
-                imgClassName="object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="arch-grid-dark absolute inset-0 opacity-60 pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/70"
-              />
-
-              <div
-                className={`relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 ${
-                  block.align === 'center' ? 'text-center' : ''
-                }`}
-              >
+              <div aria-hidden="true" className="arch-grid-dark absolute inset-0 pointer-events-none" />
+              <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div
                   className={
                     hasImage
-                      ? 'grid grid-cols-1 lg:grid-cols-2 gap-10 items-center'
-                      : `max-w-2xl space-y-5 ${block.align === 'center' ? 'mx-auto' : ''}`
+                      ? 'grid grid-cols-1 lg:grid-cols-2 gap-8 items-center'
+                      : 'max-w-2xl space-y-4'
                   }
                 >
-                  <div className="space-y-5">
-                    <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-                    {block.eyebrow && (
-                      <div className="text-xs font-semibold uppercase tracking-widest text-[#F3E7CC]">
-                        {block.eyebrow}
-                      </div>
-                    )}
+                  <div className="space-y-4">
                     <h1 className="font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl leading-[1.1] text-white">
                       {block.heading}
                     </h1>
                     {block.text && (
-                      <p className="text-base sm:text-lg leading-relaxed text-white/90">
+                      <p className="text-base sm:text-lg leading-relaxed text-[#D4E1E8]">
                         {block.text}
                       </p>
                     )}
                     {(block.primaryButtonText || block.secondaryButtonText) && (
-                      <div
-                        className={`flex flex-wrap gap-3 pt-1 ${
-                          block.align === 'center' ? 'justify-center' : ''
-                        }`}
-                      >
+                      <div className="flex flex-wrap gap-3 pt-1">
                         {block.primaryButtonText && (
                           <Link
                             href={(block.primaryButtonUrl || '/properties') as any}
-                            className="min-h-[48px] inline-flex items-center gap-2 px-7 rounded-[10px] text-[15px] font-semibold bg-surface text-primary hover:bg-[#EFE5D3] shadow-sm transition-all"
+                            className="min-h-[44px] inline-flex items-center gap-2 px-6 rounded-[8px] text-[15px] font-semibold bg-surface text-primary hover:bg-accent-soft transition-colors duration-150"
                           >
                             <span>{block.primaryButtonText}</span>
-                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                           </Link>
                         )}
                         {block.secondaryButtonText && (
@@ -148,10 +118,10 @@ export async function RenderBlocks({
                             href={secondaryHref}
                             target={secondaryExternal ? '_blank' : undefined}
                             rel={secondaryExternal ? 'noopener noreferrer' : undefined}
-                            className="min-h-[48px] inline-flex items-center gap-2 px-6 rounded-[10px] text-[15px] font-medium border border-[#C9A66B]/60 text-white hover:bg-white/10 transition-colors"
+                            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] text-[15px] font-medium border border-white/30 text-white hover:bg-white/10 transition-colors duration-150"
                           >
                             {secondaryExternal && (
-                              <MessageCircle className="w-4 h-4 text-[#C9A66B]" aria-hidden="true" />
+                              <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             )}
                             <span>{block.secondaryButtonText}</span>
                           </a>
@@ -160,7 +130,7 @@ export async function RenderBlocks({
                     )}
                   </div>
                   {hasImage && (
-                    <div className="aspect-[16/10] rounded-[18px] overflow-hidden border border-white/20 shadow-lg">
+                    <div className="aspect-[16/10] rounded-[12px] overflow-hidden border border-white/20">
                       <ResponsiveImage
                         media={block.image}
                         altFallback={block.heading}
@@ -177,32 +147,33 @@ export async function RenderBlocks({
 
         case 'prose':
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10">
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
               <RichText content={block.body} />
             </section>
           )
 
         case 'imageText':
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-surface border border-border rounded-[20px] p-6 sm:p-10 shadow-sm">
-                <div className={block.imageSide === 'right' ? 'md:order-2' : ''}>
-                  <div className="aspect-[16/10] rounded-[16px] overflow-hidden border border-border">
-                    <ResponsiveImage
-                      media={block.image}
-                      altFallback={block.heading}
-                      className="w-full h-full"
-                    />
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <MotionReveal>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-surface border border-border rounded-[12px] p-6 sm:p-8">
+                  <div className={block.imageSide === 'right' ? 'md:order-2' : ''}>
+                    <div className="aspect-[16/10] rounded-[10px] overflow-hidden border border-border">
+                      <ResponsiveImage
+                        media={block.image}
+                        altFallback={block.heading}
+                        className="w-full h-full"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                      {block.heading}
+                    </h2>
+                    <p className="text-ink leading-relaxed whitespace-pre-line">{block.text}</p>
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
-                    {block.heading}
-                  </h2>
-                  <p className="text-ink leading-relaxed whitespace-pre-line">{block.text}</p>
-                </div>
-              </div>
+              </MotionReveal>
             </section>
           )
 
@@ -210,28 +181,26 @@ export async function RenderBlocks({
           const serviceDocs = await getCachedServices(loc, 12)
           if (serviceDocs.length === 0) return null
           return (
-            <section key={block.id || idx} className="bg-surface border-y border-border py-16">
-              <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="max-w-2xl space-y-2">
-                    <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-                    {block.heading && (
-                      <h2 className="font-display font-semibold text-3xl text-primary">
-                        {block.heading}
-                      </h2>
-                    )}
-                    {block.intro && <p className="text-muted">{block.intro}</p>}
-                  </div>
-                  <Link href="/services" className="text-sm font-semibold text-primary hover:underline">
-                    {isFr ? 'Tous nos services →' : 'Explore all services →'}
+            <section key={block.id || idx} className="bg-surface border-y border-border py-14">
+              <MotionReveal className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading || (isFr ? 'Nos services' : 'Our services')}
+                  </h2>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  >
+                    <span>{isFr ? 'Tous nos services' : 'All services'}</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-[12px] overflow-hidden">
                   {serviceDocs.map((srv: any) => (
                     <ServiceCard key={String(srv.id)} service={srv} locale={locale} />
                   ))}
                 </div>
-              </div>
+              </MotionReveal>
             </section>
           )
         }
@@ -242,26 +211,18 @@ export async function RenderBlocks({
           const propDocs = await getCachedFeaturedProperties(loc, count, sort)
           if (propDocs.length === 0) return null
           return (
-            <section key={block.id || idx} className="bg-surface border-b border-border py-16">
-              <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-primary">
-                      {block.heading || (isFr ? 'Biens en vedette' : 'Featured properties')}
-                    </h2>
-                    <p className="text-sm text-muted">
-                      {isFr
-                        ? 'Villas meublées, résidences modernes et appartements à Kigali.'
-                        : 'Turnkey villas, modern homes, and apartment suites across Kigali.'}
-                    </p>
-                  </div>
+            <section key={block.id || idx} className="py-14">
+              <MotionReveal className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading || (isFr ? 'Biens en vedette' : 'Featured properties')}
+                  </h2>
                   <Link
                     href="/properties"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
                     <span>{isFr ? 'Voir tous les biens' : 'Browse all properties'}</span>
-                    <ArrowRight className="w-4 h-4 text-[#C9A66B]" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -274,7 +235,7 @@ export async function RenderBlocks({
                     />
                   ))}
                 </div>
-              </div>
+              </MotionReveal>
             </section>
           )
         }
@@ -286,27 +247,19 @@ export async function RenderBlocks({
           )
           if (devDocs.length === 0) return null
           return (
-            <section key={block.id || idx} className="bg-stone/65 border-y border-border py-16">
-              <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-8">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-                    <h2 className="font-display font-semibold text-3xl md:text-4xl text-primary">
-                      {block.heading ||
-                        (isFr ? 'Projets immobiliers en cours' : 'Developments in progress')}
-                    </h2>
-                    <p className="text-sm text-muted">
-                      {isFr
-                        ? 'Plans architecturaux, design intérieur et unités disponibles sur plan.'
-                        : 'Architectural renders, interior progress milestones, and available units.'}
-                    </p>
-                  </div>
+            <section key={block.id || idx} className="bg-stone border-y border-border py-14">
+              <MotionReveal className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading ||
+                      (isFr ? 'Projets immobiliers en cours' : 'Developments in progress')}
+                  </h2>
                   <Link
                     href="/developments"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
-                    <span>{isFr ? 'Voir les projets' : 'View all developments'}</span>
-                    <ArrowRight className="w-4 h-4 text-[#C9A66B]" aria-hidden="true" />
+                    <span>{isFr ? 'Voir les projets' : 'View developments'}</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
                 {devDocs.length === 1 ? (
@@ -324,127 +277,79 @@ export async function RenderBlocks({
                     ))}
                   </div>
                 )}
-              </div>
+              </MotionReveal>
             </section>
           )
         }
 
         case 'categoryTiles':
           return (
-            <section key={block.id || idx} className="bg-canvas py-16">
-              <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-6">
+            <section key={block.id || idx} className="py-12">
+              <MotionReveal className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
                 {block.heading && (
-                  <div className="flex items-center justify-between gap-4">
-                    <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
-                      {block.heading}
-                    </h2>
-                  </div>
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading}
+                  </h2>
                 )}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-                  <Link
-                    href={{ pathname: '/properties', query: { category: 'sale' } } as any}
-                    className="group p-6 bg-surface rounded-[18px] border border-border shadow-sm hover:border-primary/45 hover:shadow-[0_16px_36px_rgba(10,42,54,0.09)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-[14px] bg-primary/8 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                        <Home className="w-5 h-5" aria-hidden="true" />
+                <div className="grid grid-cols-2 lg:grid-cols-4 border border-border rounded-[12px] bg-surface divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden">
+                  {[
+                    {
+                      href: { pathname: '/properties', query: { category: 'sale' } },
+                      title: isFr ? 'À vendre' : 'For sale',
+                      desc: isFr ? 'Maisons et appartements' : 'Houses and apartments',
+                    },
+                    {
+                      href: { pathname: '/properties', query: { category: 'rent' } },
+                      title: isFr ? 'À louer' : 'For rent',
+                      desc: isFr ? 'Résidentiel et commercial' : 'Residential and commercial',
+                    },
+                    {
+                      href: { pathname: '/properties', query: { type: 'land' } },
+                      title: isFr ? 'Terrains' : 'Land',
+                      desc: isFr ? 'Parcelles au Rwanda' : 'Plots across Rwanda',
+                    },
+                    {
+                      href: '/developments',
+                      title: isFr ? 'Développements' : 'Developments',
+                      desc: isFr ? 'Projets en cours' : 'Projects under construction',
+                    },
+                  ].map((item, cIdx) => (
+                    <Link
+                      key={cIdx}
+                      href={item.href as any}
+                      className="group p-5 sm:p-6 flex items-center justify-between gap-3 hover:bg-canvas transition-colors duration-150"
+                    >
+                      <div>
+                        <div className="font-display font-semibold text-base text-ink group-hover:text-primary">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-muted mt-0.5">{item.desc}</div>
                       </div>
                       <ArrowRight
-                        className="w-4 h-4 text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+                        className="w-4 h-4 text-muted group-hover:text-primary shrink-0"
+                        strokeWidth={1.75}
                         aria-hidden="true"
                       />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold text-lg text-ink group-hover:text-primary transition-colors">
-                        {isFr ? 'À vendre' : 'For sale'}
-                      </h3>
-                      <p className="text-xs text-muted mt-1">
-                        {isFr ? 'Maisons et appartements' : 'Houses and apartments'}
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    href={{ pathname: '/properties', query: { category: 'rent' } } as any}
-                    className="group p-6 bg-surface rounded-[18px] border border-border shadow-sm hover:border-primary/45 hover:shadow-[0_16px_36px_rgba(10,42,54,0.09)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-[14px] bg-primary/8 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                        <KeyRound className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <ArrowRight
-                        className="w-4 h-4 text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold text-lg text-ink group-hover:text-primary transition-colors">
-                        {isFr ? 'À louer' : 'For rent'}
-                      </h3>
-                      <p className="text-xs text-muted mt-1">
-                        {isFr ? 'Résidentiel et commercial' : 'Residential and commercial'}
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    href={{ pathname: '/properties', query: { type: 'land' } } as any}
-                    className="group p-6 bg-surface rounded-[18px] border border-border shadow-sm hover:border-primary/45 hover:shadow-[0_16px_36px_rgba(10,42,54,0.09)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-[14px] bg-primary/8 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                        <Maximize2 className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <ArrowRight
-                        className="w-4 h-4 text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold text-lg text-ink group-hover:text-primary transition-colors">
-                        {isFr ? 'Terrains' : 'Land'}
-                      </h3>
-                      <p className="text-xs text-muted mt-1">
-                        {isFr ? 'Parcelles évaluées' : 'Evaluated plots across Rwanda'}
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    href="/developments"
-                    className="group p-6 bg-surface rounded-[18px] border border-border shadow-sm hover:border-primary/45 hover:shadow-[0_16px_36px_rgba(10,42,54,0.09)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-[14px] bg-primary/8 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                        <Building2 className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <ArrowRight
-                        className="w-4 h-4 text-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-semibold text-lg text-ink group-hover:text-primary transition-colors">
-                        {isFr ? 'Développements' : 'In progress'}
-                      </h3>
-                      <p className="text-xs text-muted mt-1">
-                        {isFr ? 'Nouveaux projets' : 'Projects under construction'}
-                      </p>
-                    </div>
-                  </Link>
+                    </Link>
+                  ))}
                 </div>
-              </div>
+              </MotionReveal>
             </section>
           )
 
         case 'stats':
           if (!Array.isArray(block.items) || block.items.length === 0) return null
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {block.items.slice(0, 4).map((stat: any, sIdx: number) => (
                   <div
                     key={stat.id || sIdx}
-                    className="bg-surface border border-border rounded-[18px] p-6 text-center space-y-1 shadow-sm"
+                    className="bg-surface border border-border rounded-[12px] p-5 space-y-1"
                   >
-                    <div className="font-display font-bold text-3xl text-primary">{stat.value}</div>
+                    <div className="font-display font-bold text-2xl text-primary tabular-nums">
+                      {stat.value}
+                    </div>
                     <div className="text-sm text-muted">{stat.label}</div>
                   </div>
                 ))}
@@ -456,17 +361,19 @@ export async function RenderBlocks({
           const teamDocs = await getCachedTeamMembers(loc)
           if (teamDocs.length === 0) return null
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12 space-y-6">
-              {block.heading && (
-                <h2 className="font-display font-semibold text-3xl text-primary">
-                  {block.heading}
-                </h2>
-              )}
-              <div className="space-y-4">
-                {teamDocs.map((member: any) => (
-                  <TeamCard key={String(member.id)} member={member} />
-                ))}
-              </div>
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
+              <MotionReveal className="space-y-5">
+                {block.heading && (
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading}
+                  </h2>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {teamDocs.map((member: any) => (
+                    <TeamCard key={String(member.id)} member={member} />
+                  ))}
+                </div>
+              </MotionReveal>
             </section>
           )
         }
@@ -475,26 +382,28 @@ export async function RenderBlocks({
           const testDocs = await getCachedTestimonials(loc, 12)
           if (testDocs.length === 0) return null
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-14 space-y-6">
-              {block.heading && (
-                <h2 className="font-display font-semibold text-3xl text-primary">
-                  {block.heading}
-                </h2>
-              )}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {testDocs.map((t: any) => (
-                  <TestimonialCard key={String(t.id)} testimonial={t} />
-                ))}
-              </div>
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-5">
+              <MotionReveal className="space-y-5">
+                {block.heading && (
+                  <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+                    {block.heading}
+                  </h2>
+                )}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {testDocs.map((t: any) => (
+                    <TestimonialCard key={String(t.id)} testimonial={t} />
+                  ))}
+                </div>
+              </MotionReveal>
             </section>
           )
         }
 
         case 'faq':
           return (
-            <section key={block.id || idx} className="max-w-[840px] mx-auto px-6 py-12 space-y-6">
+            <section key={block.id || idx} className="max-w-[840px] mx-auto px-4 sm:px-6 py-12 space-y-5">
               {block.heading && (
-                <h2 className="font-display font-semibold text-3xl text-primary">
+                <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
                   {block.heading}
                 </h2>
               )}
@@ -509,25 +418,17 @@ export async function RenderBlocks({
               : block.buttonUrl || '/contact'
           const external = block.buttonType === 'whatsapp' || href.startsWith('http')
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12">
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
               <MotionReveal>
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white rounded-[22px] p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_24px_56px_rgba(10,42,54,0.2)]">
-                  <ArchitecturalBackdrop
-                    variant="skyline"
-                    className="absolute inset-0 w-full h-full opacity-25 mix-blend-luminosity"
-                    imgClassName="object-cover object-right"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/60"
-                  />
-                  <div className="relative z-10 space-y-2.5 max-w-xl">
-                    <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
+                <div className="bg-[#0A2A3B] text-white border border-[#12364A] rounded-[12px] p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
                     <h2 className="font-display font-semibold text-2xl md:text-3xl text-white">
                       {block.heading}
                     </h2>
                     {block.text && (
-                      <p className="text-white/90 text-sm md:text-base leading-relaxed">{block.text}</p>
+                      <p className="text-[#D4E1E8] text-sm md:text-base leading-relaxed">
+                        {block.text}
+                      </p>
                     )}
                   </div>
                   {external ? (
@@ -535,18 +436,18 @@ export async function RenderBlocks({
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative z-10 min-h-[48px] inline-flex items-center gap-2 px-6 rounded-[10px] bg-surface text-primary font-semibold text-[15px] hover:bg-[#EFE5D3] shadow-sm transition-all shrink-0"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-6 rounded-[8px] bg-surface text-primary font-semibold text-[15px] hover:bg-accent-soft transition-colors duration-150 shrink-0"
                     >
                       <span>{block.buttonLabel}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                     </a>
                   ) : (
                     <Link
                       href={href as any}
-                      className="relative z-10 min-h-[48px] inline-flex items-center gap-2 px-6 rounded-[10px] bg-surface text-primary font-semibold text-[15px] hover:bg-[#EFE5D3] shadow-sm transition-all shrink-0"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-6 rounded-[8px] bg-surface text-primary font-semibold text-[15px] hover:bg-accent-soft transition-colors duration-150 shrink-0"
                     >
                       <span>{block.buttonLabel}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                     </Link>
                   )}
                 </div>
@@ -557,34 +458,38 @@ export async function RenderBlocks({
 
         case 'newsletter':
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10">
-              <div className="bg-surface border border-border p-8 md:p-12 rounded-[20px] max-w-2xl mx-auto text-center space-y-4 shadow-sm">
-                <h2 className="font-display font-semibold text-2xl text-primary">
-                  {block.heading ||
-                    (isFr
-                      ? 'Recevez les nouvelles annonces par e-mail'
-                      : 'Get new listings by email')}
-                </h2>
-                <p className="text-sm text-muted">
-                  {block.text ||
-                    (isFr
-                      ? 'Nous vous enverrons d’abord un lien de confirmation.'
-                      : 'We’ll send a confirmation link first.')}
-                </p>
-                <NewsletterForm locale={locale} />
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+              <div className="bg-surface border border-border rounded-[12px] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-6 space-y-1.5">
+                  <h2 className="font-display font-semibold text-2xl text-primary">
+                    {block.heading ||
+                      (isFr
+                        ? 'Recevez les nouvelles annonces par e-mail'
+                        : 'Get new listings by email')}
+                  </h2>
+                  <p className="text-sm text-muted">
+                    {block.text ||
+                      (isFr
+                        ? 'Nous vous enverrons d’abord un lien de confirmation.'
+                        : 'We’ll send a confirmation link first.')}
+                  </p>
+                </div>
+                <div className="lg:col-span-6">
+                  <NewsletterForm locale={locale} />
+                </div>
               </div>
             </section>
           )
 
         case 'contactDetails':
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10 space-y-6">
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5">
               {block.heading && (
                 <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
                   {block.heading}
                 </h2>
               )}
-              <div className="bg-surface border border-border rounded-[20px] p-6 sm:p-8 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+              <div className="bg-surface border border-border rounded-[12px] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-1">
                     WhatsApp
@@ -636,7 +541,7 @@ export async function RenderBlocks({
           const pins = await getCachedPropertyMapPins(loc)
 
           return (
-            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10 space-y-6">
+            <section key={block.id || idx} className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5">
               {block.heading && (
                 <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
                   {block.heading}

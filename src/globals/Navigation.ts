@@ -8,7 +8,6 @@ export const Navigation: GlobalConfig = {
   label: 'Menus & Footer',
   admin: {
     group: 'Website',
-    description: 'Edit the top menu links and footer text shown across the public website.',
   },
   access: {
     read: ({ req }) => {
@@ -34,14 +33,15 @@ export const Navigation: GlobalConfig = {
   },
   fields: [
     {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
+    {
       name: 'headerLinks',
       label: 'Top Header Menu Links (Up to 6)',
       type: 'array',
       maxRows: 6,
-      admin: {
-        description:
-          'Links shown in the top bar. Switch the locale toggle at the top to translate labels into French.',
-      },
       fields: [
         {
           type: 'row',

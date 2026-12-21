@@ -11,7 +11,6 @@ export const Inquiries: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Requests',
-    description: 'Messages and meeting requests sent from the website Contact page.',
     defaultColumns: ['name', 'type', 'phone', 'email', 'status', 'createdAt'],
   },
   access: {

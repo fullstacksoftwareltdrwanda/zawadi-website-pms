@@ -211,9 +211,9 @@ export function PropertyActions({
         </div>
       </div>
 
-      {/* Sticky mobile bottom action bar (safe-area aware, Section 9.3 & 10.6) */}
+      {/* Sticky mobile bottom action bar (safe-area aware) */}
       {!disabled && (
-        <div className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-surface/95 backdrop-blur-sm border-t border-border px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-md">
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-40 bg-surface border-t border-border px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-md">
           <div className="flex items-center gap-2 max-w-[600px] mx-auto">
             <ZawaButton
               onClick={() => handleIntentTap('visit')}
@@ -235,16 +235,16 @@ export function PropertyActions({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="h-11 w-11 shrink-0 rounded-[10px] border border-border bg-surface text-primary flex items-center justify-center"
+              className="h-11 w-11 shrink-0 rounded-[8px] border border-border bg-surface text-primary flex items-center justify-center"
             >
-              <MessageCircle className="w-5 h-5" />
+              <MessageCircle className="w-5 h-5" strokeWidth={1.75} />
             </a>
             <a
               href={telHref}
               aria-label={isFr ? 'Appeler' : 'Call'}
-              className="h-11 w-11 shrink-0 rounded-[10px] border border-border bg-surface text-primary flex items-center justify-center"
+              className="h-11 w-11 shrink-0 rounded-[8px] border border-border bg-surface text-primary flex items-center justify-center"
             >
-              <Phone className="w-5 h-5" />
+              <Phone className="w-5 h-5" strokeWidth={1.75} />
             </a>
           </div>
         </div>

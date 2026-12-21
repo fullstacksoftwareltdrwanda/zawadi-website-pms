@@ -207,10 +207,13 @@ export const Settings: GlobalConfig = {
                   defaultValue: 1400,
                   required: true,
                   min: 1,
-                  admin: {
-                    description:
-                      'Saving a new rate automatically updates RWF prices across all USD listings.',
-                  },
+                },
+                {
+                  name: 'defaultVisitFee',
+                  label: 'Default Visit Charge (RWF)',
+                  type: 'number',
+                  defaultValue: 0,
+                  min: 0,
                 },
                 {
                   name: 'rateUpdatedAt',

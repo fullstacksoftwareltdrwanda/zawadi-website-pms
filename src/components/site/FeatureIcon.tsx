@@ -32,5 +32,5 @@ const ICONS: Record<string, React.ComponentType<any>> = {
 
 export function FeatureIcon({ name }: { name?: string }) {
   const Icon = (name && ICONS[name]) || Check
-  return <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+  return <Icon className="w-4 h-4 text-primary shrink-0" strokeWidth={1.75} aria-hidden="true" />
 }

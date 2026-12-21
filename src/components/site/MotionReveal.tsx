@@ -11,7 +11,7 @@ export function MotionReveal({
   className?: string
 }) {
   const ref = useRef<HTMLDivElement | null>(null)
-  const [revealed, setRevealed] = useState(true)
+  const [animateIn, setAnimateIn] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -19,29 +19,29 @@ export function MotionReveal({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion || typeof IntersectionObserver === 'undefined') {
-      setRevealed(true)
       return
     }
 
-    // Only animate elements that start below the initial fold
+    // Only animate sections that start below the initial viewport fold once scrolled into view.
     const rect = el.getBoundingClientRect()
     if (rect.top <= window.innerHeight * 0.95) {
-      setRevealed(true)
       return
     }
 
-    setRevealed(false)
+    let hasSeenInitialOutOfView = false
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setRevealed(true)
+          if (!entry.isIntersecting) {
+            hasSeenInitialOutOfView = true
+          } else if (hasSeenInitialOutOfView || window.scrollY > 10) {
+            setAnimateIn(true)
             observer.disconnect()
             break
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.08 }
     )
 
     observer.observe(el)
@@ -49,13 +49,7 @@ export function MotionReveal({
   }, [])
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        revealed ? 'transition-transform duration-300 ease-out translate-y-0' : 'translate-y-3',
-        className
-      )}
-    >
+    <div ref={ref} className={cn(animateIn && 'zawa-section-enter', className)}>
       {children}
     </div>
   )

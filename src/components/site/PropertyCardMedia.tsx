@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Images } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import { ResponsiveImage } from './ResponsiveImage'
 import { StatusBadge } from './StatusBadge'
+import { ZawaBadge } from '@/components/ui/badge'
 import { extractMediaSources } from '@/lib/media-utils'
 
 export function PropertyCardMedia({
@@ -44,66 +45,66 @@ export function PropertyCardMedia({
   }
 
   return (
-    <div className="relative aspect-[16/10] w-full bg-canvas overflow-hidden">
+    <div className="relative aspect-[4/3] w-full bg-canvas overflow-hidden">
       <Link href={href} className="block w-full h-full">
         <ResponsiveImage
           media={activeMedia}
           altFallback={count > 1 ? `${altFallback} (${safeIdx + 1}/${count})` : altFallback}
           className="w-full h-full rounded-none border-0"
-          imgClassName={`group-hover:scale-[1.03] transition-transform duration-300 ${
+          imgClassName={`group-hover:scale-[1.03] transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isSingleTallFlyer ? 'object-[50%_10%]' : 'object-center'
           } ${isUnavailable ? 'grayscale-[25%]' : ''}`}
         />
       </Link>
 
-      {/* Top badges */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+      {/* Top solid badges (no blur) */}
+      <div className="pointer-events-none absolute top-3 left-3 z-10">
         <StatusBadge status={status} locale={locale} elevated />
       </div>
-      <span className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 rounded-full text-xs font-semibold bg-surface/95 backdrop-blur-sm text-primary border border-border shadow-sm">
-        {categoryLabel}
-      </span>
+      <div className="pointer-events-none absolute top-3 right-3 z-10">
+        <ZawaBadge tone="solid-dark">{categoryLabel}</ZawaBadge>
+      </div>
 
-      {/* Multi-slide arrow controls positioned outside <Link> (no nested-interactive controls) */}
+      {/* Carousel controls outside <Link> */}
       {count > 1 && (
         <>
           <button
             type="button"
             onClick={goPrev}
             aria-label={isFr ? 'Photo précédente du bien' : 'Previous property photo'}
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-border/80 flex items-center justify-center shadow-md opacity-95 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-[8px] bg-surface hover:bg-canvas text-ink border border-border flex items-center justify-center shadow-sm opacity-95 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={goNext}
             aria-label={isFr ? 'Photo suivante du bien' : 'Next property photo'}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-border/80 flex items-center justify-center shadow-md opacity-95 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-[8px] bg-surface hover:bg-canvas text-ink border border-border flex items-center justify-center shadow-sm opacity-95 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 cursor-pointer"
           >
-            <ChevronRight className="w-5 h-5" aria-hidden="true" />
+            <ChevronRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
           </button>
 
-          {/* Bottom slide indicators & photo count */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-2.5 z-10 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1 bg-[#082430]/75 backdrop-blur-sm px-2 py-1 rounded-full">
+          {/* Position dots and counter on bottom-right so bottom-left ZAWADI HOMES watermark remains clear */}
+          <div className="pointer-events-none absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+            <div className="flex items-center gap-1 bg-[#071E2B]/85 px-2 py-1 rounded-[6px]">
               {slides.slice(0, 6).map((_, i) => (
                 <span
                   key={i}
                   aria-hidden="true"
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === safeIdx ? 'w-4 bg-[#C9A66B]' : 'w-1.5 bg-white/55'
+                  className={`h-1.5 rounded-full transition-all duration-150 ${
+                    i === safeIdx ? 'w-3.5 bg-white' : 'w-1.5 bg-white/45'
                   }`}
                 />
               ))}
               {count > 6 && (
-                <span className="text-[10px] font-medium text-white/85 pl-0.5">+{count - 6}</span>
+                <span className="text-[10px] font-medium text-white/90 pl-0.5">+{count - 6}</span>
               )}
             </div>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#082430]/80 backdrop-blur-sm text-[11px] font-medium text-white">
-              <Images className="w-3 h-3 text-[#C9A66B]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] bg-[#071E2B]/85 text-[11px] font-medium text-white tabular-nums">
+              <Images className="w-3 h-3" strokeWidth={1.75} aria-hidden="true" />
               <span>
                 {safeIdx + 1}/{count}
               </span>

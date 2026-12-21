@@ -10,7 +10,6 @@ export const AuditLogs: CollectionConfig = {
   admin: {
     useAsTitle: 'summary',
     group: 'Settings',
-    description: 'Read-only log of sign-ins and changes made inside the admin portal.',
     defaultColumns: ['action', 'collection', 'summary', 'createdAt'],
   },
   access: {

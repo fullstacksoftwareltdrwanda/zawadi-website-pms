@@ -13,8 +13,6 @@ export const Developments: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Properties',
-    description:
-      'Manage properties under construction, progress percentages, and photo updates. Setting status to Completed moves linked properties to Available.',
     defaultColumns: ['name', 'progressStage', 'progressPercent', 'published'],
   },
   access: {
@@ -102,11 +100,15 @@ export const Developments: CollectionConfig = {
   },
   fields: [
     {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
+    {
       type: 'tabs',
       tabs: [
         {
           label: '1. Project Details & Cover',
-          description: 'Project name, summary, location, and main cover photo.',
           fields: [
             {
               name: 'name',
@@ -114,9 +116,6 @@ export const Developments: CollectionConfig = {
               type: 'text',
               localized: true,
               required: true,
-              admin: {
-                description: 'English name required; use the locale toggle at the top to add French.',
-              },
             },
             {
               name: 'description',

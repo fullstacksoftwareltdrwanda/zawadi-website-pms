@@ -10,7 +10,7 @@ export const Visits: CollectionConfig = {
   admin: {
     useAsTitle: 'path',
     group: 'Settings',
-    description: 'Anonymous non-bot visitor records (summarized automatically on the Dashboard).',
+    hidden: true,
     defaultColumns: ['path', 'locale', 'deviceType', 'browser', 'isBot', 'createdAt'],
     baseFilter: () => ({ isBot: { equals: false } }),
   },

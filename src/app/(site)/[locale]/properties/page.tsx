@@ -1,7 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { PropertiesBrowser } from '@/components/site/PropertiesBrowser'
-import { ArchitecturalBackdrop } from '@/components/site/ArchitecturalBackdrop'
 import { buildAlternates } from '@/lib/seo'
 import { formatLocationText } from '@/lib/locations'
 import { extractMediaSources } from '@/lib/media-utils'
@@ -101,34 +100,20 @@ export default async function PropertiesPage({
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border py-12 md:py-14">
-        <ArchitecturalBackdrop
-          variant="villa"
-          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-20 mix-blend-luminosity"
-          imgClassName="object-cover object-right"
-        />
-        <div
-          aria-hidden="true"
-          className="arch-grid-dark absolute inset-0 opacity-50 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/65"
-        />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-2.5">
-          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-          <h1 className="font-display font-bold text-3xl md:text-5xl text-white">
+      <section className="bg-[#0A2A3B] text-white border-b border-[#12364A] py-10 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+          <h1 className="font-display font-bold text-3xl md:text-4xl text-white">
             {isFr ? 'Biens immobiliers' : 'Properties'}
           </h1>
-          <p className="text-white/85 max-w-2xl">
+          <p className="text-[#D4E1E8] max-w-2xl text-sm sm:text-base">
             {isFr
-              ? 'Parcourez nos biens disponibles à la vente et à la location à Kigali et dans tout le Rwanda.'
-              : 'Explore villas, apartments, commercial spaces, and land across Kigali and Rwanda.'}
+              ? 'Maisons, appartements, espaces commerciaux et terrains à Kigali et partout au Rwanda.'
+              : 'Houses, apartments, commercial spaces, and land across Kigali and Rwanda.'}
           </p>
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-10 md:py-12">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
         <PropertiesBrowser
           locale={locale}
           districts={districts}

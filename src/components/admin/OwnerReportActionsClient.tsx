@@ -49,33 +49,33 @@ export default function OwnerReportActionsClient({ ownerId }: { ownerId: string 
         alignItems: 'center',
         gap: '8px',
         padding: '8px 12px',
-        backgroundColor: '#F6F7F5',
-        border: '1px solid #E3E7E4',
-        borderRadius: '10px',
+        backgroundColor: '#F4F6F8',
+        border: '1px solid #DCE3E7',
+        borderRadius: '8px',
       }}
     >
-      <label style={{ fontSize: '12px', color: '#5F6B73' }}>
+      <label style={{ fontSize: '12px', color: '#52626D' }}>
         From:{' '}
         <input
           type="date"
           value={from}
           onChange={(e) => setFrom(e.target.value)}
           style={{
-            border: '1px solid #E3E7E4',
+            border: '1px solid #DCE3E7',
             borderRadius: '6px',
             padding: '4px 6px',
             fontSize: '12px',
           }}
         />
       </label>
-      <label style={{ fontSize: '12px', color: '#5F6B73' }}>
+      <label style={{ fontSize: '12px', color: '#52626D' }}>
         To:{' '}
         <input
           type="date"
           value={to}
           onChange={(e) => setTo(e.target.value)}
           style={{
-            border: '1px solid #E3E7E4',
+            border: '1px solid #DCE3E7',
             borderRadius: '6px',
             padding: '4px 6px',
             fontSize: '12px',

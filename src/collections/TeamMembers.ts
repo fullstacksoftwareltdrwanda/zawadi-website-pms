@@ -12,7 +12,6 @@ export const TeamMembers: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Website',
-    description: 'Manage team bios and portraits shown on the About page.',
     defaultColumns: ['name', 'role', 'sort', 'published'],
   },
   access: {
@@ -52,6 +51,11 @@ export const TeamMembers: CollectionConfig = {
     ],
   },
   fields: [
+    {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
     {
       type: 'row',
       fields: [

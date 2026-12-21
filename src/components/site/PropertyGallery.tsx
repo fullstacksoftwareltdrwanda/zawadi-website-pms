@@ -75,9 +75,9 @@ export function PropertyGallery({
           type="button"
           onClick={() => setLightboxOpen(true)}
           aria-label={isFr ? 'Agrandir la photo' : 'Open full-screen gallery'}
-          className="absolute bottom-3 right-3 min-h-[44px] px-3.5 py-2 rounded-[10px] bg-surface/95 text-ink border border-border text-xs font-medium inline-flex items-center gap-1.5 shadow-sm hover:bg-surface cursor-pointer"
+          className="absolute bottom-3 right-3 min-h-[40px] px-3 py-1.5 rounded-[8px] bg-surface text-ink border border-border text-xs font-medium inline-flex items-center gap-1.5 shadow-sm hover:bg-canvas transition-colors duration-150 cursor-pointer"
         >
-          <Expand className="w-4 h-4" />
+          <Expand className="w-4 h-4" strokeWidth={1.75} />
           <span>
             {activeIndex + 1} / {count}
           </span>
@@ -89,15 +89,15 @@ export function PropertyGallery({
               type="button"
               onClick={prev}
               aria-label={isFr ? 'Photo précédente' : 'Previous photo'}
-              className="absolute left-3 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-surface/90 text-ink border border-border flex items-center justify-center shadow-sm hover:bg-surface cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-[8px] bg-surface text-ink border border-border flex items-center justify-center shadow-sm hover:bg-canvas transition-colors duration-150 cursor-pointer"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5" strokeWidth={1.75} />
             </button>
             <button
               type="button"
               onClick={next}
               aria-label={isFr ? 'Photo suivante' : 'Next photo'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full bg-surface/90 text-ink border border-border flex items-center justify-center shadow-sm hover:bg-surface cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-[8px] bg-surface text-ink border border-border flex items-center justify-center shadow-sm hover:bg-canvas transition-colors duration-150 cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

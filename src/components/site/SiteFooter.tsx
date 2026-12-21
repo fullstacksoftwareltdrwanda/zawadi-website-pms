@@ -1,9 +1,8 @@
 import React from 'react'
-import Image from 'next/image'
 import { Link } from '@/i18n/routing'
-import { FooterNewsletterGate } from './FooterNewsletterGate'
-import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
 import { formatOpeningHoursSummary } from '@/lib/hours'
+import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
+import { FooterNewsletterGate } from './FooterNewsletterGate'
 
 export function SiteFooter({
   locale,
@@ -11,96 +10,116 @@ export function SiteFooter({
   navigation,
 }: {
   locale: string
-  settings?: any
-  navigation?: any
+  settings: any
+  navigation: any
 }) {
   const isFr = locale === 'fr'
-  const addressText = settings?.addressText || 'Kigali, Rwanda'
   const callNumber = settings?.callNumber || '+250 788 211 515'
   const whatsappNumber = settings?.whatsappNumber || '250788211515'
   const email = settings?.email || 'info@zawa.rw'
-  const instagramUrl = settings?.instagramUrl?.trim()
-  const tiktokUrl = settings?.tiktokUrl?.trim()
-  const hoursSummary = formatOpeningHoursSummary(settings?.openingHours, locale)
+  const address = settings?.addressText || 'Kigali, Rwanda'
   const tagline = isFr
     ? settings?.taglineFr || 'Au-delà de la propriété. Bâtir un héritage.'
     : settings?.taglineEn || 'Beyond Property. Building Legacy.'
+  const hoursSummary = formatOpeningHoursSummary(settings?.openingHours, locale)
+  const instagramUrl = settings?.instagramUrl?.trim()
+  const tiktokUrl = settings?.tiktokUrl?.trim()
 
   const columns =
     Array.isArray(navigation?.footerColumns) && navigation.footerColumns.length > 0
       ? navigation.footerColumns
-      : [
-          {
-            title: isFr ? 'Entreprise' : 'Company',
-            links: [
-              { label: isFr ? 'À propos' : 'About', url: '/about' },
-              { label: 'Services', url: '/services' },
-              { label: isFr ? 'Développements' : 'Developments', url: '/developments' },
-            ],
-          },
-          {
-            title: isFr ? 'Visiteurs' : 'Visitors',
-            links: [
-              { label: isFr ? 'Biens' : 'Properties', url: '/properties' },
-              { label: isFr ? 'Frais' : 'Fees', url: '/fees' },
-              { label: 'Contact', url: '/contact' },
-            ],
-          },
-          {
-            title: isFr ? 'Informations légales' : 'Legal',
-            links: [
-              { label: isFr ? 'Confidentialité' : 'Privacy', url: '/privacy' },
-              { label: isFr ? 'Conditions' : 'Terms', url: '/terms' },
-            ],
-          },
-        ]
+      : isFr
+        ? [
+            {
+              title: 'Navigation',
+              links: [
+                { label: 'Biens', url: '/properties' },
+                { label: 'Développements', url: '/developments' },
+                { label: 'Services', url: '/services' },
+                { label: 'À propos', url: '/about' },
+              ],
+            },
+            {
+              title: 'Informations',
+              links: [
+                { label: 'Frais de visite et réservation', url: '/fees' },
+                { label: 'Contact', url: '/contact' },
+                { label: 'Confidentialité', url: '/privacy' },
+                { label: "Conditions d'utilisation", url: '/terms' },
+              ],
+            },
+          ]
+        : [
+            {
+              title: 'Explore',
+              links: [
+                { label: 'Properties', url: '/properties' },
+                { label: 'Developments', url: '/developments' },
+                { label: 'Services', url: '/services' },
+                { label: 'About', url: '/about' },
+              ],
+            },
+            {
+              title: 'Information',
+              links: [
+                { label: 'Visit & booking fees', url: '/fees' },
+                { label: 'Contact', url: '/contact' },
+                { label: 'Privacy policy', url: '/privacy' },
+                { label: 'Terms of use', url: '/terms' },
+              ],
+            },
+          ]
 
   return (
-    <footer className="bg-surface border-t border-border mt-20 pt-16 pb-12 relative">
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-[#C9A66B] to-primary" aria-hidden="true" />
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-border">
-          {/* Brand Col */}
-          <div className="space-y-4 lg:col-span-2">
-            <div className="flex items-center gap-3">
-              <Image src="/brand/icon.svg" alt="ZAWADI HOMES" width={36} height={36} />
-              <span className="font-display font-bold text-lg text-primary tracking-[0.08em]">
-                ZAWADI HOMES
-              </span>
-            </div>
-            <p className="text-sm text-muted max-w-sm">{tagline}</p>
-            <div className="text-sm text-muted space-y-1.5 pt-1">
-              <p>{addressText}</p>
-              <p>{hoursSummary}</p>
+    <footer className="bg-[#071E2B] text-white border-t border-[#12364A] mt-16">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pb-10 space-y-10">
+        <FooterNewsletterGate locale={locale} />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="space-y-3 lg:col-span-2">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-white font-display font-bold tracking-[0.06em] text-base"
+            >
+              <img
+                src="/brand/icon-dark.svg"
+                alt=""
+                width={28}
+                height={28}
+                aria-hidden="true"
+              />
+              <span>ZAWADI HOMES</span>
+            </Link>
+            <p className="text-sm text-[#B7C8D2] max-w-sm leading-relaxed">{tagline}</p>
+            <div className="text-sm text-[#D4E1E8] space-y-1 pt-1">
               <p>
-                <a href={`tel:${callNumber.replace(/\s+/g, '')}`} className="hover:text-primary">
-                  {callNumber}
-                </a>
-                {' · '}
+                {address} · {hoursSummary}
+              </p>
+              <p className="flex flex-wrap gap-x-4 gap-y-1">
                 <a
                   href={getGenericWhatsAppUrl(whatsappNumber, locale)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-primary"
+                  className="hover:text-white underline underline-offset-4 decoration-white/30"
                 >
-                  WhatsApp
+                  WhatsApp: {callNumber}
                 </a>
-              </p>
-              <p>
-                <a href={`mailto:${email}`} className="hover:text-primary">
+                <a
+                  href={`mailto:${email}`}
+                  className="hover:text-white underline underline-offset-4 decoration-white/30"
+                >
                   {email}
                 </a>
               </p>
             </div>
-
             {(instagramUrl || tiktokUrl) && (
-              <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex items-center gap-4 pt-2 text-sm text-[#D4E1E8]">
                 {instagramUrl && (
                   <a
                     href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center px-3.5 rounded-[10px] border border-border text-xs font-medium text-ink hover:border-primary hover:text-primary"
+                    className="hover:text-white underline underline-offset-4"
                   >
                     Instagram
                   </a>
@@ -110,7 +129,7 @@ export function SiteFooter({
                     href={tiktokUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center px-3.5 rounded-[10px] border border-border text-xs font-medium text-ink hover:border-primary hover:text-primary"
+                    className="hover:text-white underline underline-offset-4"
                   >
                     TikTok
                   </a>
@@ -119,16 +138,19 @@ export function SiteFooter({
             )}
           </div>
 
-          {columns.slice(0, 3).map((col: any, idx: number) => (
-            <div key={idx}>
-              <h2 className="font-semibold text-ink text-xs uppercase tracking-wider mb-4">
+          {columns.slice(0, 2).map((col: any, idx: number) => (
+            <div key={idx} className="space-y-3">
+              <div className="font-display font-semibold text-xs uppercase tracking-wider text-[#8AA6B8]">
                 {col.title}
-              </h2>
-              <ul className="space-y-2.5 text-sm">
-                {(col.links || []).map((link: any, lIdx: number) => (
+              </div>
+              <ul className="space-y-2 text-sm text-[#D4E1E8]">
+                {(col.links || []).map((lnk: any, lIdx: number) => (
                   <li key={lIdx}>
-                    <Link href={link.url as any} className="text-muted hover:text-primary transition-colors">
-                      {link.label}
+                    <Link
+                      href={(lnk.url || '/') as any}
+                      className="hover:text-white transition-colors duration-150"
+                    >
+                      {lnk.label}
                     </Link>
                   </li>
                 ))}
@@ -137,11 +159,18 @@ export function SiteFooter({
           ))}
         </div>
 
-        <FooterNewsletterGate locale={locale} />
-
-        <div className="text-center text-xs text-muted">
-          {navigation?.footerText ||
-            `ZAWADI HOMES · ${addressText} · ${email} · ${callNumber}`}
+        <div className="pt-6 border-t border-[#12364A] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#8AA6B8]">
+          <span>
+            {navigation?.footerText || 'ZAWADI HOMES · Kigali, Rwanda · zawa.rw'}
+          </span>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              {isFr ? 'Confidentialité' : 'Privacy'}
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              {isFr ? 'Conditions' : 'Terms'}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

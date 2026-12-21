@@ -28,7 +28,6 @@ export const Features: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Properties',
-    description: 'Manage property amenities (Parking, Security, Garden, Solar, etc.) selectable on listings.',
     defaultColumns: ['name', 'icon', 'sort'],
   },
   access: {
@@ -90,14 +89,16 @@ export const Features: CollectionConfig = {
   },
   fields: [
     {
+      name: 'contentLanguage',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/AdminLocaleTabs' } },
+    },
+    {
       name: 'name',
       label: 'Amenity Name',
       type: 'text',
       localized: true,
       required: true,
-      admin: {
-        description: 'Switch to FR at the top to add the French name.',
-      },
     },
     {
       type: 'row',

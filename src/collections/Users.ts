@@ -26,7 +26,6 @@ export const Users: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Settings',
-    description: 'Update your display name, sign-in email, profile photo, or password.',
   },
   access: {
     admin: ({ req }) => Boolean(req.user),

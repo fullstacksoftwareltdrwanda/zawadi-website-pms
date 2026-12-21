@@ -55,7 +55,7 @@ function serializeNodesToHtml(nodes: any[]): string {
         case 'listitem':
           return `<li style="margin:4px 0;">${childrenHtml}</li>`
         case 'quote':
-          return `<blockquote style="border-left:3px solid #C9A66B;padding-left:12px;margin:12px 0;color:#5F6B73;">${childrenHtml}</blockquote>`
+          return `<blockquote style="border-left:3px solid #1F6E8C;padding-left:12px;margin:12px 0;color:#52626D;">${childrenHtml}</blockquote>`
         case 'link':
         case 'autolink': {
           const href = sanitizeHref(node.fields?.url || node.url || '')

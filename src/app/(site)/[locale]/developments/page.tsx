@@ -2,7 +2,6 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { DevelopmentCard } from '@/components/site/DevelopmentComponents'
 import { EmptyState } from '@/components/site/EmptyState'
-import { ArchitecturalBackdrop } from '@/components/site/ArchitecturalBackdrop'
 import { buildAlternates } from '@/lib/seo'
 import { getGenericWhatsAppUrl } from '@/lib/whatsapp'
 import { getCachedDevelopments, getCachedSettings } from '@/lib/cms-cache'
@@ -42,26 +41,12 @@ export default async function DevelopmentsPage({
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#082430] via-[#0F3B4C] to-[#154A5E] text-white border-b border-border py-12 md:py-14">
-        <ArchitecturalBackdrop
-          variant="skyline"
-          className="absolute inset-y-0 right-0 w-full md:w-2/3 opacity-20 mix-blend-luminosity"
-          imgClassName="object-cover object-right"
-        />
-        <div
-          aria-hidden="true"
-          className="arch-grid-dark absolute inset-0 opacity-50 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#082430]/92 via-[#0F3B4C]/85 to-[#0F3B4C]/65"
-        />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 space-y-2.5 max-w-2xl lg:max-w-[1200px]">
-          <div className="w-10 h-1 rounded-full bg-[#C9A66B]" aria-hidden="true" />
-          <h1 className="font-display font-bold text-3xl md:text-5xl text-white">
+      <section className="bg-[#0A2A3B] text-white border-b border-[#12364A] py-10 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+          <h1 className="font-display font-bold text-3xl md:text-4xl text-white">
             {isFr ? 'Projets immobiliers en cours' : 'Developments in progress'}
           </h1>
-          <p className="text-white/85 max-w-2xl">
+          <p className="text-[#D4E1E8] max-w-2xl text-sm sm:text-base">
             {isFr
               ? 'Suivez l’avancement architectural, les intérieurs et les unités disponibles sur plan à Kigali et au Rwanda.'
               : 'Follow architectural progress milestones, interior designs, and available off-plan residences across Kigali.'}
@@ -69,7 +54,7 @@ export default async function DevelopmentsPage({
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12 space-y-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         {developments.length === 0 ? (
           <EmptyState
             title={

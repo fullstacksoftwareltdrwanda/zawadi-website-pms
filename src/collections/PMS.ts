@@ -15,9 +15,7 @@ export const Owners: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
-    group: 'Management',
-    description:
-      'Private landlord contacts. Open any saved owner to download or email their monthly PDF report.',
+    group: 'Property management',
     defaultColumns: ['name', 'phone', 'email'],
     components: {
       edit: {
@@ -80,9 +78,8 @@ export const Tenants: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
-    group: 'Management',
-    description: 'Private tenant contact directory (never visible on the public website).',
-    defaultColumns: ['name', 'phone', 'email'],
+    group: 'Property management',
+    defaultColumns: ['name', 'phone'],
   },
   access: {
     read: isAdmin,
@@ -120,14 +117,9 @@ export const Tenants: CollectionConfig = {
   },
   fields: [
     { name: 'name', label: 'Tenant Full Name', type: 'text', required: true },
-    {
-      type: 'row',
-      fields: [
-        { name: 'phone', label: 'Phone / WhatsApp', type: 'text', required: true },
-        { name: 'email', label: 'Email (Optional)', type: 'email' },
-      ],
-    },
-    { name: 'notes', label: 'Private Notes', type: 'textarea' },
+    { name: 'phone', label: 'Phone / WhatsApp', type: 'text', required: true },
+    { name: 'email', label: 'Email (Optional)', type: 'email', admin: { hidden: true } },
+    { name: 'notes', label: 'Private Notes', type: 'textarea', admin: { hidden: true } },
   ],
 }
 
@@ -139,8 +131,7 @@ export const Units: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'label',
-    group: 'Management',
-    description: 'Optional sub-units (like Apartment 1A, Floor 2) inside a larger property.',
+    group: 'Properties',
     defaultColumns: ['label', 'property', 'floor', 'status'],
   },
   access: {
@@ -210,9 +201,7 @@ export const Leases: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'id',
-    group: 'Management',
-    description:
-      'Saving an active lease automatically marks a rental property as Occupied and reminds you 60 days before it ends.',
+    group: 'Property management',
     defaultColumns: ['property', 'tenant', 'startDate', 'endDate', 'rentAmount', 'status'],
   },
   access: {
@@ -373,8 +362,7 @@ export const Maintenance: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    group: 'Management',
-    description: 'Track repairs, technicians, and costs. Urgent open items appear on your Dashboard.',
+    group: 'Property management',
     defaultColumns: ['title', 'property', 'priority', 'status', 'cost'],
   },
   access: {
@@ -480,9 +468,7 @@ export const Documents: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'title',
-    group: 'Management',
-    description:
-      'Store private contracts, receipts, or PDFs (up to 10 MB). Only you can download them while signed in.',
+    group: 'Property management',
     defaultColumns: ['title', 'property', 'owner', 'tenant', 'createdAt'],
   },
   upload: {
