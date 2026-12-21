@@ -64,6 +64,7 @@ async function ensureFeature(
     data: {
       name: enName,
       slug,
+      kind: 'feature',
       icon: icon as any,
       sort,
     },

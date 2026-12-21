@@ -33,19 +33,39 @@ export const revalidate = 300
 const TYPE_EN: Record<string, string> = {
   house: 'House',
   apartment: 'Apartment',
+  townhouse: 'Townhouse',
+  semi_detached: 'Semi detached',
   studio: 'Studio',
   office: 'Office',
+  retail: 'Retail',
   commercial: 'Commercial store',
+  industrial: 'Industrial',
   land: 'Land',
 }
 
 const TYPE_FR: Record<string, string> = {
   house: 'Maison',
   apartment: 'Appartement',
+  townhouse: 'Maison de ville',
+  semi_detached: 'Jumelée',
   studio: 'Studio',
   office: 'Bureau',
+  retail: 'Commerce',
   commercial: 'Local commercial',
+  industrial: 'Industriel',
   land: 'Terrain',
+}
+
+const FURNISHED_EN: Record<string, string> = {
+  fully_furnished: 'Fully furnished',
+  semi_furnished: 'Semi furnished',
+  unfurnished: 'Unfurnished',
+}
+
+const FURNISHED_FR: Record<string, string> = {
+  fully_furnished: 'Entièrement meublé',
+  semi_furnished: 'Semi-meublé',
+  unfurnished: 'Non meublé',
 }
 
 export async function generateMetadata({
@@ -115,9 +135,23 @@ export default async function PropertyDetailPage({
 
   const rwfPerUsd = (settings as any)?.rwfPerUsd || 1400
 
-  const locationText = formatLocationText(property.district, property.sector)
+  const locationText =
+    (typeof property.locationText === 'string' && property.locationText.trim()) ||
+    formatLocationText(property.district, property.sector)
   const districtName =
     typeof property.district === 'object' ? (property.district as any)?.name || 'Kigali' : 'Kigali'
+
+  const allFeatures = Array.isArray(property.features)
+    ? property.features.filter((f: any) => f && typeof f === 'object')
+    : []
+  const featureItems = allFeatures.filter((f: any) => !f.kind || f.kind === 'feature')
+  const amenityItems = allFeatures.filter((f: any) => f.kind === 'amenity')
+  const idealItems = allFeatures.filter((f: any) => f.kind === 'ideal_for')
+  const furnishedLabel = property.furnished
+    ? isFr
+      ? FURNISHED_FR[property.furnished] || property.furnished
+      : FURNISHED_EN[property.furnished] || property.furnished
+    : ''
   const titleStr =
     typeof property.title === 'string'
       ? property.title
@@ -211,28 +245,88 @@ export default async function PropertyDetailPage({
                 ? property.description
                 : (property.description as any)?.[loc] || (property.description as any)?.en || ''}
             </p>
+            {property.proximity && (
+              <div className="pt-4 border-t border-border space-y-1">
+                <h3 className="text-sm font-semibold text-primary">
+                  {isFr ? 'À proximité' : 'Nearby'}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed whitespace-pre-line">
+                  {typeof property.proximity === 'string'
+                    ? property.proximity
+                    : (property.proximity as any)?.[loc] || (property.proximity as any)?.en || ''}
+                </p>
+              </div>
+            )}
+            {property.instagramUrl && (
+              <div className="pt-2">
+                <a
+                  href={property.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-primary hover:underline"
+                >
+                  {isFr ? 'Voir la vidéo sur Instagram' : 'View on Instagram'}
+                </a>
+              </div>
+            )}
           </section>
 
-          {/* Features */}
-          {Array.isArray(property.features) && property.features.length > 0 && (
-            <section className="bg-surface border border-border rounded-[16px] p-6 sm:p-8 space-y-4">
-              <h2 className="font-display font-semibold text-2xl text-primary">
-                {isFr ? 'Équipements et atouts' : 'Features'}
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {property.features.map((feat: any, idx: number) => {
-                  if (typeof feat !== 'object') return null
-                  return (
-                    <div
-                      key={feat.id || idx}
-                      className="flex items-center gap-2.5 bg-canvas border border-border rounded-[10px] px-3.5 py-2.5 text-sm text-ink"
-                    >
-                      <FeatureIcon name={feat.icon} />
-                      <span>{feat.name}</span>
-                    </div>
-                  )
-                })}
-              </div>
+          {/* Features, Amenities & Ideal For */}
+          {allFeatures.length > 0 && (
+            <section className="bg-surface border border-border rounded-[16px] p-6 sm:p-8 space-y-6">
+              {featureItems.length > 0 && (
+                <div className="space-y-3">
+                  <h2 className="font-display font-semibold text-2xl text-primary">
+                    {isFr ? 'Caractéristiques' : 'Features'}
+                  </h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {featureItems.map((feat: any, idx: number) => (
+                      <div
+                        key={feat.id || idx}
+                        className="flex items-center gap-2.5 bg-canvas border border-border rounded-[10px] px-3.5 py-2.5 text-sm text-ink"
+                      >
+                        <FeatureIcon name={feat.icon} />
+                        <span>{feat.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {amenityItems.length > 0 && (
+                <div className="space-y-3">
+                  <h2 className="font-display font-semibold text-2xl text-primary">
+                    {isFr ? 'Équipements' : 'Amenities'}
+                  </h2>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {amenityItems.map((feat: any, idx: number) => (
+                      <div
+                        key={feat.id || idx}
+                        className="flex items-center gap-2.5 bg-canvas border border-border rounded-[10px] px-3.5 py-2.5 text-sm text-ink"
+                      >
+                        <FeatureIcon name={feat.icon} />
+                        <span>{feat.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {idealItems.length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="font-display font-semibold text-lg text-primary">
+                    {isFr ? 'Idéal pour' : 'Ideal for'}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {idealItems.map((feat: any, idx: number) => (
+                      <span
+                        key={feat.id || idx}
+                        className="px-3 py-1 rounded-[8px] bg-canvas border border-border text-sm text-ink"
+                      >
+                        {feat.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           )}
 
@@ -361,7 +455,7 @@ export default async function PropertyDetailPage({
                 </dd>
               </div>
             )}
-            {['house', 'apartment', 'studio'].includes(property.propertyType) && (
+            {['house', 'apartment', 'townhouse', 'semi_detached', 'studio'].includes(property.propertyType) && (
               <>
                 {typeof property.bedrooms === 'number' && (
                   <div className="bg-canvas rounded-[10px] p-3">
@@ -382,6 +476,59 @@ export default async function PropertyDetailPage({
                   </div>
                 )}
               </>
+            )}
+            {typeof property.buildSizeSqm === 'number' && property.buildSizeSqm > 0 && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Surface bâtie' : 'Build size'}</dt>
+                <dd className="font-medium text-ink mt-0.5">
+                  {property.buildSizeSqm.toLocaleString()} m²
+                </dd>
+              </div>
+            )}
+            {typeof property.parkingSpaces === 'number' && property.parkingSpaces > 0 && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Stationnement' : 'Parking'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{property.parkingSpaces}</dd>
+              </div>
+            )}
+            {typeof property.floors === 'number' && property.floors > 0 && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Niveaux' : 'Floors'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{property.floors}</dd>
+              </div>
+            )}
+            {typeof property.yearBuilt === 'number' && property.yearBuilt > 0 && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Année' : 'Year built'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{property.yearBuilt}</dd>
+              </div>
+            )}
+            {furnishedLabel && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Mobilier' : 'Furnishing'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{furnishedLabel}</dd>
+              </div>
+            )}
+            {property.views && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Vue' : 'Views'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{property.views}</dd>
+              </div>
+            )}
+            {property.zoning && (
+              <div className="bg-canvas rounded-[10px] p-3">
+                <dt className="text-xs text-muted">{isFr ? 'Zonage' : 'Zoning'}</dt>
+                <dd className="font-medium text-ink mt-0.5">{property.zoning}</dd>
+              </div>
+            )}
+            {property.agent && typeof property.agent === 'object' && (
+              <div className="bg-canvas rounded-[10px] p-3 col-span-2">
+                <dt className="text-xs text-muted">{isFr ? 'Conseiller' : 'Listing agent'}</dt>
+                <dd className="font-medium text-ink mt-0.5">
+                  {(property.agent as any).name}
+                  {(property.agent as any).role ? ` · ${(property.agent as any).role}` : ''}
+                </dd>
+              </div>
             )}
             {property.development && typeof property.development === 'object' && (
               <div className="bg-canvas rounded-[10px] p-3 col-span-2">

@@ -12,6 +12,7 @@ import {
   Compass,
   ExternalLink,
   FileText,
+  HelpCircle,
   Home,
   Images,
   Inbox,
@@ -25,6 +26,7 @@ import {
   Menu,
   MessageCircle,
   MessageSquareQuote,
+  Newspaper,
   Phone,
   Settings,
   UserCheck,
@@ -37,6 +39,7 @@ export interface AdminNavData {
   openIntents: number
   newInquiries: number
   unreadNotifications: number
+  draftCount?: number
   pageIds: Record<string, string | number>
 }
 
@@ -97,11 +100,17 @@ export default function AdminNavClient({
     {
       label: 'Properties',
       items: [
-        { href: '/zawa/admin/collections/properties', label: 'Properties', icon: Home },
-        { href: '/zawa/admin/collections/units', label: 'Units', icon: Layers },
+        { href: '/zawa/admin/properties', label: 'Properties', icon: Home },
+        {
+          href: '/zawa/admin/drafts',
+          label: 'Drafts',
+          badge: navData.draftCount,
+          icon: FileText,
+        },
         { href: '/zawa/admin/collections/developments', label: 'Developments', icon: Building2 },
+        { href: '/zawa/admin/collections/units', label: 'Units', icon: Layers },
+        { href: '/zawa/admin/features', label: 'Features & amenities', icon: ListChecks },
         { href: '/zawa/admin/collections/locations', label: 'Districts & sectors', icon: MapPin },
-        { href: '/zawa/admin/collections/features', label: 'Amenities', icon: ListChecks },
       ],
     },
     {
@@ -152,6 +161,8 @@ export default function AdminNavClient({
           label: 'Testimonials',
           icon: MessageSquareQuote,
         },
+        { href: '/zawa/admin/blog', label: 'Blog', icon: Newspaper },
+        { href: '/zawa/admin/faqs', label: 'FAQs', icon: HelpCircle },
         { href: '/zawa/admin/collections/team-members', label: 'Team', icon: Users },
         { href: '/zawa/admin/globals/navigation', label: 'Menus & footer', icon: Menu },
         { href: '/zawa/admin/collections/media', label: 'Media library', icon: Images },

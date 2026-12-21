@@ -33,6 +33,7 @@ export function SiteHeader({
             { label: 'Biens', url: '/properties' },
             { label: 'Développements', url: '/developments' },
             { label: 'Services', url: '/services' },
+            { label: 'Blog', url: '/blog' },
             { label: 'À propos', url: '/about' },
             { label: 'Contact', url: '/contact' },
           ]
@@ -40,6 +41,7 @@ export function SiteHeader({
             { label: 'Properties', url: '/properties' },
             { label: 'Developments', url: '/developments' },
             { label: 'Services', url: '/services' },
+            { label: 'Blog', url: '/blog' },
             { label: 'About', url: '/about' },
             { label: 'Contact', url: '/contact' },
           ]

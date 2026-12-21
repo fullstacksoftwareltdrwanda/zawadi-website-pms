@@ -57,8 +57,9 @@ export async function POST(req: NextRequest) {
           ? (settings as any)?.bookingTemplateFr || DEFAULT_BOOKING_TEMPLATE_FR
           : (settings as any)?.bookingTemplateEn || DEFAULT_BOOKING_TEMPLATE_EN
 
+    const propRef = property.reference || `ZH-${property.id}`
     const whatsappUrl = buildWhatsAppUrl(waNumber, template, {
-      reference: property.reference,
+      reference: propRef,
       title: propTitle,
       location: locationStr,
     })
@@ -74,7 +75,7 @@ export async function POST(req: NextRequest) {
       data: {
         type: data.type,
         property: property.id,
-        referenceSnapshot: property.reference,
+        referenceSnapshot: propRef,
         titleSnapshot: propTitle,
         locationSnapshot: locationStr,
         feeSnapshot,
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
     const recipients = parseAdminRecipients((settings as any)?.adminRecipients)
     const alertEmail = renderIntentAlertEmail({
       type: data.type,
-      reference: property.reference,
+      reference: propRef,
       title: propTitle,
       location: locationStr,
       feeAmount: feeSnapshot,

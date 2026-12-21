@@ -11,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { en: '/properties', fr: '/biens', priority: 0.9 },
     { en: '/developments', fr: '/developpements', priority: 0.8 },
     { en: '/services', fr: '/services', priority: 0.8 },
+    { en: '/blog', fr: '/blog', priority: 0.7 },
+    { en: '/faqs', fr: '/faq', priority: 0.6 },
     { en: '/about', fr: '/a-propos', priority: 0.7 },
     { en: '/contact', fr: '/contact', priority: 0.8 },
     { en: '/fees', fr: '/frais', priority: 0.6 },

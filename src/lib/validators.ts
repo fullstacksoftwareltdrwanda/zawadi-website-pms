@@ -73,6 +73,18 @@ export function isValidVirtualTourUrl(raw?: string | null): boolean {
   }
 }
 
+export function isValidInstagramUrl(raw?: string | null): boolean {
+  if (!raw || raw.trim() === '') return true
+  try {
+    const u = new URL(raw.trim())
+    if (u.protocol !== 'https:') return false
+    const host = u.hostname.toLowerCase()
+    return host === 'instagram.com' || host === 'www.instagram.com'
+  } catch {
+    return false
+  }
+}
+
 export function toVirtualTourEmbedUrl(raw?: string | null): string | null {
   if (!raw || !isValidVirtualTourUrl(raw)) return null
   try {

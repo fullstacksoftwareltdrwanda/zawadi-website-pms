@@ -12,6 +12,7 @@ const USAGE_DEFAULT_ALTS: Record<string, string> = {
   development: 'ZAWADI HOMES development photo',
   team: 'ZAWADI HOMES team portrait',
   testimonial: 'ZAWADI HOMES client photo',
+  blog: 'ZAWADI HOMES blog article image',
   general: 'ZAWADI HOMES website image',
 }
 
@@ -181,6 +182,7 @@ export const Media: CollectionConfig = {
         { label: 'Development Photo (Watermarked automatically)', value: 'development' },
         { label: 'Team Member Portrait (No watermark)', value: 'team' },
         { label: 'Client Testimonial Photo (No watermark)', value: 'testimonial' },
+        { label: 'Blog Article Image (No watermark)', value: 'blog' },
         { label: 'Website Page / Banner Photo (No watermark)', value: 'general' },
       ],
       defaultValue: 'property',

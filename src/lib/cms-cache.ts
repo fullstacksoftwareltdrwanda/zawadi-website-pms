@@ -716,3 +716,87 @@ const fetchSitemapDataUncached = unstable_cache(
 export async function getCachedSitemapData() {
   return fetchSitemapDataUncached()
 }
+
+const fetchPostsUncached = unstable_cache(
+  async (locale: 'en' | 'fr', limit: number) => {
+    const payload = await getPayload({ config })
+    const res = await payload.find({
+      collection: 'posts',
+      where: { published: { equals: true } },
+      sort: '-publishedAt,-createdAt',
+      limit,
+      depth: 1,
+      locale,
+      fallbackLocale: 'en',
+      overrideAccess: true,
+    })
+    return res.docs
+  },
+  ['cms-posts'],
+  { tags: [CACHE_TAGS.posts], revalidate: DEFAULT_REVALIDATE_SEC }
+)
+
+export const getCachedPosts = cache(
+  async (locale: 'en' | 'fr', limit = 12): Promise<any[]> => {
+    try {
+      return await fetchPostsUncached(locale, limit)
+    } catch {
+      return []
+    }
+  }
+)
+
+const fetchPostBySlugUncached = unstable_cache(
+  async (slug: string, locale: 'en' | 'fr') => {
+    const payload = await getPayload({ config })
+    const res = await payload.find({
+      collection: 'posts',
+      where: { and: [{ slug: { equals: slug } }, { published: { equals: true } }] },
+      limit: 1,
+      depth: 2,
+      locale,
+      fallbackLocale: 'en',
+      overrideAccess: true,
+    })
+    return res.docs[0] || null
+  },
+  ['cms-post-by-slug'],
+  { tags: [CACHE_TAGS.posts], revalidate: DEFAULT_REVALIDATE_SEC }
+)
+
+export const getCachedPostBySlug = cache(
+  async (slug: string, locale: 'en' | 'fr'): Promise<any | null> => {
+    try {
+      return await fetchPostBySlugUncached(slug, locale)
+    } catch {
+      return null
+    }
+  }
+)
+
+const fetchFaqsUncached = unstable_cache(
+  async (locale: 'en' | 'fr') => {
+    const payload = await getPayload({ config })
+    const res = await payload.find({
+      collection: 'faqs',
+      where: { published: { equals: true } },
+      sort: 'sort,createdAt',
+      limit: 100,
+      depth: 0,
+      locale,
+      fallbackLocale: 'en',
+      overrideAccess: true,
+    })
+    return res.docs
+  },
+  ['cms-faqs'],
+  { tags: [CACHE_TAGS.faqs], revalidate: DEFAULT_REVALIDATE_SEC }
+)
+
+export const getCachedFaqs = cache(async (locale: 'en' | 'fr'): Promise<any[]> => {
+  try {
+    return await fetchFaqsUncached(locale)
+  } catch {
+    return []
+  }
+})

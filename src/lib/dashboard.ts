@@ -180,7 +180,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       title: typeof p.title === 'string' ? p.title : p.reference || `Property #${p.id}`,
       issueLabel,
       statusTone: 'danger' as const,
-      href: `/zawa/admin/collections/properties/${p.id}`,
+      href: `/zawa/admin/properties/edit?id=${p.id}`,
     })
   }
 
@@ -192,7 +192,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
         title: typeof p.title === 'string' ? p.title : p.reference || `Property #${p.id}`,
         issueLabel: 'Reserved',
         statusTone: 'warning' as const,
-        href: `/zawa/admin/collections/properties/${p.id}`,
+        href: `/zawa/admin/properties/edit?id=${p.id}`,
       })
     }
   }
@@ -263,7 +263,16 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
 }
 
 export async function fetchAdminNavData(payload: Payload) {
-  const [openIntents, newInquiries, unreadNotifications, pagesRes] = await Promise.all([
+  const [
+    openIntents,
+    newInquiries,
+    unreadNotifications,
+    draftProps,
+    draftDevs,
+    draftPosts,
+    draftTeam,
+    pagesRes,
+  ] = await Promise.all([
     payload.count({
       collection: 'intents',
       where: { status: { in: ['new', 'in_conversation'] } },
@@ -277,6 +286,28 @@ export async function fetchAdminNavData(payload: Payload) {
     payload.count({
       collection: 'notifications',
       where: { read: { equals: false } },
+      overrideAccess: true,
+    }),
+    payload.count({
+      collection: 'properties',
+      where: { published: { equals: false } },
+      overrideAccess: true,
+    }),
+    payload.count({
+      collection: 'developments',
+      where: { published: { equals: false } },
+      overrideAccess: true,
+    }),
+    payload
+      .count({
+        collection: 'posts',
+        where: { published: { equals: false } },
+        overrideAccess: true,
+      })
+      .catch(() => ({ totalDocs: 0 })),
+    payload.count({
+      collection: 'team-members',
+      where: { published: { equals: false } },
       overrideAccess: true,
     }),
     payload.find({
@@ -298,6 +329,11 @@ export async function fetchAdminNavData(payload: Payload) {
     openIntents: openIntents.totalDocs,
     newInquiries: newInquiries.totalDocs,
     unreadNotifications: unreadNotifications.totalDocs,
+    draftCount:
+      draftProps.totalDocs +
+      draftDevs.totalDocs +
+      draftPosts.totalDocs +
+      draftTeam.totalDocs,
     pageIds,
   }
 }

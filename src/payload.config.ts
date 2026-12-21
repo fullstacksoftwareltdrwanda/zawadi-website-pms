@@ -10,6 +10,8 @@ import { Locations } from './collections/Locations'
 import { Features } from './collections/Features'
 import { Properties } from './collections/Properties'
 import { Developments } from './collections/Developments'
+import { Posts } from './collections/Posts'
+import { Faqs } from './collections/Faqs'
 import { Pages } from './collections/Pages'
 import { Services } from './collections/Services'
 import { TeamMembers } from './collections/TeamMembers'
@@ -53,8 +55,54 @@ export default buildConfig({
         dashboard: {
           Component: '/components/admin/Dashboard',
         },
+        propertiesList: {
+          path: '/properties',
+          exact: true,
+          Component: '/components/admin/AdminPropertiesView',
+        },
+        propertiesNew: {
+          path: '/properties/new',
+          exact: true,
+          Component: '/components/admin/AdminPropertyFormView',
+        },
+        propertiesEdit: {
+          path: '/properties/edit',
+          exact: true,
+          Component: '/components/admin/AdminPropertyFormView',
+        },
+        blogList: {
+          path: '/blog',
+          exact: true,
+          Component: '/components/admin/AdminBlogView',
+        },
+        blogNew: {
+          path: '/blog/new',
+          exact: true,
+          Component: '/components/admin/AdminBlogFormView',
+        },
+        blogEdit: {
+          path: '/blog/edit',
+          exact: true,
+          Component: '/components/admin/AdminBlogFormView',
+        },
+        faqsManager: {
+          path: '/faqs',
+          exact: true,
+          Component: '/components/admin/AdminFaqsView',
+        },
+        featuresManager: {
+          path: '/features',
+          exact: true,
+          Component: '/components/admin/AdminFeaturesView',
+        },
+        draftsList: {
+          path: '/drafts',
+          exact: true,
+          Component: '/components/admin/AdminDraftsView',
+        },
         reports: {
           path: '/reports',
+          exact: true,
           Component: '/components/admin/AdminReportsView',
         },
       },
@@ -83,6 +131,8 @@ export default buildConfig({
     Locations,
     // 2. Website Content
     Pages,
+    Posts,
+    Faqs,
     Media,
     Services,
     TeamMembers,

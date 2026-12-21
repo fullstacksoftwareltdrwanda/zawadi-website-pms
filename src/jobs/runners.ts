@@ -136,7 +136,7 @@ export async function runRateRecalculate(payload: Payload): Promise<{ updated: n
     })
 
     for (const prop of props.docs) {
-      const nextRwf = computePriceRwf(prop.price, prop.currency as 'RWF' | 'USD', rate)
+      const nextRwf = computePriceRwf(prop.price ?? 0, prop.currency as 'RWF' | 'USD', rate)
       if (nextRwf !== prop.priceRwf) {
         await payload.update({
           collection: 'properties',

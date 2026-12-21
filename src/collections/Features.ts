@@ -28,7 +28,7 @@ export const Features: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Properties',
-    defaultColumns: ['name', 'icon', 'sort'],
+    defaultColumns: ['name', 'kind', 'icon', 'sort'],
   },
   access: {
     read: ({ req }) => {
@@ -104,10 +104,21 @@ export const Features: CollectionConfig = {
       type: 'row',
       fields: [
         {
+          name: 'kind',
+          label: 'Group',
+          type: 'select',
+          required: true,
+          defaultValue: 'feature',
+          options: [
+            { label: 'Property Feature', value: 'feature' },
+            { label: 'Amenity', value: 'amenity' },
+            { label: 'Ideal For', value: 'ideal_for' },
+          ],
+        },
+        {
           name: 'icon',
           label: 'Icon',
           type: 'select',
-          required: true,
           options: FEATURE_ICON_OPTIONS,
           defaultValue: 'shield-check',
         },
@@ -123,7 +134,6 @@ export const Features: CollectionConfig = {
       name: 'slug',
       label: 'System Key (Auto)',
       type: 'text',
-      required: true,
       unique: true,
       admin: {
         position: 'sidebar',

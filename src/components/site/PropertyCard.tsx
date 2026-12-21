@@ -9,18 +9,26 @@ import { cn } from '@/lib/cn'
 const TYPE_LABELS_EN: Record<string, string> = {
   house: 'House',
   apartment: 'Apartment',
+  townhouse: 'Townhouse',
+  semi_detached: 'Semi detached',
   studio: 'Studio',
   office: 'Office',
+  retail: 'Retail',
   commercial: 'Commercial store',
+  industrial: 'Industrial',
   land: 'Land',
 }
 
 const TYPE_LABELS_FR: Record<string, string> = {
   house: 'Maison',
   apartment: 'Appartement',
+  townhouse: 'Maison de ville',
+  semi_detached: 'Jumelée',
   studio: 'Studio',
   office: 'Bureau',
+  retail: 'Commerce',
   commercial: 'Local commercial',
+  industrial: 'Industriel',
   land: 'Terrain',
 }
 
@@ -34,7 +42,9 @@ export function PropertyCard({
   rwfPerUsd?: number
 }) {
   const isFr = locale === 'fr'
-  const locationText = formatLocationText(property.district, property.sector)
+  const locationText =
+    (typeof property.locationText === 'string' && property.locationText.trim()) ||
+    formatLocationText(property.district, property.sector)
   const districtName =
     typeof property.district === 'object' ? property.district?.name || 'Kigali' : 'Kigali'
   const titleStr =
@@ -106,7 +116,7 @@ export function PropertyCard({
         {/* Bedrooms, Bathrooms, Plot size & Reference */}
         <div className="pt-3 border-t border-border flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs font-medium text-ink/85">
-            {['house', 'apartment', 'studio'].includes(property.propertyType) && (
+            {['house', 'apartment', 'townhouse', 'semi_detached', 'studio'].includes(property.propertyType) && (
               <>
                 {typeof property.bedrooms === 'number' && (
                   <span className="inline-flex items-center gap-1.5">

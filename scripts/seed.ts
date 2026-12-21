@@ -151,7 +151,7 @@ async function seed() {
         collection: 'features',
         locale: 'en',
         overrideAccess: true,
-        data: { name: f.en, slug: f.slug, icon: f.icon as any, sort: f.sort },
+        data: { name: f.en, slug: f.slug, kind: 'feature', icon: f.icon as any, sort: f.sort },
       })
       featId = created.id
     }

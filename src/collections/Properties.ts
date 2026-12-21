@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdminRead, throwValidationError } from '@/lib/access'
 import { computePriceRwf } from '@/lib/currency'
-import { isValidVirtualTourUrl } from '@/lib/validators'
+import { isValidInstagramUrl, isValidVirtualTourUrl } from '@/lib/validators'
 import { writeAuditLog } from '@/lib/audit'
 import { CACHE_TAGS, safeRevalidateTags } from '@/lib/cache-tags'
 import { filterSectorsByDistrict, resolveUniqueSlug } from '@/lib/admin-helpers'
@@ -71,9 +71,10 @@ export const Properties: CollectionConfig = {
           data.pricePeriod = 'monthly'
         }
 
-        // 4. Plot size required for land
+        // 4. Plot size required for published land listings
+        const isPublished = data.published ?? originalDoc?.published
         const plotSize = data.plotSizeSqm ?? originalDoc?.plotSizeSqm
-        if (propType === 'land' && (!plotSize || Number(plotSize) <= 0)) {
+        if (isPublished && propType === 'land' && (!plotSize || Number(plotSize) <= 0)) {
           throwValidationError(
             'properties',
             'plotSizeSqm',
@@ -113,12 +114,20 @@ export const Properties: CollectionConfig = {
           }
         }
 
-        // 6. Virtual tour URL whitelist
+        // 6. Virtual tour & Instagram URL whitelist
         if (data.virtualTourUrl && !isValidVirtualTourUrl(data.virtualTourUrl)) {
           throwValidationError(
             'properties',
             'virtualTourUrl',
             'Virtual tour link must start with https:// and use youtube.com, youtu.be, vimeo.com, or my.matterport.com.',
+            req
+          )
+        }
+        if (data.instagramUrl && !isValidInstagramUrl(data.instagramUrl)) {
+          throwValidationError(
+            'properties',
+            'instagramUrl',
+            'Instagram link must start with https:// and use instagram.com.',
             req
           )
         }
@@ -137,16 +146,33 @@ export const Properties: CollectionConfig = {
           }
         }
 
-        // 8. Enforce at least one photo before publishing
+        // 8. Enforce essentials when publishing (allow incomplete drafts!)
         const gallery = data.gallery ?? originalDoc?.gallery
-        const isPublished = data.published ?? originalDoc?.published
-        if (isPublished && (!Array.isArray(gallery) || gallery.length === 0)) {
-          throwValidationError(
-            'properties',
-            'gallery',
-            'A property cannot be published without at least one photo in the gallery.',
-            req
-          )
+        if (isPublished) {
+          if (!Array.isArray(gallery) || gallery.length === 0) {
+            throwValidationError(
+              'properties',
+              'gallery',
+              'A property cannot be published without at least one photo in the gallery.',
+              req
+            )
+          }
+          if (!priceVal || Number(priceVal) <= 0) {
+            throwValidationError(
+              'properties',
+              'price',
+              'Enter a price greater than 0 before publishing this property.',
+              req
+            )
+          }
+          if (!districtId) {
+            throwValidationError(
+              'properties',
+              'district',
+              'Choose a district before publishing this property.',
+              req
+            )
+          }
         }
 
         return data
@@ -220,16 +246,33 @@ export const Properties: CollectionConfig = {
               ],
             },
             {
+              name: 'category',
+              label: 'Category',
+              type: 'select',
+              defaultValue: 'residential',
+              options: [
+                { label: 'Residential', value: 'residential' },
+                { label: 'Commercial', value: 'commercial' },
+                { label: 'Developments', value: 'developments' },
+                { label: 'Land', value: 'land' },
+              ],
+            },
+            {
               name: 'propertyType',
               label: 'Property type',
               type: 'select',
               required: true,
+              defaultValue: 'house',
               options: [
                 { label: 'House', value: 'house' },
                 { label: 'Apartment', value: 'apartment' },
+                { label: 'Townhouse', value: 'townhouse' },
+                { label: 'Semi Detached', value: 'semi_detached' },
                 { label: 'Studio', value: 'studio' },
                 { label: 'Office', value: 'office' },
+                { label: 'Retail', value: 'retail' },
                 { label: 'Commercial Store', value: 'commercial' },
+                { label: 'Industrial', value: 'industrial' },
                 { label: 'Land', value: 'land' },
               ],
             },
@@ -242,8 +285,8 @@ export const Properties: CollectionConfig = {
               name: 'price',
               label: 'Price',
               type: 'number',
-              required: true,
-              min: 1,
+              defaultValue: 0,
+              min: 0,
             },
             {
               name: 'currency',
@@ -279,7 +322,6 @@ export const Properties: CollectionConfig = {
           label: 'Description',
           type: 'textarea',
           localized: true,
-          required: true,
         },
         {
           type: 'collapsible',
@@ -352,7 +394,12 @@ export const Properties: CollectionConfig = {
         },
         {
           name: 'virtualTourUrl',
-          label: 'Virtual tour / video link (optional)',
+          label: 'YouTube / virtual tour link (optional)',
+          type: 'text',
+        },
+        {
+          name: 'instagramUrl',
+          label: 'Instagram post / reel link (optional)',
           type: 'text',
         },
       ],
@@ -365,6 +412,12 @@ export const Properties: CollectionConfig = {
       },
       fields: [
         {
+          name: 'locationText',
+          label: 'Neighborhood / address (optional)',
+          type: 'text',
+          admin: { description: 'e.g. Kinyinya Hill, Kigali or KG 622 St' },
+        },
+        {
           type: 'row',
           fields: [
             {
@@ -373,7 +426,6 @@ export const Properties: CollectionConfig = {
               type: 'relationship',
               relationTo: 'locations',
               filterOptions: { level: { equals: 'district' } },
-              required: true,
             },
             {
               name: 'sector',
@@ -389,7 +441,12 @@ export const Properties: CollectionConfig = {
           fields: [
             {
               name: 'plotSizeSqm',
-              label: 'Area / Plot size (m²)',
+              label: 'Plot size (m²)',
+              type: 'number',
+            },
+            {
+              name: 'buildSizeSqm',
+              label: 'Build size (m²)',
               type: 'number',
             },
             {
@@ -397,7 +454,10 @@ export const Properties: CollectionConfig = {
               label: 'Bedrooms',
               type: 'number',
               admin: {
-                condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
+                condition: (data) =>
+                  ['house', 'apartment', 'townhouse', 'semi_detached', 'studio'].includes(
+                    data.propertyType
+                  ),
               },
             },
             {
@@ -405,23 +465,68 @@ export const Properties: CollectionConfig = {
               label: 'Bathrooms',
               type: 'number',
               admin: {
-                condition: (data) => ['house', 'apartment', 'studio'].includes(data.propertyType),
+                condition: (data) =>
+                  ['house', 'apartment', 'townhouse', 'semi_detached', 'studio'].includes(
+                    data.propertyType
+                  ),
               },
             },
           ],
         },
         {
+          type: 'row',
+          fields: [
+            { name: 'parkingSpaces', label: 'Parking spaces', type: 'number', min: 0 },
+            { name: 'floors', label: 'Floors', type: 'number', min: 0 },
+            { name: 'yearBuilt', label: 'Year built', type: 'number', min: 1900 },
+            {
+              name: 'furnished',
+              label: 'Furnishing',
+              type: 'select',
+              options: [
+                { label: 'Fully Furnished', value: 'fully_furnished' },
+                { label: 'Semi Furnished', value: 'semi_furnished' },
+                { label: 'Unfurnished', value: 'unfurnished' },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'views', label: 'Views', type: 'text' },
+            { name: 'zoning', label: 'Zoning', type: 'text' },
+          ],
+        },
+        {
+          name: 'proximity',
+          label: 'In close proximity to (optional)',
+          type: 'textarea',
+          localized: true,
+        },
+        {
           name: 'features',
-          label: 'Amenities & features',
+          label: 'Amenities, features & ideal for',
           type: 'relationship',
           relationTo: 'features',
           hasMany: true,
         },
         {
-          name: 'development',
-          label: 'Linked development (optional)',
-          type: 'relationship',
-          relationTo: 'developments',
+          type: 'row',
+          fields: [
+            {
+              name: 'development',
+              label: 'Linked development (optional)',
+              type: 'relationship',
+              relationTo: 'developments',
+            },
+            {
+              name: 'agent',
+              label: 'Listing agent (optional)',
+              type: 'relationship',
+              relationTo: 'team-members',
+            },
+          ],
         },
         {
           type: 'collapsible',
@@ -452,7 +557,6 @@ export const Properties: CollectionConfig = {
           name: 'slug',
           label: 'URL slug (auto)',
           type: 'text',
-          required: true,
           unique: true,
           index: true,
         },
@@ -523,7 +627,6 @@ export const Properties: CollectionConfig = {
       name: 'reference',
       label: 'Property Code (Auto)',
       type: 'text',
-      required: true,
       unique: true,
       index: true,
       admin: {

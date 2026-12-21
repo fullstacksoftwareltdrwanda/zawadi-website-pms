@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         })
         .catch(() => null)
       if (prop) {
-        propertyReference = prop.reference
+        propertyReference = prop.reference || undefined
         resolvedPropId = prop.id
       }
     }

@@ -17,6 +17,7 @@ import {
   getCachedDevelopments,
   getCachedDistricts,
   getCachedFeaturedProperties,
+  getCachedPosts,
   getCachedPublishedPage,
   getCachedServices,
   getCachedSettings,
@@ -70,6 +71,7 @@ export default async function HomePage({
   let services: any[] = []
   let teamMembers: any[] = []
   let testimonials: any[] = []
+  let latestPosts: any[] = []
   let homePage: any = null
 
   try {
@@ -81,6 +83,7 @@ export default async function HomePage({
       srvDocs,
       teamDocs,
       testDocs,
+      postDocs,
       pageDoc,
     ] = await Promise.all([
       getCachedSettings(),
@@ -90,6 +93,7 @@ export default async function HomePage({
       getCachedServices(loc, 6),
       getCachedTeamMembers(loc),
       getCachedTestimonials(loc, 6),
+      getCachedPosts(loc, 3),
       getCachedPublishedPage(['home', 'accueil'], loc),
     ])
     settings = settingsDoc
@@ -99,6 +103,7 @@ export default async function HomePage({
     services = srvDocs
     teamMembers = teamDocs
     testimonials = testDocs
+    latestPosts = postDocs
     homePage = pageDoc
   } catch {
     // Graceful empty fallback before DB migrations or seed
@@ -107,6 +112,66 @@ export default async function HomePage({
   const rwfPerUsd = settings?.rwfPerUsd || 1400
   const whatsappUrl = getGenericWhatsAppUrl(settings?.whatsappNumber, locale)
   const jsonLd = buildRealEstateAgentJsonLd(settings)
+
+  const latestArticlesSection = latestPosts.length > 0 && (
+    <section className="py-14">
+      <MotionReveal className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-display font-semibold text-2xl md:text-3xl text-primary">
+            {isFr ? 'Articles récents' : 'Latest articles'}
+          </h2>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            <span>{isFr ? 'Tous les articles' : 'All articles'}</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {latestPosts.map((post: any) => {
+            const pTitle = typeof post.title === 'string' ? post.title : post.slug
+            const dateStr = post.publishedAt || post.createdAt
+            const fDate = dateStr
+              ? new Date(dateStr).toLocaleDateString(isFr ? 'fr-FR' : 'en-GB', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })
+              : ''
+            return (
+              <article
+                key={String(post.id)}
+                className="bg-surface border border-border rounded-[12px] p-5 flex flex-col gap-3"
+              >
+                {fDate && <span className="text-xs text-muted">{fDate}</span>}
+                <h3 className="font-display font-semibold text-lg text-ink leading-snug">
+                  <Link
+                    href={{ pathname: '/blog/[slug]', params: { slug: post.slug } } as any}
+                    className="hover:text-primary transition-colors duration-150"
+                  >
+                    {pTitle}
+                  </Link>
+                </h3>
+                {post.excerpt && (
+                  <p className="text-sm text-muted leading-relaxed line-clamp-3 flex-1">
+                    {post.excerpt}
+                  </p>
+                )}
+                <Link
+                  href={{ pathname: '/blog/[slug]', params: { slug: post.slug } } as any}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline pt-1"
+                >
+                  <span>{isFr ? 'Lire' : 'Read'}</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </article>
+            )
+          })}
+        </div>
+      </MotionReveal>
+    </section>
+  )
 
   if (homePage && Array.isArray(homePage.layout) && homePage.layout.length > 0) {
     return (
@@ -121,6 +186,7 @@ export default async function HomePage({
           districts={districts}
           injectHomeSearchAfterFirstHero
         />
+        {latestArticlesSection}
       </>
     )
   }
@@ -280,6 +346,9 @@ export default async function HomePage({
           </MotionReveal>
         </section>
       )}
+
+      {/* Blog articles (only when published posts exist) */}
+      {latestArticlesSection}
 
       {/* Newsletter */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">

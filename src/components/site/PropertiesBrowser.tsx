@@ -202,9 +202,13 @@ export function PropertiesBrowser({
           <option value="all">{isFr ? 'Tous les types' : 'All types'}</option>
           <option value="house">{isFr ? 'Maison' : 'House'}</option>
           <option value="apartment">{isFr ? 'Appartement' : 'Apartment'}</option>
+          <option value="townhouse">{isFr ? 'Maison de ville' : 'Townhouse'}</option>
+          <option value="semi_detached">{isFr ? 'Jumelée' : 'Semi detached'}</option>
           <option value="studio">Studio</option>
           <option value="office">{isFr ? 'Bureau' : 'Office'}</option>
+          <option value="retail">{isFr ? 'Commerce' : 'Retail'}</option>
           <option value="commercial">{isFr ? 'Local commercial' : 'Commercial store'}</option>
+          <option value="industrial">{isFr ? 'Industriel' : 'Industrial'}</option>
           <option value="land">{isFr ? 'Terrain' : 'Land'}</option>
         </ZawaSelect>
       </div>
@@ -396,9 +400,13 @@ export function PropertiesBrowser({
               <option value="all">{isFr ? 'Tous les types' : 'All types'}</option>
               <option value="house">{isFr ? 'Maison' : 'House'}</option>
               <option value="apartment">{isFr ? 'Appartement' : 'Apartment'}</option>
+              <option value="townhouse">{isFr ? 'Maison de ville' : 'Townhouse'}</option>
+              <option value="semi_detached">{isFr ? 'Jumelée' : 'Semi detached'}</option>
               <option value="studio">Studio</option>
               <option value="office">{isFr ? 'Bureau' : 'Office'}</option>
+              <option value="retail">{isFr ? 'Commerce' : 'Retail'}</option>
               <option value="commercial">{isFr ? 'Local commercial' : 'Commercial store'}</option>
+              <option value="industrial">{isFr ? 'Industriel' : 'Industrial'}</option>
               <option value="land">{isFr ? 'Terrain' : 'Land'}</option>
             </ZawaSelect>
           </div>

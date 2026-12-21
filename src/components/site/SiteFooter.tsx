@@ -36,12 +36,14 @@ export function SiteFooter({
                 { label: 'Biens', url: '/properties' },
                 { label: 'Développements', url: '/developments' },
                 { label: 'Services', url: '/services' },
+                { label: 'Blog', url: '/blog' },
                 { label: 'À propos', url: '/about' },
               ],
             },
             {
               title: 'Informations',
               links: [
+                { label: 'FAQ', url: '/faqs' },
                 { label: 'Frais de visite et réservation', url: '/fees' },
                 { label: 'Contact', url: '/contact' },
                 { label: 'Confidentialité', url: '/privacy' },
@@ -56,12 +58,14 @@ export function SiteFooter({
                 { label: 'Properties', url: '/properties' },
                 { label: 'Developments', url: '/developments' },
                 { label: 'Services', url: '/services' },
+                { label: 'Blog', url: '/blog' },
                 { label: 'About', url: '/about' },
               ],
             },
             {
               title: 'Information',
               links: [
+                { label: 'FAQs', url: '/faqs' },
                 { label: 'Visit & booking fees', url: '/fees' },
                 { label: 'Contact', url: '/contact' },
                 { label: 'Privacy policy', url: '/privacy' },

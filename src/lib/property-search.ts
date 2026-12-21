@@ -24,11 +24,16 @@ export async function buildPropertySearchWhere(
   searchParams: URLSearchParams
 ): Promise<any> {
   const category = searchParams.get('category')
+  const propertyGroup = searchParams.get('group')
   const type = searchParams.get('type')
   const districtParam = searchParams.get('district')
   const sectorParam = searchParams.get('sector')
   const maxPriceRwfParam = searchParams.get('maxPriceRwf')
   const statusParam = searchParams.get('status')
+  const bedsParam = searchParams.get('beds')
+  const bathsParam = searchParams.get('baths')
+  const refParam = searchParams.get('ref')
+  const qParam = searchParams.get('q')
 
   const requestedStatuses = statusParam
     ? statusParam
@@ -47,13 +52,64 @@ export async function buildPropertySearchWhere(
 
   if (category === 'sale' || category === 'rent') {
     conditions.push({ listingCategory: { equals: category } })
+  } else if (
+    category &&
+    ['residential', 'commercial', 'developments', 'land'].includes(category)
+  ) {
+    conditions.push({ category: { equals: category } })
+  }
+
+  if (
+    propertyGroup &&
+    ['residential', 'commercial', 'developments', 'land'].includes(propertyGroup)
+  ) {
+    conditions.push({ category: { equals: propertyGroup } })
   }
 
   if (
     type &&
-    ['house', 'apartment', 'studio', 'office', 'commercial', 'land'].includes(type)
+    [
+      'house',
+      'apartment',
+      'townhouse',
+      'semi_detached',
+      'studio',
+      'office',
+      'retail',
+      'commercial',
+      'industrial',
+      'land',
+    ].includes(type)
   ) {
     conditions.push({ propertyType: { equals: type } })
+  }
+
+  if (bedsParam) {
+    const minBeds = Number(bedsParam)
+    if (Number.isFinite(minBeds) && minBeds > 0) {
+      conditions.push({ bedrooms: { greater_than_equal: minBeds } })
+    }
+  }
+
+  if (bathsParam) {
+    const minBaths = Number(bathsParam)
+    if (Number.isFinite(minBaths) && minBaths > 0) {
+      conditions.push({ bathrooms: { greater_than_equal: minBaths } })
+    }
+  }
+
+  if (refParam && refParam.trim()) {
+    conditions.push({ reference: { contains: refParam.trim().toUpperCase() } })
+  }
+
+  if (qParam && qParam.trim()) {
+    conditions.push({
+      or: [
+        { title: { contains: qParam.trim() } },
+        { locationText: { contains: qParam.trim() } },
+        { reference: { contains: qParam.trim().toUpperCase() } },
+      ],
+    })
   }
 
   if (districtParam && districtParam !== 'all') {

@@ -30,6 +30,13 @@ import { default as default_7be396d0766c6c490887ef074dd0ced4 } from '../../../..
 import { default as default_27eed1898e8caadb2fd2266b54bb4509 } from '../../../../components/admin/AdminLogo'
 import { default as default_8caee6042c74f6672543eab70f43dcd9 } from '../../../../components/admin/AdminHeaderAction'
 import { default as default_16b88e9b8c48e393fa86591406efd08f } from '../../../../components/admin/Dashboard'
+import { default as default_99718064e43a860ebea65e0e9ef4673f } from '../../../../components/admin/AdminPropertiesView'
+import { default as default_b7c102f60ae972cfc5433cad246692ba } from '../../../../components/admin/AdminPropertyFormView'
+import { default as default_7e05d4012e38aef75230f3211c063dba } from '../../../../components/admin/AdminBlogView'
+import { default as default_1fd0a130231d71192e8564943f08b792 } from '../../../../components/admin/AdminBlogFormView'
+import { default as default_ee5f3bc04e5d32bf7a26dbb4273edbc1 } from '../../../../components/admin/AdminFaqsView'
+import { default as default_5f33f050454e6df78db075716b46aaa8 } from '../../../../components/admin/AdminFeaturesView'
+import { default as default_4aa2507ffb70910aac0a4d0e437c8cca } from '../../../../components/admin/AdminDraftsView'
 import { default as default_2fa59a2ff7d8522f4ba0231528e9a8fc } from '../../../../components/admin/AdminReportsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -67,6 +74,13 @@ export const importMap = {
   "/components/admin/AdminLogo#default": default_27eed1898e8caadb2fd2266b54bb4509,
   "/components/admin/AdminHeaderAction#default": default_8caee6042c74f6672543eab70f43dcd9,
   "/components/admin/Dashboard#default": default_16b88e9b8c48e393fa86591406efd08f,
+  "/components/admin/AdminPropertiesView#default": default_99718064e43a860ebea65e0e9ef4673f,
+  "/components/admin/AdminPropertyFormView#default": default_b7c102f60ae972cfc5433cad246692ba,
+  "/components/admin/AdminBlogView#default": default_7e05d4012e38aef75230f3211c063dba,
+  "/components/admin/AdminBlogFormView#default": default_1fd0a130231d71192e8564943f08b792,
+  "/components/admin/AdminFaqsView#default": default_ee5f3bc04e5d32bf7a26dbb4273edbc1,
+  "/components/admin/AdminFeaturesView#default": default_5f33f050454e6df78db075716b46aaa8,
+  "/components/admin/AdminDraftsView#default": default_4aa2507ffb70910aac0a4d0e437c8cca,
   "/components/admin/AdminReportsView#default": default_2fa59a2ff7d8522f4ba0231528e9a8fc,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

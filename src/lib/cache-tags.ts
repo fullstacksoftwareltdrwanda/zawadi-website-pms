@@ -10,6 +10,8 @@ export const CACHE_TAGS = {
   services: 'cms-services',
   team: 'cms-team',
   testimonials: 'cms-testimonials',
+  posts: 'cms-posts',
+  faqs: 'cms-faqs',
 } as const
 
 export function safeRevalidateTags(...tags: string[]) {

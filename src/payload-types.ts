@@ -72,6 +72,8 @@ export interface Config {
     features: Feature;
     locations: Location;
     pages: Page;
+    posts: Post;
+    faqs: Faq;
     media: Media;
     services: Service;
     'team-members': TeamMember;
@@ -103,6 +105,8 @@ export interface Config {
     features: FeaturesSelect<false> | FeaturesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
@@ -178,34 +182,34 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Add and manage houses, apartments, studios, offices, shops, and land. Set "Show on Website" on when ready to publish.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "properties".
  */
 export interface Property {
   id: number;
-  /**
-   * Example: "4-Bedroom Villa in Kibagabaga". Switch to FR at the top only if adding French.
-   */
   title: string;
   listingCategory: 'sale' | 'rent';
-  propertyType: 'house' | 'apartment' | 'studio' | 'office' | 'commercial' | 'land';
-  price: number;
+  category?: ('residential' | 'commercial' | 'developments' | 'land') | null;
+  propertyType:
+    | 'house'
+    | 'apartment'
+    | 'townhouse'
+    | 'semi_detached'
+    | 'studio'
+    | 'office'
+    | 'retail'
+    | 'commercial'
+    | 'industrial'
+    | 'land';
+  price?: number | null;
   currency: 'RWF' | 'USD';
-  /**
-   * Choose Monthly or Yearly for rentals.
-   */
   pricePeriod?: ('total' | 'monthly' | 'yearly') | null;
-  /**
-   * Highlight key features, nearby landmarks, and neighborhood details.
-   */
-  description: string;
+  description?: string | null;
   visitFee?: number | null;
   bookingFee?: number | null;
   feeCurrency?: ('RWF' | 'USD') | null;
   /**
-   * First photo becomes the cover photo. Drag rows to reorder. At least 1 photo is required before publishing.
+   * First photo is used as cover image (watermarked automatically).
    */
   gallery?:
     | {
@@ -213,35 +217,31 @@ export interface Property {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Optional HTTPS link from YouTube, Vimeo, or Matterport (example: https://youtu.be/...).
-   */
   virtualTourUrl?: string | null;
-  district: number | Location;
+  instagramUrl?: string | null;
   /**
-   * Shows sectors in the selected district.
+   * e.g. Kinyinya Hill, Kigali or KG 622 St
    */
+  locationText?: string | null;
+  district?: (number | null) | Location;
   sector?: (number | null) | Location;
-  /**
-   * Living/floor area in m² for houses & apartments (e.g. 150) or plot size for Land (required for Land).
-   */
   plotSizeSqm?: number | null;
+  buildSizeSqm?: number | null;
   bedrooms?: number | null;
   bathrooms?: number | null;
-  /**
-   * Pick all that apply (Parking, Water, Security, Garden, etc.).
-   */
+  parkingSpaces?: number | null;
+  floors?: number | null;
+  yearBuilt?: number | null;
+  furnished?: ('fully_furnished' | 'semi_furnished' | 'unfurnished') | null;
+  views?: string | null;
+  zoning?: string | null;
+  proximity?: string | null;
   features?: (number | Feature)[] | null;
   development?: (number | null) | Development;
+  agent?: (number | null) | TeamMember;
   latitude?: number | null;
   longitude?: number | null;
-  /**
-   * Created automatically from the title if left blank.
-   */
-  slug: string;
-  /**
-   * Calculated automatically from Price, Currency, and Settings rate.
-   */
+  slug?: string | null;
   priceRwf?: number | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
@@ -257,7 +257,7 @@ export interface Property {
   /**
    * Assigned automatically when saved (e.g., ZH-0001).
    */
-  reference: string;
+  reference?: string | null;
   /**
    * Private landlord link for management reports (never shown publicly).
    */
@@ -266,14 +266,12 @@ export interface Property {
   createdAt: string;
 }
 /**
- * Upload photos here or directly inside a property. Property and development photos are resized and watermarked automatically.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
-  usage: 'property' | 'development' | 'team' | 'testimonial' | 'general';
+  usage: 'property' | 'development' | 'team' | 'testimonial' | 'blog' | 'general';
   /**
    * Short label describing the photo (for example: "Kibagabaga Villa Living Room"). Leave blank to fill automatically.
    */
@@ -303,8 +301,6 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * All 30 districts are already set up. Use this section mainly to add new sectors under a district.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations".
  */
@@ -324,49 +320,43 @@ export interface Location {
   createdAt: string;
 }
 /**
- * Manage property amenities (Parking, Security, Garden, Solar, etc.) selectable on listings.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "features".
  */
 export interface Feature {
   id: number;
-  /**
-   * Switch to FR at the top to add the French name.
-   */
   name: string;
-  icon:
-    | 'parking-circle'
-    | 'droplet'
-    | 'zap'
-    | 'shield-check'
-    | 'trees'
-    | 'wifi'
-    | 'fence'
-    | 'battery-charging'
-    | 'sun'
-    | 'armchair'
-    | 'lock'
-    | 'waves';
+  kind: 'feature' | 'amenity' | 'ideal_for';
+  icon?:
+    | (
+        | 'parking-circle'
+        | 'droplet'
+        | 'zap'
+        | 'shield-check'
+        | 'trees'
+        | 'wifi'
+        | 'fence'
+        | 'battery-charging'
+        | 'sun'
+        | 'armchair'
+        | 'lock'
+        | 'waves'
+      )
+    | null;
   sort?: number | null;
   /**
    * Created automatically from the amenity name if left blank.
    */
-  slug: string;
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Manage properties under construction, progress percentages, and photo updates. Setting status to Completed moves linked properties to Available.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "developments".
  */
 export interface Development {
   id: number;
-  /**
-   * English name required; use the locale toggle at the top to add French.
-   */
   name: string;
   description?: string | null;
   district: number | Location;
@@ -407,8 +397,27 @@ export interface Development {
   createdAt: string;
 }
 /**
- * Private landlord contacts. Open any saved owner to download or email their monthly PDF report.
- *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  role: string;
+  bio?: string | null;
+  /**
+   * When uploading a new portrait here, choose "Team Member Portrait" as where the photo is used. Initials show automatically if blank.
+   */
+  photo?: (number | null) | Media;
+  published?: boolean | null;
+  /**
+   * Smaller numbers appear first.
+   */
+  sort?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "owners".
  */
@@ -422,16 +431,11 @@ export interface Owner {
   createdAt: string;
 }
 /**
- * Edit any public page (Home, About, Services, Contact, Fees, Privacy, Terms) or create a new page. Changes autosave as drafts until you click Publish.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: number;
-  /**
-   * Title shown at the top of the page (switch to FR at the top for French).
-   */
   title: string;
   /**
    * Click "Add Section" to add content blocks, or drag sections to reorder.
@@ -586,8 +590,46 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Services displayed on your Home and Services pages.
- *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  slug?: string | null;
+  category?: ('news' | 'guides' | 'design' | 'rental') | null;
+  authorName?: string | null;
+  excerpt?: string | null;
+  content?: string | null;
+  cover?: (number | null) | Media;
+  gallery?:
+    | {
+        photo: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  youtubeUrl?: string | null;
+  instagramUrl?: string | null;
+  published?: boolean | null;
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+  category?: ('general' | 'buying' | 'selling' | 'renting' | 'developments') | null;
+  sort?: number | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
@@ -624,31 +666,6 @@ export interface Service {
   createdAt: string;
 }
 /**
- * Manage team bios and portraits shown on the About page.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-members".
- */
-export interface TeamMember {
-  id: number;
-  name: string;
-  role: string;
-  bio?: string | null;
-  /**
-   * When uploading a new portrait here, choose "Team Member Portrait" as where the photo is used. Initials show automatically if blank.
-   */
-  photo?: (number | null) | Media;
-  published?: boolean | null;
-  /**
-   * Smaller numbers appear first.
-   */
-  sort?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Client reviews shown on the public website once published.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
@@ -669,8 +686,6 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
- * Visitors who tapped Visit or Book on a property to chat on WhatsApp. Update status and add private notes here.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "intents".
  */
@@ -694,8 +709,6 @@ export interface Intent {
   createdAt: string;
 }
 /**
- * Messages and meeting requests sent from the website Contact page.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries".
  */
@@ -715,8 +728,6 @@ export interface Inquiry {
   createdAt: string;
 }
 /**
- * Confirmed and pending email subscribers. Click "Export CSV" above to download the full list.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
  */
@@ -736,8 +747,6 @@ export interface Subscriber {
   createdAt: string;
 }
 /**
- * Step 1: Write Subject and Message (switch to FR at top for French). Step 2: Click Save. Step 3: Click "Send to confirmed subscribers".
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "campaigns".
  */
@@ -766,8 +775,6 @@ export interface Campaign {
   createdAt: string;
 }
 /**
- * Unread notifications shown on your Dashboard.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "notifications".
  */
@@ -781,8 +788,6 @@ export interface Notification {
   createdAt: string;
 }
 /**
- * Private tenant contact directory (never visible on the public website).
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tenants".
  */
@@ -796,8 +801,6 @@ export interface Tenant {
   createdAt: string;
 }
 /**
- * Optional sub-units (like Apartment 1A, Floor 2) inside a larger property.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "units".
  */
@@ -812,8 +815,6 @@ export interface Unit {
   createdAt: string;
 }
 /**
- * Saving an active lease automatically marks a rental property as Occupied and reminds you 60 days before it ends.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leases".
  */
@@ -838,8 +839,6 @@ export interface Lease {
   createdAt: string;
 }
 /**
- * Track repairs, technicians, and costs. Urgent open items appear on your Dashboard.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "maintenance".
  */
@@ -860,8 +859,6 @@ export interface Maintenance {
   createdAt: string;
 }
 /**
- * Store private contracts, receipts, or PDFs (up to 10 MB). Only you can download them while signed in.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
  */
@@ -885,8 +882,6 @@ export interface Document {
   focalY?: number | null;
 }
 /**
- * Update your display name, sign-in email, profile photo, or password.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -920,8 +915,6 @@ export interface User {
   collection: 'users';
 }
 /**
- * Anonymous non-bot visitor records (summarized automatically on the Dashboard).
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "visits".
  */
@@ -939,8 +932,6 @@ export interface Visit {
   createdAt: string;
 }
 /**
- * Read-only log of sign-ins and changes made inside the admin portal.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "audit-logs".
  */
@@ -1093,6 +1084,14 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -1213,6 +1212,7 @@ export interface PayloadMigration {
 export interface PropertiesSelect<T extends boolean = true> {
   title?: T;
   listingCategory?: T;
+  category?: T;
   propertyType?: T;
   price?: T;
   currency?: T;
@@ -1228,13 +1228,24 @@ export interface PropertiesSelect<T extends boolean = true> {
         id?: T;
       };
   virtualTourUrl?: T;
+  instagramUrl?: T;
+  locationText?: T;
   district?: T;
   sector?: T;
   plotSizeSqm?: T;
+  buildSizeSqm?: T;
   bedrooms?: T;
   bathrooms?: T;
+  parkingSpaces?: T;
+  floors?: T;
+  yearBuilt?: T;
+  furnished?: T;
+  views?: T;
+  zoning?: T;
+  proximity?: T;
   features?: T;
   development?: T;
+  agent?: T;
   latitude?: T;
   longitude?: T;
   slug?: T;
@@ -1287,6 +1298,7 @@ export interface DevelopmentsSelect<T extends boolean = true> {
  */
 export interface FeaturesSelect<T extends boolean = true> {
   name?: T;
+  kind?: T;
   icon?: T;
   sort?: T;
   slug?: T;
@@ -1459,6 +1471,44 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  authorName?: T;
+  excerpt?: T;
+  content?: T;
+  cover?: T;
+  gallery?:
+    | T
+    | {
+        photo?: T;
+        id?: T;
+      };
+  youtubeUrl?: T;
+  instagramUrl?: T;
+  published?: T;
+  publishedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  category?: T;
+  sort?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1873,10 +1923,8 @@ export interface Setting {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Saving a new rate automatically updates RWF prices across all USD listings.
-   */
   rwfPerUsd: number;
+  defaultVisitFee?: number | null;
   rateUpdatedAt?: string | null;
   /**
    * Changing watermark settings automatically updates existing property and development photos.
@@ -1911,16 +1959,11 @@ export interface Setting {
   createdAt?: string | null;
 }
 /**
- * Edit the top menu links and footer text shown across the public website.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
  */
 export interface Navigation {
   id: number;
-  /**
-   * Links shown in the top bar. Switch the locale toggle at the top to translate labels into French.
-   */
   headerLinks?:
     | {
         label: string;
@@ -1971,6 +2014,7 @@ export interface SettingsSelect<T extends boolean = true> {
         id?: T;
       };
   rwfPerUsd?: T;
+  defaultVisitFee?: T;
   rateUpdatedAt?: T;
   watermarkEnabled?: T;
   watermarkPosition?: T;

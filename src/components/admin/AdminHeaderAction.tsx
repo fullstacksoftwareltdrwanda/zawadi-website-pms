@@ -5,18 +5,22 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 export default function AdminHeaderAction() {
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
 
-  // Do not show "+ Add property" on the property creation form itself.
-  if (pathname?.includes('/collections/properties/create')) {
+  // Keep one primary action per screen — hide header CTA on creation/edit forms and Blog/FAQ managers.
+  if (
+    pathname.includes('/properties/new') ||
+    pathname.includes('/properties/edit') ||
+    pathname.includes('/collections/properties/create') ||
+    pathname.includes('/blog') ||
+    pathname.includes('/faqs') ||
+    pathname.includes('/features')
+  ) {
     return null
   }
 
   return (
-    <Link
-      href="/zawa/admin/collections/properties/create"
-      className="zawa-admin-primary-btn"
-    >
+    <Link href="/zawa/admin/properties/new" className="zawa-admin-primary-btn">
       + Add property
     </Link>
   )

@@ -28,7 +28,7 @@ export async function resolveUniqueSlug({
   excludeId,
 }: {
   payload: Payload
-  collection: 'properties' | 'developments' | 'services' | 'features'
+  collection: 'properties' | 'developments' | 'services' | 'features' | 'posts'
   incomingSlug?: unknown
   existingSlug?: unknown
   sourceValue?: unknown
