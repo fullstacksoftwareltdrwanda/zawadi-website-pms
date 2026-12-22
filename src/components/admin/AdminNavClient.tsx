@@ -87,8 +87,7 @@ export default function AdminNavClient({
     }
   }, [pathname])
 
-  const pageHref = (slug: string) =>
-    pageIds[slug] ? `/zawa/admin/collections/pages/${pageIds[slug]}` : '/zawa/admin/collections/pages'
+  const pageHref = (slug: string) => `/zawa/admin/pages?slug=${slug}`
 
   const requestCount = (navData.openIntents || 0) + (navData.newInquiries || 0)
 
@@ -107,7 +106,7 @@ export default function AdminNavClient({
           badge: navData.draftCount,
           icon: FileText,
         },
-        { href: '/zawa/admin/collections/developments', label: 'Developments', icon: Building2 },
+        { href: '/zawa/admin/developments', label: 'Developments', icon: Building2 },
         { href: '/zawa/admin/collections/units', label: 'Units', icon: Layers },
         { href: '/zawa/admin/features', label: 'Features & amenities', icon: ListChecks },
         { href: '/zawa/admin/collections/locations', label: 'Districts & sectors', icon: MapPin },
@@ -157,13 +156,13 @@ export default function AdminNavClient({
         { href: pageHref('contact'), label: 'Contact page', icon: Phone },
         { href: '/zawa/admin/collections/services', label: 'Services list', icon: ListChecks },
         {
-          href: '/zawa/admin/collections/testimonials',
+          href: '/zawa/admin/testimonials',
           label: 'Testimonials',
           icon: MessageSquareQuote,
         },
         { href: '/zawa/admin/blog', label: 'Blog', icon: Newspaper },
         { href: '/zawa/admin/faqs', label: 'FAQs', icon: HelpCircle },
-        { href: '/zawa/admin/collections/team-members', label: 'Team', icon: Users },
+        { href: '/zawa/admin/team', label: 'Team', icon: Users },
         { href: '/zawa/admin/globals/navigation', label: 'Menus & footer', icon: Menu },
         { href: '/zawa/admin/collections/media', label: 'Media library', icon: Images },
         { href: '/zawa/admin/collections/subscribers', label: 'Subscribers', icon: Users },

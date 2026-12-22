@@ -12,9 +12,13 @@ export default function AdminHeaderAction() {
     pathname.includes('/properties/new') ||
     pathname.includes('/properties/edit') ||
     pathname.includes('/collections/properties/create') ||
+    pathname.includes('/developments') ||
     pathname.includes('/blog') ||
     pathname.includes('/faqs') ||
-    pathname.includes('/features')
+    pathname.includes('/features') ||
+    pathname.includes('/team') ||
+    pathname.includes('/testimonials') ||
+    pathname.includes('/pages')
   ) {
     return null
   }

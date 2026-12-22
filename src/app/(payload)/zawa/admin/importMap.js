@@ -37,6 +37,11 @@ import { default as default_1fd0a130231d71192e8564943f08b792 } from '../../../..
 import { default as default_ee5f3bc04e5d32bf7a26dbb4273edbc1 } from '../../../../components/admin/AdminFaqsView'
 import { default as default_5f33f050454e6df78db075716b46aaa8 } from '../../../../components/admin/AdminFeaturesView'
 import { default as default_4aa2507ffb70910aac0a4d0e437c8cca } from '../../../../components/admin/AdminDraftsView'
+import { default as default_8e2d054fc7329c2f150817357584a8fd } from '../../../../components/admin/AdminDevelopmentsView'
+import { default as default_8da7333ccb43771a6da8b7c19ddcc4be } from '../../../../components/admin/AdminDevelopmentFormView'
+import { default as default_b755cefb905a2654e30f459627c32dc3 } from '../../../../components/admin/AdminTeamView'
+import { default as default_a2dae9f6fd7b1e83ed09c02eb585e1d7 } from '../../../../components/admin/AdminTestimonialsView'
+import { default as default_54790f5f73cda288171c5b087ce68757 } from '../../../../components/admin/AdminPagesView'
 import { default as default_2fa59a2ff7d8522f4ba0231528e9a8fc } from '../../../../components/admin/AdminReportsView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -81,6 +86,11 @@ export const importMap = {
   "/components/admin/AdminFaqsView#default": default_ee5f3bc04e5d32bf7a26dbb4273edbc1,
   "/components/admin/AdminFeaturesView#default": default_5f33f050454e6df78db075716b46aaa8,
   "/components/admin/AdminDraftsView#default": default_4aa2507ffb70910aac0a4d0e437c8cca,
+  "/components/admin/AdminDevelopmentsView#default": default_8e2d054fc7329c2f150817357584a8fd,
+  "/components/admin/AdminDevelopmentFormView#default": default_8da7333ccb43771a6da8b7c19ddcc4be,
+  "/components/admin/AdminTeamView#default": default_b755cefb905a2654e30f459627c32dc3,
+  "/components/admin/AdminTestimonialsView#default": default_a2dae9f6fd7b1e83ed09c02eb585e1d7,
+  "/components/admin/AdminPagesView#default": default_54790f5f73cda288171c5b087ce68757,
   "/components/admin/AdminReportsView#default": default_2fa59a2ff7d8522f4ba0231528e9a8fc,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

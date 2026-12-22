@@ -353,6 +353,7 @@ async function seed() {
         { label: 'Properties', type: 'url', url: '/properties' },
         { label: 'Developments', type: 'url', url: '/developments' },
         { label: 'Services', type: 'url', url: '/services' },
+        { label: 'Blog', type: 'url', url: '/blog' },
         { label: 'About', type: 'url', url: '/about' },
         { label: 'Contact', type: 'url', url: '/contact' },
       ],
@@ -363,12 +364,14 @@ async function seed() {
             { label: 'About', url: '/about' },
             { label: 'Services', url: '/services' },
             { label: 'Developments', url: '/developments' },
+            { label: 'Blog', url: '/blog' },
           ],
         },
         {
           title: 'Visitors',
           links: [
             { label: 'Properties', url: '/properties' },
+            { label: 'FAQs', url: '/faqs' },
             { label: 'Fees', url: '/fees' },
             { label: 'Contact', url: '/contact' },
           ],
@@ -385,10 +388,10 @@ async function seed() {
     },
   })
 
-  const frHeaderLabels = ['Biens', 'Développements', 'Services', 'À propos', 'Contact']
+  const frHeaderLabels = ['Biens', 'Développements', 'Services', 'Blog', 'À propos', 'Contact']
   const frFooterData = [
-    { title: 'Entreprise', links: ['À propos', 'Services', 'Développements'] },
-    { title: 'Visiteurs', links: ['Biens', 'Frais', 'Contact'] },
+    { title: 'Entreprise', links: ['À propos', 'Services', 'Développements', 'Blog'] },
+    { title: 'Visiteurs', links: ['Biens', 'FAQ', 'Frais', 'Contact'] },
     { title: 'Légal', links: ['Confidentialité', 'Conditions'] },
   ]
 

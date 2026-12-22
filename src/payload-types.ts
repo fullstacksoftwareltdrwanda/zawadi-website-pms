@@ -359,12 +359,12 @@ export interface Development {
   id: number;
   name: string;
   description?: string | null;
-  district: number | Location;
+  district?: (number | null) | Location;
   sector?: (number | null) | Location;
   /**
    * When uploading a new photo here, choose "Development Photo" as where the photo is used.
    */
-  cover: number | Media;
+  cover?: (number | null) | Media;
   updates?:
     | {
         date: string;
@@ -392,7 +392,7 @@ export interface Development {
   /**
    * Created automatically from the name if left blank.
    */
-  slug: string;
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
 }

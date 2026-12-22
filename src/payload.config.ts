@@ -100,6 +100,36 @@ export default buildConfig({
           exact: true,
           Component: '/components/admin/AdminDraftsView',
         },
+        developmentsList: {
+          path: '/developments',
+          exact: true,
+          Component: '/components/admin/AdminDevelopmentsView',
+        },
+        developmentsNew: {
+          path: '/developments/new',
+          exact: true,
+          Component: '/components/admin/AdminDevelopmentFormView',
+        },
+        developmentsEdit: {
+          path: '/developments/edit',
+          exact: true,
+          Component: '/components/admin/AdminDevelopmentFormView',
+        },
+        teamManager: {
+          path: '/team',
+          exact: true,
+          Component: '/components/admin/AdminTeamView',
+        },
+        testimonialsManager: {
+          path: '/testimonials',
+          exact: true,
+          Component: '/components/admin/AdminTestimonialsView',
+        },
+        pagesManager: {
+          path: '/pages',
+          exact: true,
+          Component: '/components/admin/AdminPagesView',
+        },
         reports: {
           path: '/reports',
           exact: true,

@@ -67,7 +67,7 @@ export default async function AdminDraftsView({
       title: typeof d.name === 'string' ? d.name : 'Untitled development',
       meta: d.progressStage || 'Development',
       updatedAt: d.updatedAt,
-      editHref: `/zawa/admin/collections/developments/${d.id}`,
+      editHref: `/zawa/admin/developments/edit?id=${d.id}`,
     })),
     posts: postsRes.docs.map((d: any) => ({
       id: String(d.id),
@@ -81,7 +81,7 @@ export default async function AdminDraftsView({
       title: String(d.name || 'Team member'),
       meta: typeof d.role === 'string' ? d.role : 'Team',
       updatedAt: d.updatedAt,
-      editHref: `/zawa/admin/collections/team-members/${d.id}`,
+      editHref: `/zawa/admin/team`,
     })),
   }
 

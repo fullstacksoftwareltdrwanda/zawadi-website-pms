@@ -40,11 +40,20 @@ export const Developments: CollectionConfig = {
 
         const published = data.published ?? originalDoc?.published
         const cover = data.cover ?? originalDoc?.cover
+        const district = data.district ?? originalDoc?.district
         if (published && !cover) {
           throwValidationError(
             'developments',
             'cover',
             'Please upload or select a cover photo before publishing this development.',
+            req
+          )
+        }
+        if (published && !district) {
+          throwValidationError(
+            'developments',
+            'district',
+            'Please select a district before publishing this development.',
             req
           )
         }
@@ -132,7 +141,6 @@ export const Developments: CollectionConfig = {
                   type: 'relationship',
                   relationTo: 'locations',
                   filterOptions: { level: { equals: 'district' } },
-                  required: true,
                 },
                 {
                   name: 'sector',
@@ -149,7 +157,6 @@ export const Developments: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
               filterOptions: { usage: { equals: 'development' } },
-              required: true,
               admin: {
                 description:
                   'When uploading a new photo here, choose "Development Photo" as where the photo is used.',
@@ -245,7 +252,6 @@ export const Developments: CollectionConfig = {
       name: 'slug',
       label: 'Web Page Link Slug (Auto)',
       type: 'text',
-      required: true,
       unique: true,
       index: true,
       admin: {
