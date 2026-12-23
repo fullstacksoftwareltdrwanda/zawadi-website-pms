@@ -34,13 +34,14 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   routes: {
-    admin: '/zawa/admin',
+    admin: '/zawa/cms',
   },
   graphQL: {
     disable: true,
   },
   admin: {
     user: Users.slug,
+    avatar: 'default',
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -54,81 +55,6 @@ export default buildConfig({
       views: {
         dashboard: {
           Component: '/components/admin/Dashboard',
-        },
-        propertiesList: {
-          path: '/properties',
-          exact: true,
-          Component: '/components/admin/AdminPropertiesView',
-        },
-        propertiesNew: {
-          path: '/properties/new',
-          exact: true,
-          Component: '/components/admin/AdminPropertyFormView',
-        },
-        propertiesEdit: {
-          path: '/properties/edit',
-          exact: true,
-          Component: '/components/admin/AdminPropertyFormView',
-        },
-        blogList: {
-          path: '/blog',
-          exact: true,
-          Component: '/components/admin/AdminBlogView',
-        },
-        blogNew: {
-          path: '/blog/new',
-          exact: true,
-          Component: '/components/admin/AdminBlogFormView',
-        },
-        blogEdit: {
-          path: '/blog/edit',
-          exact: true,
-          Component: '/components/admin/AdminBlogFormView',
-        },
-        faqsManager: {
-          path: '/faqs',
-          exact: true,
-          Component: '/components/admin/AdminFaqsView',
-        },
-        featuresManager: {
-          path: '/features',
-          exact: true,
-          Component: '/components/admin/AdminFeaturesView',
-        },
-        draftsList: {
-          path: '/drafts',
-          exact: true,
-          Component: '/components/admin/AdminDraftsView',
-        },
-        developmentsList: {
-          path: '/developments',
-          exact: true,
-          Component: '/components/admin/AdminDevelopmentsView',
-        },
-        developmentsNew: {
-          path: '/developments/new',
-          exact: true,
-          Component: '/components/admin/AdminDevelopmentFormView',
-        },
-        developmentsEdit: {
-          path: '/developments/edit',
-          exact: true,
-          Component: '/components/admin/AdminDevelopmentFormView',
-        },
-        teamManager: {
-          path: '/team',
-          exact: true,
-          Component: '/components/admin/AdminTeamView',
-        },
-        testimonialsManager: {
-          path: '/testimonials',
-          exact: true,
-          Component: '/components/admin/AdminTestimonialsView',
-        },
-        pagesManager: {
-          path: '/pages',
-          exact: true,
-          Component: '/components/admin/AdminPagesView',
         },
         reports: {
           path: '/reports',

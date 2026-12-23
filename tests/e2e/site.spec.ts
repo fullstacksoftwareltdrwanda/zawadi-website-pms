@@ -87,6 +87,7 @@ test.describe('ZAWADI HOMES Public & Security End-to-End', () => {
     expect(robotsRes.status()).toBe(200)
     const robotsTxt = await robotsRes.text()
     expect(robotsTxt).toContain('/zawa/admin/')
+    expect(robotsTxt).toContain('/zawa/cms/')
 
     const legacyAdminRedirect = await request.get('/admin', { maxRedirects: 0 })
     expect([302, 307]).toContain(legacyAdminRedirect.status())

@@ -288,6 +288,9 @@ const fetchPropertiesSearchUncached = unstable_cache(
     sector: string,
     maxPriceRwf: string,
     status: string,
+    beds: string,
+    baths: string,
+    refCode: string,
     sortParam: string,
     page: number,
     limit: number
@@ -300,6 +303,9 @@ const fetchPropertiesSearchUncached = unstable_cache(
     if (sector) urlParams.set('sector', sector)
     if (maxPriceRwf) urlParams.set('maxPriceRwf', maxPriceRwf)
     if (status) urlParams.set('status', status)
+    if (beds) urlParams.set('beds', beds)
+    if (baths) urlParams.set('baths', baths)
+    if (refCode) urlParams.set('ref', refCode)
 
     let sort = '-featured,-createdAt'
     if (sortParam === 'newest') sort = '-createdAt'
@@ -345,6 +351,9 @@ export const getCachedPropertiesSearch = cache(
     sector?: string
     maxPriceRwf?: string
     status?: string
+    beds?: string
+    baths?: string
+    ref?: string
     sort?: string
     page?: number
     limit?: number
@@ -357,6 +366,9 @@ export const getCachedPropertiesSearch = cache(
       params.sector || '',
       params.maxPriceRwf || '',
       params.status || '',
+      params.beds || '',
+      params.baths || '',
+      params.ref || '',
       params.sort || 'featured',
       Math.max(1, params.page || 1),
       Math.min(24, Math.max(1, params.limit || 12))

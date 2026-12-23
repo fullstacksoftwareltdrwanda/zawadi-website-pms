@@ -89,7 +89,16 @@ const nextConfig = {
         ],
       },
       {
-        source: '/((?!zawa/admin).*)',
+        source: '/zawa/cms/:path*',
+        headers: [
+          ...baseSecurityHeaders,
+          { key: 'Content-Security-Policy', value: adminCsp },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+        ],
+      },
+      {
+        source: '/((?!zawa/admin|zawa/cms).*)',
         headers: [
           ...baseSecurityHeaders,
           { key: 'Content-Security-Policy', value: publicCsp },

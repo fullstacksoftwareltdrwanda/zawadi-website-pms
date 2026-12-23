@@ -8,12 +8,8 @@ import {
   Activity,
   BarChart3,
   Bell,
-  Building2,
-  Compass,
   ExternalLink,
   FileText,
-  HelpCircle,
-  Home,
   Images,
   Inbox,
   KeyRound,
@@ -25,9 +21,6 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  MessageSquareQuote,
-  Newspaper,
-  Phone,
   Settings,
   UserCheck,
   UserCog,
@@ -63,8 +56,7 @@ export default function AdminNavClient({
   navData: AdminNavData
   userName: string
 }) {
-  const pathname = usePathname() || '/zawa/admin'
-  const pageIds = navData.pageIds || {}
+  const pathname = usePathname() || '/zawa/cms'
 
   // Keep the control room sidebar open persistently on desktop viewports (>= 1024px)
   useEffect(() => {
@@ -87,94 +79,51 @@ export default function AdminNavClient({
     }
   }, [pathname])
 
-  const pageHref = (slug: string) => `/zawa/admin/pages?slug=${slug}`
-
   const requestCount = (navData.openIntents || 0) + (navData.newInquiries || 0)
 
   const groups: NavGroup[] = [
     {
-      label: 'Overview',
-      items: [{ href: '/zawa/admin', label: 'Dashboard', icon: LayoutDashboard }],
-    },
-    {
-      label: 'Properties',
-      items: [
-        { href: '/zawa/admin/properties', label: 'Properties', icon: Home },
-        {
-          href: '/zawa/admin/drafts',
-          label: 'Drafts',
-          badge: navData.draftCount,
-          icon: FileText,
-        },
-        { href: '/zawa/admin/developments', label: 'Developments', icon: Building2 },
-        { href: '/zawa/admin/collections/units', label: 'Units', icon: Layers },
-        { href: '/zawa/admin/features', label: 'Features & amenities', icon: ListChecks },
-        { href: '/zawa/admin/collections/locations', label: 'Districts & sectors', icon: MapPin },
-      ],
-    },
-    {
-      label: 'Requests',
-      badge: requestCount,
-      items: [
-        {
-          href: '/zawa/admin/collections/intents',
-          label: 'WhatsApp requests',
-          badge: navData.openIntents,
-          icon: MessageCircle,
-        },
-        {
-          href: '/zawa/admin/collections/inquiries',
-          label: 'Inquiries & messages',
-          badge: navData.newInquiries,
-          icon: Inbox,
-        },
-      ],
+      label: 'Control Room',
+      items: [{ href: '/zawa/admin', label: 'Back to Control Room', icon: LayoutDashboard }],
     },
     {
       label: 'Property management',
       items: [
-        { href: '/zawa/admin/collections/owners', label: 'Owners', icon: UserCheck },
-        { href: '/zawa/admin/collections/tenants', label: 'Tenants', icon: Users },
-        { href: '/zawa/admin/collections/leases', label: 'Leases', icon: KeyRound },
-        { href: '/zawa/admin/collections/maintenance', label: 'Maintenance', icon: Wrench },
-        { href: '/zawa/admin/collections/documents', label: 'Documents', icon: FileText },
+        { href: '/zawa/cms/collections/owners', label: 'Owners', icon: UserCheck },
+        { href: '/zawa/cms/collections/tenants', label: 'Tenants', icon: Users },
+        { href: '/zawa/cms/collections/units', label: 'Units', icon: Layers },
+        { href: '/zawa/cms/collections/leases', label: 'Leases', icon: KeyRound },
+        { href: '/zawa/cms/collections/maintenance', label: 'Maintenance', icon: Wrench },
+        { href: '/zawa/cms/collections/documents', label: 'Documents', icon: FileText },
         {
-          href: '/zawa/admin/collections/notifications',
+          href: '/zawa/cms/collections/notifications',
           label: 'Notifications',
           badge: navData.unreadNotifications,
           icon: Bell,
         },
-        { href: '/zawa/admin/reports', label: 'Reports', icon: BarChart3 },
+        { href: '/zawa/cms/reports', label: 'Reports', icon: BarChart3 },
       ],
     },
     {
-      label: 'Website',
+      label: 'Advanced CMS',
+      badge: requestCount,
       items: [
-        { href: pageHref('home'), label: 'Home page', icon: Home },
-        { href: pageHref('about'), label: 'About page', icon: Compass },
-        { href: pageHref('services'), label: 'Services page', icon: Layers },
-        { href: pageHref('contact'), label: 'Contact page', icon: Phone },
-        { href: '/zawa/admin/collections/services', label: 'Services list', icon: ListChecks },
-        {
-          href: '/zawa/admin/testimonials',
-          label: 'Testimonials',
-          icon: MessageSquareQuote,
-        },
-        { href: '/zawa/admin/blog', label: 'Blog', icon: Newspaper },
-        { href: '/zawa/admin/faqs', label: 'FAQs', icon: HelpCircle },
-        { href: '/zawa/admin/team', label: 'Team', icon: Users },
-        { href: '/zawa/admin/globals/navigation', label: 'Menus & footer', icon: Menu },
-        { href: '/zawa/admin/collections/media', label: 'Media library', icon: Images },
-        { href: '/zawa/admin/collections/subscribers', label: 'Subscribers', icon: Users },
-        { href: '/zawa/admin/collections/campaigns', label: 'Newsletters', icon: Mail },
+        { href: '/zawa/cms/collections/services', label: 'Services list', icon: ListChecks },
+        { href: '/zawa/cms/collections/locations', label: 'Districts & sectors', icon: MapPin },
+        { href: '/zawa/cms/collections/media', label: 'Media library', icon: Images },
+        { href: '/zawa/cms/collections/campaigns', label: 'Newsletters', icon: Mail },
+        { href: '/zawa/cms/globals/navigation', label: 'Menus & footer', icon: Menu },
+        { href: '/zawa/cms/collections/intents', label: 'WhatsApp requests', badge: navData.openIntents, icon: MessageCircle },
+        { href: '/zawa/cms/collections/inquiries', label: 'Inquiries & messages', badge: navData.newInquiries, icon: Inbox },
+        { href: '/zawa/cms/collections/subscribers', label: 'Subscribers', icon: Users },
+        { href: '/zawa/cms/collections/audit-logs', label: 'Activity log', icon: Activity },
       ],
     },
     {
-      label: 'Settings',
+      label: 'System',
       items: [
-        { href: '/zawa/admin/globals/settings', label: 'Site settings', icon: Settings },
-        { href: '/zawa/admin/account', label: 'Profile', icon: UserCog },
-        { href: '/zawa/admin/collections/audit-logs', label: 'Activity log', icon: Activity },
+        { href: '/zawa/cms/globals/settings', label: 'Full settings', icon: Settings },
+        { href: '/zawa/cms/account', label: 'Account', icon: UserCog },
       ],
     },
   ]

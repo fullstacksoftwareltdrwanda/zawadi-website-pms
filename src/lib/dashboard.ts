@@ -140,7 +140,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       status: i.status === 'in_conversation' ? 'In chat' : 'New',
       statusTone: (i.status === 'in_conversation' ? 'info' : 'warning') as 'info' | 'warning',
       createdAt: i.createdAt,
-      href: `/zawa/admin/collections/intents/${i.id}`,
+      href: `/zawa/admin/inquiries`,
     })),
     ...newInquiriesRes.docs.map((inq: any) => ({
       id: `inquiry-${inq.id}`,
@@ -150,7 +150,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       status: 'New',
       statusTone: 'warning' as const,
       createdAt: inq.createdAt,
-      href: `/zawa/admin/collections/inquiries/${inq.id}`,
+      href: `/zawa/admin/contacts`,
     })),
     ...unreadNotificationsRes.docs.map((n: any) => ({
       id: `notif-${n.id}`,
@@ -161,7 +161,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       status: 'Unread',
       statusTone: 'info' as const,
       createdAt: n.createdAt,
-      href: n.link || '/zawa/admin/collections/notifications',
+      href: n.link || '/zawa/cms/collections/notifications',
     })),
   ]
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
@@ -206,7 +206,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       title: m.title,
       issueLabel: 'Urgent repair',
       statusTone: 'danger' as const,
-      href: `/zawa/admin/collections/maintenance/${m.id}`,
+      href: `/zawa/cms/collections/maintenance/${m.id}`,
     })
   }
 
@@ -219,7 +219,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       title: `Ends ${new Date(l.endDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`,
       issueLabel: 'Lease ending',
       statusTone: 'info' as const,
-      href: `/zawa/admin/collections/leases/${l.id}`,
+      href: `/zawa/cms/collections/leases/${l.id}`,
     })
   }
 

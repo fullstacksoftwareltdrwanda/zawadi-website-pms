@@ -145,7 +145,7 @@ export function renderIntentAlertEmail({
   feeCurrency,
   locale,
   deviceType,
-  intentId,
+  intentId: _intentId,
 }: {
   type: 'visit' | 'booking'
   reference: string
@@ -163,9 +163,7 @@ export function renderIntentAlertEmail({
     : `New visit request: ${reference}`
 
   const base = getSiteBaseUrl()
-  const adminLink = intentId
-    ? `${base}/zawa/admin/collections/intents/${intentId}`
-    : `${base}/zawa/admin/collections/intents`
+  const adminLink = `${base}/zawa/admin/inquiries`
 
   const feeText = feeAmount > 0 ? `${feeAmount.toLocaleString()} ${feeCurrency}` : 'No fee'
 
@@ -204,7 +202,7 @@ export function renderInquiryAlertEmail({
   preferredTime,
   message,
   propertyReference,
-  inquiryId,
+  inquiryId: _inquiryId,
 }: {
   type: 'inquiry' | 'meeting'
   name: string
@@ -221,9 +219,7 @@ export function renderInquiryAlertEmail({
       : `New inquiry from ${name}`
 
   const base = getSiteBaseUrl()
-  const adminLink = inquiryId
-    ? `${base}/zawa/admin/collections/inquiries/${inquiryId}`
-    : `${base}/zawa/admin/collections/inquiries`
+  const adminLink = `${base}/zawa/admin/contacts`
 
   const bodyHtml = `
     <ul style="margin:0 0 16px 0;padding-left:20px;">
@@ -316,7 +312,7 @@ export function renderLeaseReminderEmail({
 }): RenderedEmail {
   const subject = `Lease ending on ${endDate}: ${propertyTitle}`
   const base = getSiteBaseUrl()
-  const adminLink = `${base}/zawa/admin/collections/leases/${leaseId}`
+  const adminLink = `${base}/zawa/cms/collections/leases/${leaseId}`
 
   const bodyHtml = `
     <p style="margin:0 0 14px 0;">A lease is due to end within 60 days.</p>

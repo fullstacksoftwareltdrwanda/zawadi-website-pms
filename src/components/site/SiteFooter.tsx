@@ -163,6 +163,30 @@ export function SiteFooter({
           ))}
         </div>
 
+        <div className="pt-6 border-t border-[#12364A] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#9FB7C7]">
+          <span className="font-semibold uppercase tracking-wider text-[#8AA6B8]">
+            {isFr ? 'Recherches populaires :' : 'Popular searches:'}
+          </span>
+          <Link href={{ pathname: '/properties', query: { category: 'rent' } }} className="hover:text-white">
+            {isFr ? 'À louer' : 'For Rent'}
+          </Link>
+          <Link href={{ pathname: '/properties', query: { category: 'sale' } }} className="hover:text-white">
+            {isFr ? 'À vendre' : 'For Sale'}
+          </Link>
+          <Link href={{ pathname: '/properties', query: { type: 'apartment' } }} className="hover:text-white">
+            {isFr ? 'Appartements' : 'Apartments'}
+          </Link>
+          <Link href={{ pathname: '/properties', query: { type: 'house' } }} className="hover:text-white">
+            {isFr ? 'Maisons' : 'Houses'}
+          </Link>
+          <Link href={{ pathname: '/properties', query: { type: 'commercial' } }} className="hover:text-white">
+            {isFr ? 'Commercial' : 'Commercial'}
+          </Link>
+          <Link href={{ pathname: '/properties', query: { type: 'land' } }} className="hover:text-white">
+            {isFr ? 'Terrains' : 'Land'}
+          </Link>
+        </div>
+
         <div className="pt-6 border-t border-[#12364A] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[#8AA6B8]">
           <span>
             {navigation?.footerText || 'ZAWADI HOMES · Kigali, Rwanda · zawa.rw'}

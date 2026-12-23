@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 import { useRouter } from '@/i18n/routing'
-import { Search } from 'lucide-react'
+import { ChevronDown, ChevronUp, Search } from 'lucide-react'
 import { ZawaButton } from '@/components/ui/button'
 import { ZawaInput, ZawaSelect } from '@/components/ui/primitives'
 
@@ -37,6 +37,10 @@ export function HomeSearch({
   const [sector, setSector] = useState('all')
   const [maxPrice, setMaxPrice] = useState('')
   const [sectors, setSectors] = useState<SectorItem[]>([])
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+  const [beds, setBeds] = useState('')
+  const [baths, setBaths] = useState('')
+  const [refCode, setRefCode] = useState('')
 
   const tabs: Array<{ key: SearchTabKey; label: string }> = useMemo(
     () => [
@@ -117,6 +121,9 @@ export function HomeSearch({
     if (cleanMax && Number(cleanMax) > 0) {
       query.maxPriceRwf = cleanMax
     }
+    if (beds) query.beds = beds
+    if (baths) query.baths = baths
+    if (refCode.trim()) query.ref = refCode.trim()
 
     router.push({ pathname: '/properties', query })
   }
@@ -275,6 +282,82 @@ export function HomeSearch({
               <span>{isFr ? 'Rechercher' : 'Search'}</span>
             </ZawaButton>
           </div>
+        </div>
+
+        <div className="pt-3 mt-3 border-t border-border/70">
+          <button
+            type="button"
+            onClick={() => setAdvancedOpen((v) => !v)}
+            aria-expanded={advancedOpen}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary hover:underline cursor-pointer"
+          >
+            {advancedOpen ? (
+              <ChevronUp className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+            )}
+            <span>{isFr ? 'Recherche avancée' : 'Advanced search'}</span>
+          </button>
+
+          {advancedOpen && (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="home-search-beds"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted"
+                >
+                  {isFr ? 'Chambres (min)' : 'Bedrooms'}
+                </label>
+                <ZawaSelect
+                  id="home-search-beds"
+                  value={beds}
+                  onChange={(e) => setBeds(e.target.value)}
+                >
+                  <option value="">{isFr ? 'Indifférent' : 'Any bedrooms'}</option>
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={String(n)}>
+                      {n}+
+                    </option>
+                  ))}
+                </ZawaSelect>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="home-search-baths"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted"
+                >
+                  {isFr ? 'Salles de bain (min)' : 'Bathrooms'}
+                </label>
+                <ZawaSelect
+                  id="home-search-baths"
+                  value={baths}
+                  onChange={(e) => setBaths(e.target.value)}
+                >
+                  <option value="">{isFr ? 'Indifférent' : 'Any bathrooms'}</option>
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={String(n)}>
+                      {n}+
+                    </option>
+                  ))}
+                </ZawaSelect>
+              </div>
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="home-search-ref"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted"
+                >
+                  {isFr ? 'Code du bien' : 'Property ID'}
+                </label>
+                <ZawaInput
+                  id="home-search-ref"
+                  type="text"
+                  value={refCode}
+                  onChange={(e) => setRefCode(e.target.value)}
+                  placeholder="ZW-..."
+                />
+              </div>
+            </div>
+          )}
         </div>
       </form>
     </div>

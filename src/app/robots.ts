@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: ['/', '/media/'],
-        disallow: ['/zawa/admin/', '/admin/', '/api/', '/newsletter/'],
+        disallow: ['/zawa/admin/', '/zawa/cms/', '/admin/', '/api/', '/newsletter/'],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

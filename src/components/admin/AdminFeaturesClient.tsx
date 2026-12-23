@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { Check, Pencil, Trash2, X } from 'lucide-react'
 
 interface FeatureRow {
   id: string
@@ -21,6 +21,8 @@ export default function AdminFeaturesClient({ initialItems }: { initialItems: Fe
   const [name, setName] = useState('')
   const [nameFr, setNameFr] = useState('')
   const [kind, setKind] = useState<FeatureRow['kind']>('feature')
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editName, setEditName] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
@@ -62,6 +64,26 @@ export default function AdminFeaturesClient({ initialItems }: { initialItems: Fe
     }
   }
 
+  const saveEdit = async (row: FeatureRow) => {
+    if (!editName.trim()) return
+    const res = await fetch(`/api/admin/features/${row.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ name: editName.trim(), kind: row.kind }),
+    })
+    if (res.ok) {
+      setItems((prev) =>
+        prev.map((i) => (i.id === row.id ? { ...i, name: editName.trim() } : i))
+      )
+      setEditingId(null)
+      notify('Updated.')
+    } else {
+      const json = await res.json().catch(() => null)
+      setError(json?.error || 'Could not update item.')
+    }
+  }
+
   const remove = async (row: FeatureRow) => {
     if (!window.confirm(`Remove "${row.name}"?`)) return
     const res = await fetch(`/api/admin/features/${row.id}`, {
@@ -78,7 +100,7 @@ export default function AdminFeaturesClient({ initialItems }: { initialItems: Fe
     <div className="zawa-admin-wrap">
       <div className="zawa-admin-head">
         <div>
-          <h1 className="zawa-admin-title">Features & amenities</h1>
+          <h1 className="zawa-admin-title">Features &amp; amenities</h1>
           <p className="zawa-admin-subtitle">Checkboxes shown on Add / Edit Property</p>
         </div>
         {toast && (
@@ -156,15 +178,58 @@ export default function AdminFeaturesClient({ initialItems }: { initialItems: Fe
                 <ul className="zawa-simple-list">
                   {list.map((row) => (
                     <li key={row.id}>
-                      <span>{row.name}</span>
-                      <button
-                        type="button"
-                        className="zawa-icon-btn zawa-icon-btn--danger"
-                        onClick={() => remove(row)}
-                        title={`Delete ${row.name}`}
-                      >
-                        <Trash2 size={14} />
-                      </button>
+                      {editingId === row.id ? (
+                        <div className="zawa-inline-group zawa-full">
+                          <input
+                            className="zawa-input"
+                            style={{ minHeight: 32, padding: '4px 8px', fontSize: 13 }}
+                            value={editName}
+                            onChange={(e) => setEditName(e.target.value)}
+                            autoFocus
+                          />
+                          <button
+                            type="button"
+                            className="zawa-icon-btn"
+                            onClick={() => saveEdit(row)}
+                            title="Save"
+                          >
+                            <Check size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className="zawa-icon-btn"
+                            onClick={() => setEditingId(null)}
+                            title="Cancel"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <span>{row.name}</span>
+                          <div className="zawa-actions">
+                            <button
+                              type="button"
+                              className="zawa-icon-btn"
+                              onClick={() => {
+                                setEditingId(row.id)
+                                setEditName(row.name)
+                              }}
+                              title={`Edit ${row.name}`}
+                            >
+                              <Pencil size={13} />
+                            </button>
+                            <button
+                              type="button"
+                              className="zawa-icon-btn zawa-icon-btn--danger"
+                              onClick={() => remove(row)}
+                              title={`Delete ${row.name}`}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>

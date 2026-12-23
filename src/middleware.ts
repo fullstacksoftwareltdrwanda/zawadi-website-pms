@@ -13,9 +13,10 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/zawa/admin${suffix}${search}`, request.url))
   }
 
-  // Skip admin, api, media, newsletter action handlers, and static assets from i18n rewriting
+  // Skip admin, cms, api, media, newsletter action handlers, and static assets from i18n rewriting
   if (
     pathname.startsWith('/zawa/admin') ||
+    pathname.startsWith('/zawa/cms') ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/media') ||
