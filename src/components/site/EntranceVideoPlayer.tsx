@@ -5,7 +5,7 @@ import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
 
 export function EntranceVideoPlayer({
   src = '/videos/entrance-walkthrough.mp4',
-  poster = '/videos/entrance-poster.jpg',
+  poster = '/videos/entrance-hero-poster.jpg',
   locale = 'en',
 }: {
   src?: string
@@ -29,19 +29,25 @@ export function EntranceVideoPlayer({
     }
 
     vid.muted = true
+    setIsMuted(true)
     const playPromise = vid.play()
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        setIsPlaying(false)
-      })
+      playPromise
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          setIsPlaying(false)
+        })
     }
-  }, [])
+  }, [src])
 
   const togglePlay = () => {
     const vid = videoRef.current
     if (!vid) return
     if (vid.paused) {
-      vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false))
+      vid
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false))
     } else {
       vid.pause()
       setIsPlaying(false)
@@ -54,12 +60,23 @@ export function EntranceVideoPlayer({
     const nextMuted = !vid.muted
     vid.muted = nextMuted
     setIsMuted(nextMuted)
+    if (!nextMuted && vid.paused) {
+      vid
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {})
+    }
   }
 
   return (
-    <div className="relative w-full max-w-[400px] lg:ml-auto">
-      <div className="relative aspect-[16/10] sm:aspect-[4/5] w-full rounded-[12px] overflow-hidden bg-[#071E2B] border border-white/15">
+    <>
+      {/* Full-screen looping background video — always visible on top of poster */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#071E2B]"
+      >
         <video
+          key={src}
           ref={videoRef}
           src={src}
           poster={poster}
@@ -67,13 +84,15 @@ export function EntranceVideoPlayer({
           muted={isMuted}
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
+          onPlaying={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
           aria-label={
             isFr
-              ? 'Visite vidéo d’une résidence moderne à Kigali'
-              : 'Residence walkthrough video in Kigali'
+              ? 'Vidéo de bienvenue ZAWADI HOMES'
+              : 'ZAWADI HOMES welcome video'
           }
-          className="w-full h-full object-cover object-center scale-[1.18]"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-100 scale-[1.34] sm:scale-100"
         >
           <track
             kind="captions"
@@ -83,65 +102,67 @@ export function EntranceVideoPlayer({
           />
         </video>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071E2B]/90 via-[#071E2B]/35 to-transparent"
-        />
-
-        {/* Place playback controls at top-right so bottom area remains uncluttered on mobile */}
-        <div className="absolute top-3 right-3 flex items-center gap-2 z-10">
-          <button
-            type="button"
-            onClick={togglePlay}
-            aria-label={
-              isPlaying
-                ? isFr
-                  ? 'Mettre la vidéo en pause'
-                  : 'Pause video'
-                : isFr
-                  ? 'Lire la vidéo'
-                  : 'Play video'
-            }
-            className="h-10 w-10 rounded-[8px] bg-[#071E2B]/90 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center transition-colors duration-150 active:translate-y-[1px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            {isPlaying ? (
-              <Pause className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Play className="w-4 h-4 translate-x-[1px]" strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={
-              isMuted
-                ? isFr
-                  ? 'Activer le son de la vidéo'
-                  : 'Unmute video'
-                : isFr
-                  ? 'Couper le son de la vidéo'
-                  : 'Mute video'
-            }
-            className="h-10 w-10 rounded-[8px] bg-[#071E2B]/90 hover:bg-[#0F3B4C] text-white border border-white/25 flex items-center justify-center transition-colors duration-150 active:translate-y-[1px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            {isMuted ? (
-              <VolumeX className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Volume2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-
-        <div className="absolute inset-x-3 bottom-3 pointer-events-none">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/80">
-            ZAWADI HOMES
-          </div>
-          <div className="font-display font-medium text-sm text-white">
-            {isFr ? 'Kigali · Visite guidée' : 'Kigali · Property tour'}
-          </div>
-        </div>
+        {/* Subtle directional scrim: keeps the full video bright & vivid while text stays readable */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071E2B]/80 via-[#071E2B]/20 to-[#071E2B]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071E2B]/60 via-transparent to-transparent" />
       </div>
-    </div>
+
+      {/* Clear Play/Pause + Sound (Mute/Unmute) controls: top-right on mobile (avoids FAB), bottom-right on desktop */}
+      <div className="absolute top-4 right-4 sm:top-auto sm:bottom-8 sm:right-8 z-20 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label={
+            isPlaying
+              ? isFr
+                ? 'Mettre la vidéo en pause'
+                : 'Pause video'
+              : isFr
+                ? 'Lire la vidéo'
+                : 'Play video'
+          }
+          className="h-10 px-3.5 rounded-full bg-[#071E2B]/75 hover:bg-[#071E2B]/95 text-white border border-white/30 inline-flex items-center gap-2 text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {isPlaying ? (
+            <>
+              <Pause className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+              <span className="hidden sm:inline">{isFr ? 'Pause' : 'Pause'}</span>
+            </>
+          ) : (
+            <>
+              <Play className="w-4 h-4 translate-x-[1px]" strokeWidth={1.9} aria-hidden="true" />
+              <span className="hidden sm:inline">{isFr ? 'Lire' : 'Play'}</span>
+            </>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={
+            isMuted
+              ? isFr
+                ? 'Activer le son'
+                : 'Unmute video'
+              : isFr
+                ? 'Couper le son'
+                : 'Mute video'
+          }
+          className="h-10 px-3.5 rounded-full bg-[#071E2B]/75 hover:bg-[#071E2B]/95 text-white border border-white/30 inline-flex items-center gap-2 text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {isMuted ? (
+            <>
+              <VolumeX className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+              <span className="hidden sm:inline">{isFr ? 'Activer le son' : 'Sound off'}</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+              <span className="hidden sm:inline">{isFr ? 'Son activé' : 'Sound on'}</span>
+            </>
+          )}
+        </button>
+      </div>
+    </>
   )
 }

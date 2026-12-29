@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from '@/i18n/routing'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react'
 import { EntranceVideoPlayer } from './EntranceVideoPlayer'
 import { HomeSearch } from './HomeSearch'
 
@@ -37,17 +37,21 @@ export function HomeEntranceHero({
       : 'Homes, apartments, land, and developments across Kigali and Rwanda.')
 
   return (
-    <section className="relative bg-[#0A2A3B] text-white border-b border-[#12364A]">
-      <div aria-hidden="true" className="arch-grid-dark absolute inset-0 pointer-events-none" />
+    <>
+      {/* 1. Full-screen entrance video hero */}
+      <section className="relative isolate overflow-hidden bg-[#071E2B] text-white h-[calc(100svh-64px)] min-h-[540px] max-h-[920px] flex items-end">
+        <EntranceVideoPlayer
+          src={heroVideoUrl || '/videos/entrance-walkthrough.mp4'}
+          locale={locale}
+        />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <h1 className="zawa-hero-stagger font-display font-bold tracking-[-0.02em] text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] text-white">
+        <div className="relative z-10 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 sm:pr-56">
+          <div className="max-w-2xl space-y-4">
+            <h1 className="zawa-hero-stagger font-display font-bold tracking-[-0.025em] text-4xl sm:text-5xl lg:text-[60px] leading-[1.05] text-white">
               {heroHeading}
             </h1>
 
-            <p className="zawa-hero-stagger zawa-delay-1 text-base sm:text-lg leading-relaxed text-[#D4E1E8] max-w-xl">
+            <p className="zawa-hero-stagger zawa-delay-1 text-base sm:text-lg leading-relaxed text-[#EEF4F7] max-w-xl">
               {heroSubline}
             </p>
 
@@ -64,26 +68,34 @@ export function HomeEntranceHero({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-2 rounded-[8px] border border-white/30 px-5 py-2.5 text-[15px] font-medium text-white hover:bg-white/10 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-[1px]"
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-[8px] bg-[#071E2B]/55 border border-white/45 px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#071E2B]/85 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-[1px]"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </div>
           </div>
-
-          <div className="lg:col-span-5 zawa-hero-stagger zawa-delay-2">
-            <EntranceVideoPlayer
-              src={heroVideoUrl || undefined}
-              locale={locale}
-            />
-          </div>
         </div>
 
-        <div className="mt-8 sm:mt-10 zawa-hero-stagger zawa-delay-3">
+        {/* Subtle centered cue to scroll down to search */}
+        <a
+          href="#property-search"
+          aria-label={isFr ? 'Descendre vers la recherche' : 'Scroll to search'}
+          className="hidden md:inline-flex absolute bottom-5 left-1/2 -translate-x-1/2 z-20 h-9 w-9 rounded-full border border-white/30 bg-[#071E2B]/50 hover:bg-[#071E2B]/80 text-white/90 items-center justify-center transition-colors duration-150"
+        >
+          <ChevronDown className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+        </a>
+      </section>
+
+      {/* 2. Tabbed Property Search Panel cleanly below the full-screen video */}
+      <section
+        id="property-search"
+        className="bg-canvas border-b border-border py-8 sm:py-10"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <HomeSearch locale={locale} districts={districts} />
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
