@@ -219,6 +219,7 @@ export default async function HomePage({
         locale={locale}
         districts={districts}
         whatsappUrl={whatsappUrl}
+        heroVideoUrl={settings?.heroVideoUrl || undefined}
       />
 
       {/* Featured properties */}

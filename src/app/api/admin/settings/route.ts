@@ -121,6 +121,7 @@ export async function PATCH(req: NextRequest) {
       'taglineFr',
       'instagramUrl',
       'tiktokUrl',
+      'heroVideoUrl',
       'adminRecipients',
       'visitTemplateEn',
       'visitTemplateFr',

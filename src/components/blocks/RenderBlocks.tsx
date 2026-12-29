@@ -62,6 +62,7 @@ export async function RenderBlocks({
                 locale={locale}
                 districts={districts}
                 whatsappUrl={whatsappUrl}
+                heroVideoUrl={(settings as any)?.heroVideoUrl || undefined}
                 heading={
                   block.heading ||
                   (isFr ? 'Au-delà de la propriété. Bâtir un héritage.' : 'Beyond Property. Building Legacy.')

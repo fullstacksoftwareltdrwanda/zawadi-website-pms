@@ -30,6 +30,7 @@ export default async function ControlRoomSettingsPage({
         taglineFr: String(s?.taglineFr || 'Au-delà de la propriété. Bâtir un héritage.'),
         instagramUrl: String(s?.instagramUrl || ''),
         tiktokUrl: String(s?.tiktokUrl || ''),
+        heroVideoUrl: String(s?.heroVideoUrl || ''),
         rwfPerUsd: Number(s?.rwfPerUsd) || 1400,
         defaultVisitFee: Number(s?.defaultVisitFee) || 0,
         watermarkEnabled: s?.watermarkEnabled !== false,

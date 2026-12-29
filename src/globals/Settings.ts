@@ -354,6 +354,15 @@ export const Settings: GlobalConfig = {
                   defaultValue: 'ZAWADI HOMES · Properties in Kigali and Rwanda',
                 },
                 {
+                  name: 'heroVideoUrl',
+                  label: 'Welcome Background Video URL (Optional)',
+                  type: 'text',
+                  defaultValue: '',
+                  admin: {
+                    description: 'Uploaded automatically from Settings → Welcome Background Video.',
+                  },
+                },
+                {
                   name: 'defaultDescription',
                   label: 'Default Google Search Summary',
                   type: 'text',

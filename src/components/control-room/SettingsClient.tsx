@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Lock, Save } from 'lucide-react'
+import { Lock, RotateCcw, Save, Upload } from 'lucide-react'
 
 export interface SettingsInitialData {
   name: string
@@ -14,6 +14,7 @@ export interface SettingsInitialData {
   taglineFr: string
   instagramUrl: string
   tiktokUrl: string
+  heroVideoUrl: string
   rwfPerUsd: number
   defaultVisitFee: number
   watermarkEnabled: boolean
@@ -46,6 +47,63 @@ export default function SettingsClient({
   const [pwSaving, setPwSaving] = useState(false)
   const [pwError, setPwError] = useState('')
   const [pwSuccess, setPwSuccess] = useState('')
+
+  const [videoUploading, setVideoUploading] = useState(false)
+  const [videoError, setVideoError] = useState('')
+  const [videoSuccess, setVideoSuccess] = useState('')
+
+  const uploadHeroVideo = async (file: File | null) => {
+    if (!file) return
+    setVideoError('')
+    setVideoSuccess('')
+    if (file.size > 60 * 1024 * 1024) {
+      setVideoError('Video must be 60 MB or smaller.')
+      return
+    }
+    setVideoUploading(true)
+    try {
+      const fd = new FormData()
+      fd.append('video', file)
+      const res = await fetch('/api/admin/hero-video', {
+        method: 'POST',
+        credentials: 'include',
+        body: fd,
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok) {
+        setVideoError(json?.error || 'Could not upload video.')
+        return
+      }
+      setForm((prev) => ({ ...prev, heroVideoUrl: json.heroVideoUrl || '' }))
+      setVideoSuccess('Welcome background video updated. Refresh the website to see it live.')
+      router.refresh()
+    } finally {
+      setVideoUploading(false)
+    }
+  }
+
+  const resetHeroVideo = async () => {
+    if (!window.confirm('Reset the homepage background video back to the default video?')) return
+    setVideoUploading(true)
+    setVideoError('')
+    setVideoSuccess('')
+    try {
+      const res = await fetch('/api/admin/hero-video', {
+        method: 'DELETE',
+        credentials: 'include',
+      })
+      if (res.ok) {
+        setForm((prev) => ({ ...prev, heroVideoUrl: '' }))
+        setVideoSuccess('Reset to default welcome video.')
+        router.refresh()
+      } else {
+        const json = await res.json().catch(() => null)
+        setVideoError(json?.error || 'Could not reset video.')
+      }
+    } finally {
+      setVideoUploading(false)
+    }
+  }
 
   const notify = (msg: string) => {
     setToast(msg)
@@ -165,6 +223,85 @@ export default function SettingsClient({
       )}
 
       {error && <div className="zawa-alert zawa-alert--danger">{error}</div>}
+
+      {/* Welcome Background Video Upload Card */}
+      <div className="zawa-card zawa-form-card">
+        <div className="zawa-form-section zawa-form-section--last">
+          <div className="zawa-section-head">
+            <div>
+              <h2 className="zawa-section-title" style={{ marginBottom: 2 }}>
+                Welcome Background Video
+              </h2>
+              <p className="zawa-muted">
+                Full-screen video playing on the homepage. Landscape 16:9 MP4 (H.264) or WebM recommended, max 60 MB.
+              </p>
+            </div>
+            {form.heroVideoUrl && (
+              <button
+                type="button"
+                className="zawa-btn-secondary zawa-btn-sm"
+                disabled={videoUploading}
+                onClick={resetHeroVideo}
+              >
+                <RotateCcw size={13} />
+                <span>Reset default</span>
+              </button>
+            )}
+          </div>
+
+          {videoError && <div className="zawa-alert zawa-alert--danger">{videoError}</div>}
+          {videoSuccess && <div className="zawa-alert zawa-alert--success">{videoSuccess}</div>}
+
+          <div className="zawa-grid zawa-grid--12" style={{ alignItems: 'center' }}>
+            <div className="zawa-col-6">
+              <div
+                style={{
+                  borderRadius: 10,
+                  overflow: 'hidden',
+                  border: '1px solid #DCE3E7',
+                  background: '#071E2B',
+                  aspectRatio: '16 / 9',
+                }}
+              >
+                <video
+                  key={form.heroVideoUrl || 'default'}
+                  src={form.heroVideoUrl || '/videos/entrance-walkthrough.mp4'}
+                  poster="/videos/entrance-hero-poster.jpg"
+                  controls
+                  muted
+                  playsInline
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+            </div>
+            <div className="zawa-col-6" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="zawa-muted">
+                Active video:{' '}
+                <strong style={{ color: '#0F3B4C' }}>
+                  {form.heroVideoUrl ? 'Custom uploaded video' : 'Default entrance video'}
+                </strong>
+              </div>
+              <label className="zawa-upload-box" style={{ opacity: videoUploading ? 0.65 : 1 }}>
+                <Upload size={16} />
+                <span>
+                  {videoUploading ? 'Uploading video...' : 'Upload new welcome video (MP4 / WebM)'}
+                </span>
+                <input
+                  type="file"
+                  accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime"
+                  disabled={videoUploading || form.mustChangePassword}
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const f = e.target.files?.[0] || null
+                    uploadHeroVideo(f)
+                    e.target.value = ''
+                  }}
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <form onSubmit={saveSettings} className="zawa-card zawa-form-card">
         <div className="zawa-form-section">
