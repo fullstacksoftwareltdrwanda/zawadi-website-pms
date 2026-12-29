@@ -714,6 +714,31 @@ html, body {
   overflow: hidden;
 }
 
+.zawa-panel {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zawa-empty {
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.zawa-empty__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cr-primary);
+  margin-bottom: 6px;
+}
+
+.zawa-empty__text {
+  font-size: 14px;
+  color: var(--cr-muted);
+  margin: 0;
+}
+
 .zawa-form-card { padding: 0; }
 
 .zawa-form-section {

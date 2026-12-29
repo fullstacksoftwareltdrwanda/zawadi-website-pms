@@ -275,7 +275,7 @@ export async function runLeasesReminders(payload: Payload): Promise<{ reminded: 
       data: {
         kind: 'lease',
         message: `Lease ending on ${endDateStr}: ${propTitle} (${tenantName})`,
-        link: `/zawa/cms/collections/leases/${lease.id}`,
+        link: `/zawa/admin/pms?tab=leases`,
         read: false,
       },
     })

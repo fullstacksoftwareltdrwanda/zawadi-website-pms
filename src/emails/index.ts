@@ -303,7 +303,7 @@ export function renderLeaseReminderEmail({
   propertyTitle,
   tenantName,
   endDate,
-  leaseId,
+  leaseId: _leaseId,
 }: {
   propertyTitle: string
   tenantName: string
@@ -312,7 +312,7 @@ export function renderLeaseReminderEmail({
 }): RenderedEmail {
   const subject = `Lease ending on ${endDate}: ${propertyTitle}`
   const base = getSiteBaseUrl()
-  const adminLink = `${base}/zawa/cms/collections/leases/${leaseId}`
+  const adminLink = `${base}/zawa/admin/pms?tab=leases`
 
   const bodyHtml = `
     <p style="margin:0 0 14px 0;">A lease is due to end within 60 days.</p>

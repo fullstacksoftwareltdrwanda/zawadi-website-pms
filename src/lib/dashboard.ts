@@ -206,7 +206,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       title: m.title,
       issueLabel: 'Urgent repair',
       statusTone: 'danger' as const,
-      href: `/zawa/cms/collections/maintenance/${m.id}`,
+      href: `/zawa/admin/pms?tab=maintenance`,
     })
   }
 
@@ -219,7 +219,7 @@ export async function fetchDashboardSummaryData(payload: Payload): Promise<Dashb
       title: `Ends ${new Date(l.endDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`,
       issueLabel: 'Lease ending',
       statusTone: 'info' as const,
-      href: `/zawa/cms/collections/leases/${l.id}`,
+      href: `/zawa/admin/pms?tab=leases`,
     })
   }
 

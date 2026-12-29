@@ -13,6 +13,11 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/zawa/admin${suffix}${search}`, request.url))
   }
 
+  // Redirect bare /zawa/cms to the unified Control Room Property Management page
+  if (pathname === '/zawa/cms' || pathname === '/zawa/cms/') {
+    return NextResponse.redirect(new URL('/zawa/admin/pms', request.url))
+  }
+
   // Skip admin, cms, api, media, newsletter action handlers, and static assets from i18n rewriting
   if (
     pathname.startsWith('/zawa/admin') ||

@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
+  BarChart3,
   Building2,
   ChevronDown,
   ChevronRight,
@@ -53,7 +54,10 @@ export default function ControlRoomShell({
   const pathname = usePathname() || '/zawa/admin'
   const [mobileOpen, setMobileOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(
-    pathname.startsWith('/zawa/admin/pages') || pathname.startsWith('/zawa/admin/testimonials')
+    pathname.startsWith('/zawa/admin/pages') ||
+      pathname.startsWith('/zawa/admin/testimonials') ||
+      pathname.startsWith('/zawa/admin/pms') ||
+      pathname.startsWith('/zawa/admin/reports')
   )
   const [logoutModal, setLogoutModal] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
@@ -182,16 +186,26 @@ export default function ControlRoomShell({
                   <span>Testimonials</span>
                 </span>
               </Link>
-              <a
-                href="/zawa/cms"
-                className="cr-nav__link"
+              <Link
+                href="/zawa/admin/pms"
                 onClick={() => setMobileOpen(false)}
+                className={`cr-nav__link${pathname.startsWith('/zawa/admin/pms') ? ' is-active' : ''}`}
               >
                 <span className="cr-nav__left">
                   <FolderKanban size={16} strokeWidth={1.75} aria-hidden="true" />
-                  <span>PMS &amp; Reports</span>
+                  <span>Property Management</span>
                 </span>
-              </a>
+              </Link>
+              <Link
+                href="/zawa/admin/reports"
+                onClick={() => setMobileOpen(false)}
+                className={`cr-nav__link${pathname.startsWith('/zawa/admin/reports') ? ' is-active' : ''}`}
+              >
+                <span className="cr-nav__left">
+                  <BarChart3 size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Owner Reports</span>
+                </span>
+              </Link>
             </div>
           )}
         </nav>
